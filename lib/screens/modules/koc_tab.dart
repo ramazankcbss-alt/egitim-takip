@@ -8,7 +8,6 @@ import '../../services/kitap_katalog.dart';
 import '../../services/koc_notlari.dart';
 import '../../services/takip_db.dart';
 import '../../widgets/common.dart';
-import 'plan_tab.dart';
 
 const _mor = Color(0xFF6A1B9A);
 const _odevAciklama = 'Koç sayfasından eklendi';
@@ -463,17 +462,6 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
               ],
               if (hafta.isNotEmpty) const SectionTitle('Haftanın mesajları'),
               for (final n in hafta) _notKarti(n),
-              const SizedBox(height: 12),
-              TextButton.icon(
-                icon: const Icon(Icons.calendar_month_outlined),
-                label: const Text('Kendi çalışma programını düzenle'),
-                onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                  builder: (_) => Scaffold(
-                    appBar: AppBar(title: const Text('Çalışma programı')),
-                    body: PlanTab(student: widget.student, me: widget.me),
-                  ),
-                )),
-              ),
             ],
           );
         },

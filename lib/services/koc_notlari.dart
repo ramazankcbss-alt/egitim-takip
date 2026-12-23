@@ -115,7 +115,13 @@ KocMesaji? kocMesajiCoz(String ham) {
   }
   if (k.contains('katilmamistir')) {
     return KocMesaji('devamsizlik',
-        [k.contains('kamp') ? 'Kamp programına katılmadı.' : 'Derslere katılmadı.'], metin);
+        [
+          k.contains('kamp')
+              ? 'Kamp programına katılmadı.'
+              : (k.contains('deneme sinavina')
+                  ? 'Deneme sınavına katılmadı.'
+                  : 'Derslere katılmadı.')
+        ], metin);
   }
   if (k.contains('eksik') &&
       (k.startsWith('odevi') || (k.contains('odevi') && k.contains('odev kontrol')))) {
