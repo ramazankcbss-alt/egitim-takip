@@ -714,9 +714,22 @@ class _AktarimOnizlemeState extends State<_AktarimOnizleme> {
   late final List<bool> _notSec = List.filled(widget.sonuc.notlar.length, true);
   late int _donem = widget.donem;
   bool _mesgul = false;
+  final _silme = <String>{}; // işareti kaldırılan (silinmeyecek) kayıtlar
+
+  /// Tam not tablosu okunduysa: aynı derslerin tabloda olmayan kayıtlı notları.
+  List<OkulSinav> get _fazlalar {
+    final s = widget.sonuc;
+    if (!s.tamTablo) return const [];
+    return widget.mevcut.where((m) {
+      if (m.not == null) return false;
+      final ders = s.notlar.where((n) => n.ders == m.ders && (n.donem ?? _donem) == m.donem);
+      return ders.isNotEmpty && !ders.any((n) => n.tur == m.tur && n.sira == m.sira);
+    }).toList();
+  }
 
   Future<void> _aktar() async {
     setState(() => _mesgul = true);
+    final fazlalar = _fazlalar.where((m) => !_silme.contains(m.id)).toList();
     final sid = widget.student.id;
     final me = widget.me;
     var adet = 0;
@@ -768,11 +781,27 @@ class _AktarimOnizlemeState extends State<_AktarimOnizleme> {
             not: n.not);
         adet++;
       }
+      for (final m in fazlalar) {
+        if (m.tarih == null) {
+          await OkulDb.sil(sid, 'okulSinavlari', m.id);
+        } else {
+          // Sınav tarihi kalsın, yalnızca yanlış not silinsin
+          await OkulDb.sinavKaydet(sid, me,
+              id: m.id,
+              ders: m.ders,
+              tur: m.tur,
+              sira: m.sira,
+              donem: m.donem,
+              tarih: m.tarih,
+              not: null);
+        }
+        adet++;
+      }
     });
     if (!mounted) return;
     final mesaj = ScaffoldMessenger.of(context);
     Navigator.pop(context);
-    if (ok) mesaj.showSnackBar(SnackBar(content: Text('$adet kayıt aktarıldı.')));
+    if (ok) mesaj.showSnackBar(SnackBar(content: Text('$adet kayıt güncellendi.')));
   }
 
   @override
@@ -860,6 +889,18 @@ class _AktarimOnizlemeState extends State<_AktarimOnizleme> {
                           'proje' => 'Proje',
                           _ => 'Yazılı'
                         }}: ${s.notlar[i].not.toStringAsFixed(s.notlar[i].not % 1 == 0 ? 0 : 2)}'),
+                      ),
+                  ],
+                  if (_fazlalar.isNotEmpty) ...[
+                    const _Baslik('Silinecek notlar (e-Okul tablosunda yok)'),
+                    for (final m in _fazlalar)
+                      CheckboxListTile(
+                        value: !_silme.contains(m.id),
+                        onChanged: (v) => setState(
+                            () => (v ?? false) ? _silme.remove(m.id) : _silme.add(m.id)),
+                        title: Text(m.ders),
+                        subtitle: Text(
+                            '${m.baslik}: ${m.not!.toStringAsFixed(m.not! % 1 == 0 ? 0 : 2)}'),
                       ),
                   ],
                 ],

@@ -10,11 +10,16 @@ class EkranSonucu {
   final yilSonlari = <OkunanYilSonu>[];
   final notlar = <OkunanNot>[];
 
+  /// Notlar e-Okul'un tam "Ders Notları" tablosundan mı okundu? Öyleyse o
+  /// derslerin tabloda olmayan kayıtlı notları yanlış aktarılmış demektir.
+  bool tamTablo = false;
+
   bool get bos => sinavlar.isEmpty && yilSonlari.isEmpty && notlar.isEmpty;
   int get adet => sinavlar.length + yilSonlari.length + notlar.length;
 
   /// Başka bir sonucu tekrarsız ekler (aynı not için yenisi geçerli olur).
   void ekle(EkranSonucu d) {
+    if (d.tamTablo) tamTablo = true;
     for (final x in d.sinavlar) {
       if (!sinavlar.any((y) => y.ders == x.ders && y.tarih == x.tarih)) sinavlar.add(x);
     }
@@ -81,6 +86,10 @@ const _aylar = {
 String? dersAdiBul(String metin) {
   final k = KitapKatalog.kelimelereAyir(metin).join(' ');
   if (k.isEmpty) return null;
+  if (k.contains('ahlak ve vatandaslik')) return 'Ahlak ve Vatandaşlık Eğitimi';
+  if (k.contains('cevre egitimi')) return 'Çevre Eğitimi';
+  if (k.contains('gorgu kurallari')) return 'Görgü Kuralları ve Nezaket';
+  if (k.contains('matematik uygulamalari')) return 'Matematik Uygulamaları';
   if (k.contains('inkilap') || k.contains('ataturkculuk')) return 'T.C. İnkılap Tarihi';
   if (k.contains('din kulturu') || k.startsWith('din ')) return 'Din Kültürü';
   if (k.contains('turkce')) return 'Türkçe';
@@ -98,7 +107,6 @@ String? dersAdiBul(String metin) {
   if (k.contains('rehberlik')) return 'Rehberlik';
   if (k.contains('sosyal bilgiler')) return 'Sosyal Bilgiler';
   if (k.contains('peygamberimizin') || k.contains('kuran')) return 'Seçmeli Din';
-  if (k.contains('matematik uygulamalari')) return 'Matematik Uygulamaları';
   return null;
 }
 
@@ -117,9 +125,17 @@ class EkranOkuyucu {
             for (final l in b.lines)
               if (l.text.trim().isNotEmpty) _Satir(l.text.trim(), l.boundingBox),
         ]..sort((a, b) => a.y.compareTo(b.y));
+        final kelimeler = [
+          for (final b in metin.blocks)
+            for (final l in b.lines)
+              for (final e in l.elements) (e.text.trim(), e.boundingBox),
+        ];
+        // Ders notları tablosuysa yalnızca tablo okunur: alttaki açıklama
+        // yazılarındaki tarih ve sayılar sınav ya da not sanılmasın.
+        if (notTablosuOku(kelimeler, sonuc)) continue;
         _sinavTarihleri(satirlar, sonuc);
         _yilSonlari(satirlar, sonuc);
-        if (!_eokulNotTablosu(metin, sonuc)) _notlar(satirlar, sonuc);
+        _notlar(satirlar, sonuc);
       }
     } finally {
       await tanima.close();
@@ -127,97 +143,88 @@ class EkranOkuyucu {
     return sonuc;
   }
 
-  /// e-Okul "Öğrencinin Ders Notları" tablosunun ekran görüntüsü: sütunlar
-  /// ikinci başlık satırındaki 1 2 | 1 2 | 1 2 3 | Ort. | Puan konumlarından
-  /// bulunur, her sayı en yakın sütuna yerleştirilir. Tablo bulunamazsa false.
-  static bool _eokulNotTablosu(RecognizedText metin, EkranSonucu out) {
-    final el = <(String, Rect)>[
-      for (final b in metin.blocks)
-        for (final l in b.lines)
-          for (final e in l.elements)
-            if (e.text.trim().isNotEmpty) (e.text.trim(), e.boundingBox),
+  /// e-Okul "Öğrencinin Ders Notları" tablosunun ekran görüntüsü.
+  /// Sütunlar başlık yazılarından bulunur (Sınav Puanları | Projeler | Ders
+  /// Etkinliklerine Katılım); alttaki 1-2-3 rakamlarını yazı tanıma çoğu zaman
+  /// atladığı için onlara güvenilmez. Ort. ve Puan sütunları not sayılmaz.
+  /// Görüntü bu tablo değilse false döner.
+  static bool notTablosuOku(List<(String, Rect)> kelimeler, EkranSonucu out) {
+    final el = [
+      for (final e in kelimeler)
+        if (e.$1.trim().isNotEmpty) (e.$1.trim(), _katla(e.$1), e.$2),
     ];
-    Rect? baslik;
+    Rect? projeler;
     for (final e in el) {
-      if (e.$1.toUpperCase().replaceAll('İ', 'I') == 'DERSLER') {
-        baslik = e.$2;
+      if (e.$2 == 'projeler') {
+        projeler = e.$3;
         break;
       }
     }
-    if (baslik == null) return false;
-    final h = baslik.height;
-    // İkinci başlık satırı: DERSLER'in hizasından biraz aşağıya kadar.
-    final alt = el
-        .where((e) =>
-            e.$2.center.dy > baslik!.top - h &&
-            e.$2.center.dy < baslik.bottom + h * 3 &&
-            e.$2.center.dx > baslik.right)
-        .toList();
-    String rakam(String t) => t.replaceAll(RegExp(r'^[lI|]$'), '1');
-    final rakamlar = alt.where((e) => RegExp(r'^[123]$').hasMatch(rakam(e.$1))).toList()
-      ..sort((a, b) => a.$2.center.dx.compareTo(b.$2.center.dx));
-    if (rakamlar.length < 7) return false;
-    final ilk7 = rakamlar.take(7).toList();
-    if (ilk7.map((e) => rakam(e.$1)).join() != '1212123') return false;
-    final sutunX = [for (final e in ilk7) e.$2.center.dx];
-    // Ort. ve Puan sütunları (bu sütunlardaki sayılar not değildir)
-    for (final ad in ['ORT', 'PUAN']) {
-      final adaylar = alt
-          .where((e) => e.$1.toUpperCase().startsWith(ad) && e.$2.center.dx > sutunX.last)
-          .toList()
-        ..sort((a, b) => b.$2.center.dy.compareTo(a.$2.center.dy));
-      if (adaylar.isNotEmpty) sutunX.add(adaylar.first.$2.center.dx);
+    if (projeler == null) return false;
+    final pj = projeler;
+    final baslik = el
+        .where((e) => (e.$3.center.dy - pj.center.dy).abs() < pj.height)
+        .toList()
+      ..sort((a, b) => a.$3.left.compareTo(b.$3.left));
+    Rect? sinav, puanlari, katilim;
+    double? etkinlikSol;
+    for (final e in baslik) {
+      if (e.$2.contains('sinav')) sinav ??= e.$3;
+      if (e.$2.contains('puanlari')) puanlari ??= e.$3;
+      if (e.$2.contains('katilim')) katilim ??= e.$3;
+      if (e.$3.left >= pj.right) etkinlikSol ??= e.$3.left;
     }
-    const turler = [
-      ('yazili', 1), ('yazili', 2), ('proje', 1), ('proje', 2),
-      ('performans', 1), ('performans', 2), ('performans', 3),
-    ];
-    final basY = ilk7.map((e) => e.$2.bottom).reduce((a, b) => a > b ? a : b);
-    final govde = el.where((e) => e.$2.center.dy > basY + 2).toList()
-      ..sort((a, b) => a.$2.center.dy.compareTo(b.$2.center.dy));
-    // Satırlara ayır
-    final satirlar = <List<(String, Rect)>>[];
+    if (sinav == null || puanlari == null) return false;
+    // Tablo bulundu ama sütunlar belirsiz: tahminle yanlış not yazma.
+    if (katilim == null || etkinlikSol == null) return true;
+
+    final x0 = sinav.left - pj.height * 0.5;
+    final x1 = (puanlari.right + pj.left) / 2;
+    final x2 = (pj.right + etkinlikSol) / 2;
+    final x3 = katilim.right + pj.height * 0.3;
+    (String, int)? sutun(double x) {
+      if (x < x0 || x > x3) return null;
+      if (x < x1) return ('yazili', (x - x0) / (x1 - x0) < 0.6 ? 1 : 2);
+      if (x < x2) return ('proje', (x - x1) / (x2 - x1) < 0.5 ? 1 : 2);
+      final o = (x - x2) / (x3 - x2);
+      return ('performans', o < 0.37 ? 1 : (o < 0.69 ? 2 : 3));
+    }
+
+    // Başlığın altını satırlara ayır
+    final govde = el.where((e) => e.$3.center.dy > pj.bottom).toList()
+      ..sort((a, b) => a.$3.center.dy.compareTo(b.$3.center.dy));
+    final satirlar = <List<(String, String, Rect)>>[];
     for (final e in govde) {
       if (satirlar.isNotEmpty) {
         final r = satirlar.last;
-        final y = r.first.$2.center.dy;
-        if ((e.$2.center.dy - y).abs() < e.$2.height * 0.6) {
+        final y = r.map((x) => x.$3.center.dy).reduce((a, b) => a + b) / r.length;
+        if ((e.$3.center.dy - y).abs() < pj.height * 0.7) {
           r.add(e);
           continue;
         }
       }
       satirlar.add([e]);
     }
-    final sinir = sutunX.first - (sutunX[1] - sutunX[0]);
-    var bulunan = 0;
+    var basladi = false;
     for (final r in satirlar) {
-      r.sort((a, b) => a.$2.left.compareTo(b.$2.left));
-      final ad = r.where((e) => e.$2.center.dx < sinir).map((e) => e.$1).join(' ');
+      r.sort((a, b) => a.$3.left.compareTo(b.$3.left));
+      final ad = r.where((e) => e.$3.center.dx < x0).map((e) => e.$1).join(' ');
+      final k = _katla(ad);
+      if (k.contains('not hesaplama') || k.startsWith('onemli')) break; // tablo bitti
       final ders = dersAdiBul(ad);
       if (ders == null) continue;
-      for (final e in r.where((e) => e.$2.center.dx >= sinir)) {
-        final v = _ekranNot(e.$1);
-        if (v == null) continue;
-        var en = 0;
-        for (var i = 1; i < sutunX.length; i++) {
-          if ((sutunX[i] - e.$2.center.dx).abs() < (sutunX[en] - e.$2.center.dx).abs()) en = i;
-        }
-        if (en >= turler.length) continue; // Ort. / Puan
-        final (tur, sira) = turler[en];
-        final n = OkunanNot(ders, tur, sira, v);
+      basladi = true;
+      for (final e in r) {
+        final s = sutun(e.$3.center.dx);
+        final v = s == null ? null : _notDegeri(e.$1);
+        if (s == null || v == null) continue;
+        final n = OkunanNot(ders, s.$1, s.$2, v);
         out.notlar.removeWhere((x) => x.ayni(n));
         out.notlar.add(n);
-        bulunan++;
       }
     }
-    return bulunan > 0;
-  }
-
-  static double? _ekranNot(String c) {
-    final m = RegExp(r'^(\d{1,3})(?:[.,](\d{1,4}))?$').firstMatch(c.trim());
-    if (m == null) return null;
-    final v = double.tryParse('${m.group(1)}.${m.group(2) ?? '0'}');
-    return (v != null && v >= 0 && v <= 100) ? v : null;
+    if (basladi) out.tamTablo = true;
+    return true;
   }
 
   static final _tarihRe = RegExp(r'(\d{1,2})\s*([A-Za-zÇĞİÖŞÜçğıöşü]+)\s*(20\d\d)');
@@ -367,9 +374,13 @@ class EkranOkuyucu {
       for (final r in satirlar)
         if (r.any((c) => c.trim().isNotEmpty)) [for (final c in r) c.trim()],
     ];
+    _metinEokulNotTablosu(rows, out);
+    if (out.notlar.isNotEmpty) {
+      out.tamTablo = true;
+      return out;
+    }
     _metinSinavlar(rows, out);
     _metinYilSonlari(rows, out);
-    _metinEokulNotTablosu(rows, out);
     if (out.notlar.isEmpty) _metinNotTablosu(rows, out);
     if (out.notlar.isEmpty) _metinNotSatirlari(rows, out);
     return out;

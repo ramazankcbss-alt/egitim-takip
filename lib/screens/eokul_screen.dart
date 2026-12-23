@@ -24,7 +24,7 @@ const sayfaOkumaJs = r'''
         var tr=trs[i];
         if(tr.querySelector('table')) continue;
         var c=[];
-        for(var k=0;k<tr.cells.length;k++){c.push(temiz(tr.cells[k].innerText));}
+        for(var k=0;k<tr.cells.length;k++){var h=tr.cells[k];var m=temiz(h.innerText)||temiz(h.textContent);if(!m){var g=h.querySelector('input:not([type=hidden])');if(g)m=temiz(g.value);}c.push(m);}
         if(c.join('').length) out.push(c);
       }
       var t=(doc.body&&doc.body.innerText)||'';
@@ -107,6 +107,7 @@ class _EOkulEkraniState extends State<EOkulEkrani> {
   int _ilerleme = 0;
   bool _esitleniyor = false;
   bool _otomatikDenendi = false;
+  bool _notEksik = false; // eşitleme bitti ama ders notları okunamadı
   String? _durum;
   Timer? _gecikme;
   Completer<void>? _yuklendi;
@@ -276,10 +277,13 @@ class _EOkulEkraniState extends State<EOkulEkrani> {
               sure: const Duration(seconds: 12));
         }
         await Future<void>.delayed(const Duration(milliseconds: 1500));
-        if (await _sayfayiOku(ad) == 0) {
-          // Tablo geç yükleniyor olabilir: biraz bekleyip yeniden oku.
-          await Future<void>.delayed(const Duration(milliseconds: 2500));
-          await _sayfayiOku(ad);
+        final notSayfasi = ad == 'Not Bilgisi';
+        // Tablo geç yüklenebilir: bilgi gelene kadar birkaç kez oku.
+        for (var i = 0; i < 4 && mounted; i++) {
+          final yeni = await _sayfayiOku(ad);
+          if (notSayfasi ? _toplanan.notlar.isNotEmpty : yeni > 0) break;
+          if (!notSayfasi && i >= 1) break;
+          await Future<void>.delayed(const Duration(milliseconds: 2000));
         }
       } catch (_) {
         eksik.add(ad);
@@ -320,9 +324,33 @@ class _EOkulEkraniState extends State<EOkulEkrani> {
       ));
       return;
     }
+    if (_toplanan.notlar.isEmpty) {
+      // Ekranı kapatma: kullanıcı not sayfasını kendisi açıp okutabilsin.
+      setState(() => _notEksik = true);
+      return;
+    }
+    _bitir();
+  }
+
+  void _bitir() {
     EOkulEkrani.sonMetin =
         _metinler.entries.map((e) => '=== ${e.key} ===\n${e.value}').join('\n\n');
     Navigator.pop(context, _toplanan);
+  }
+
+  /// Kullanıcının açtığı sayfayı okur; not bulunursa sonuçlarla döner.
+  Future<void> _buSayfayiOku() async {
+    await _sayfayiOku('Elle açılan sayfa');
+    if (!mounted) return;
+    if (_toplanan.notlar.isNotEmpty) {
+      _bitir();
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      duration: const Duration(seconds: 10),
+      content: const Text('Bu sayfada ders notu bulunamadı. Notların göründüğünden emin olun.'),
+      action: SnackBarAction(label: 'Metni kopyala', onPressed: _metniKopyala),
+    ));
   }
 
   Future<void> _metniKopyala() async {
@@ -426,7 +454,34 @@ class _EOkulEkraniState extends State<EOkulEkrani> {
             elevation: 8,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-              child: Row(
+              child: _notEksik && !_esitleniyor
+                  ? Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const Text(
+                          'Ders notları kendiliğinden okunamadı. Yukarıdaki sayfada '
+                          '"Öğrencinin Ders Notları"nı açın, notlar görününce '
+                          '"Bu sayfayı oku"ya basın.',
+                          style: TextStyle(fontSize: 13),
+                        ),
+                        const SizedBox(height: 8),
+                        Row(children: [
+                          Expanded(
+                            child: OutlinedButton(
+                                onPressed: _bitir, child: const Text('Notsuz devam')),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: FilledButton(
+                                style: FilledButton.styleFrom(backgroundColor: _lacivert),
+                                onPressed: _buSayfayiOku,
+                                child: const Text('Bu sayfayı oku')),
+                          ),
+                        ]),
+                      ],
+                    )
+                  : Row(
                 children: [
                   Expanded(
                     child: Text(
