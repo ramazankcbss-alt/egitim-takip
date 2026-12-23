@@ -10,6 +10,8 @@ on:
     # Günlük deneme içerikleri yeni sürüm derlemez
     paths-ignore:
       - 'icerik/**'
+      - 'ci/veri/**'
+      - '.github/workflows/veri.yml'
   workflow_dispatch:
 
 permissions:
