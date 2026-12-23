@@ -83,7 +83,7 @@ void main() {
     expect(tek('I 7/A İNGİLİZCE ÖDEVİ KELİMELER'), 'İngilizce: Kelimeler');
     expect(tek('7/A İNKILAP TARİHİ ÖDEVİ : ⏳SAYFA 15-54 ARASI'),
         'T.C. İnkılap Tarihi: Sayfa 15-54 arası');
-    expect(tek('FEN BİLİMLERİ ÖDEVLERİ :'), startsWith('Fen Bilimleri: Ödev grupta'));
+    expect(grupMesajiCoz('🟥 FEN BİLİMLERİ\n      ÖDEVLERİ :'), isNull);
     final m = grupMesajiCoz('''$_kutu
 🟢 HAFTALIK ÖDEVLER
 🟪 MATEMATİK

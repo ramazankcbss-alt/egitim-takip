@@ -337,11 +337,9 @@ KocMesaji? grupMesajiCoz(String ham, {String ad = ''}) {
     final ders = _satirDersi(b.group(1)!)!;
     final o = RegExp(r'[ÖöOo][Dd][Ee][Vv][A-Za-zÇĞİÖŞÜçğıöşü]*\s*[:;.–-]*\s*').firstMatch(duz);
     final icerik = o == null ? '' : cumleDuzeni(duz.substring(o.end));
-    return KocMesaji(
-        'liste',
-        ['$ders: ${icerik.isEmpty ? 'Ödev grupta ayrıca gönderilmiş, WhatsApp\'tan bakın.' : icerik}'],
-        metin,
-        eksik: kesik);
+    // "FEN BİLİMLERİ ÖDEVLERİ :" yalnızca bölüm başlığıdır, ödev değildir
+    if (icerik.isEmpty) return null;
+    return KocMesaji('liste', ['$ders: $icerik'], metin, eksik: kesik);
   }
 
   // Tek mesajda birkaç dersin ödevi
@@ -569,6 +567,9 @@ class KocAktarici {
     return n;
   }
 
+  static final _bosOdev = RegExp(
+      r'^[^:]+: (?:ödev[a-zçğıöşü]*\s*:?\s*|Ödev grupta ayrıca gönderilmiş.*)$',
+      caseSensitive: false);
   static final _yenilenen = <String>{};
 
   /// Eski sürümün yanlış ayırdığı grup mesajlarını yeniden işler: hatırlatmalar
@@ -578,6 +579,10 @@ class KocAktarici {
     try {
       for (final n in await KocDb.notlar(o.id).first) {
         if (n.tur == 'duyuru') {
+          await KocDb.yenile(o.id, n, null);
+          continue;
+        }
+        if (n.tur == 'liste' && n.maddeler.every(_bosOdev.hasMatch)) {
           await KocDb.yenile(o.id, n, null);
           continue;
         }
@@ -591,11 +596,9 @@ class KocAktarici {
               KocMesaji(m.tur, m.maddeler, m.metin, eksik: n.eksik), n.tarih);
         }
       }
-      // İçeriği boş eklenmiş ödevler ("Fen Bilimleri: Ödevleri :")
+      // Bölüm başlığından yanlışlıkla eklenmiş ödevler
       for (final h in await Db.homeworks(o.id).first) {
-        if (!h.done &&
-            h.description.startsWith(kocOdevAciklama) &&
-            RegExp(r'^[^:]+: ödev[a-zçğıöşü]*\s*:?\s*$', caseSensitive: false).hasMatch(h.title)) {
+        if (grupOdeviMi(h.title, h.description) && _bosOdev.hasMatch(h.title)) {
           await Db.deleteDoc(o.id, 'homeworks', h.id);
         }
       }
