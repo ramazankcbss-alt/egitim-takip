@@ -47,6 +47,9 @@ class Db {
     'yilSonuNotlari',
     'programEtkinlikleri',
     'osymSinavlari',
+    'kocNotlari',
+    'hizTestleri',
+    'hizGunleri',
   ];
 
   // -------------------------------------------------------------------------

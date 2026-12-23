@@ -60,6 +60,9 @@ jobs:
         # Bildirim paketi sabit ana sürümde tutulur (kod onun API'sine göre yazıldı).
         run: flutter pub upgrade --major-versions firebase_core firebase_auth cloud_firestore flutter_lints
 
+      - name: Kod analizi (hata varsa uzun derlemeye girmeden durur)
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings lib test
+
       - name: Testler
         run: flutter test
 
@@ -73,13 +76,21 @@ jobs:
         # üzerinden kurulmasını engelliyor. Öğrencinin bu izne ihtiyacı yok.
         run: |
           sed -i '/android.permission.READ_SMS/d' android/app/src/main/AndroidManifest.xml
+          python3 - <<'PY'
+          import re
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p, encoding="utf-8").read()
+          s = re.sub(r"\s*<service[^>]*WhatsAppDinleyici.*?</service>", "", s, flags=re.S)
+          open(p, "w", encoding="utf-8").write(s)
+          PY
           flutter build apk --release --build-number=$SURUM --dart-define=BUILD_NUMBER=$SURUM \
             --dart-define=OGRENCI=true --dart-define=APK_ADI=egitim-takip-ogrenci.apk
           cd build/app/outputs/flutter-apk
           mv app-release.apk egitim-takip-ogrenci.apk
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt | sort -V | tail -1)
           "$AAPT" dump permissions egitim-takip-ogrenci.apk | tee izinler.txt
-          if grep -qE "SMS|BIND_NOTIFICATION_LISTENER|ACCESSIBILITY" izinler.txt; then
+          "$AAPT" dump xmltree egitim-takip-ogrenci.apk AndroidManifest.xml >> izinler.txt
+          if grep -qE "READ_SMS|RECEIVE_SMS|BIND_NOTIFICATION_LISTENER|BIND_ACCESSIBILITY" izinler.txt; then
             echo "::error::Öğrenci sürümünde hassas izin kaldı"; exit 1
           fi
           python3 "$GITHUB_WORKSPACE/ci/imza_kontrol.py" egitim-takip-ogrenci.apk "$GITHUB_WORKSPACE/ci/egitim-takip.p12"

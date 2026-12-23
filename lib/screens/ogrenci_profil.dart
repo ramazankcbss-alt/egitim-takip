@@ -20,8 +20,9 @@ const kpssDuzeyleri = ['Lisans', 'Önlisans', 'Ortaöğretim'];
 const secilebilirSekmeler = <(String, String)>[
   ('ags', 'AGS Hazırlık (AGS hedefinde)'),
   ('oneriler', 'Önerilerim'),
+  ('hiz', 'Hız Çalışması'),
   ('odevler', 'Ödevler'),
-  ('plan', 'Plan'),
+  ('plan', 'Koç ve Plan'),
   ('program', 'Program'),
   ('soru', 'Soru Takibi'),
   ('okul', 'Okul'),

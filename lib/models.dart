@@ -80,6 +80,7 @@ class Student {
     this.dersler = const [],
     this.gizliSekmeler = const [],
     this.bireysel = false,
+    this.kocAdi = '',
   });
 
   final String id;
@@ -95,6 +96,9 @@ class Student {
   final List<String> dersler;
   final List<String> gizliSekmeler;
   final bool bireysel;
+
+  /// Dershane / eğitim koçunun adı (koç sekmesinin başlığı).
+  final String kocAdi;
 
   int? get yas => dogumYili == null ? null : DateTime.now().year - dogumYili!;
   final String inviteCode;
@@ -121,6 +125,7 @@ class Student {
       dersler: _strList(m['dersler']),
       gizliSekmeler: _strList(m['gizliSekmeler']),
       bireysel: m['bireysel'] == true,
+      kocAdi: _str(m['kocAdi']),
     );
   }
 }

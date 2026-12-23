@@ -10,6 +10,8 @@ import 'ogrenci_profil.dart';
 import 'modules/homework_tab.dart';
 import 'modules/lgs_tab.dart';
 import 'modules/okul_tab.dart';
+import 'modules/hiz_tab.dart';
+import 'modules/koc_tab.dart';
 import 'modules/oneriler_tab.dart';
 import 'modules/ags_tab.dart';
 import 'modules/osym_tab.dart';
@@ -91,10 +93,15 @@ class _StudentScreenState extends State<StudentScreen> {
             (const Tab(icon: Icon(Icons.local_fire_department_outlined), text: 'AGS Hazırlık'), AgsTab(student: s, me: me)),
           if (lgs)
             (const Tab(icon: Icon(Icons.flag_outlined), text: 'LGS Deneme'), LgsTab(student: s, me: me)),
+          if (lgs && acik('hiz'))
+            (const Tab(icon: Icon(Icons.timer_outlined), text: 'Hız Çalışması'), HizTab(student: s, me: me)),
           if (acik('odevler'))
             (const Tab(icon: Icon(Icons.assignment_outlined), text: 'Ödevler'), HomeworkTab(student: s, me: me)),
           if (acik('plan'))
-            (const Tab(icon: Icon(Icons.calendar_month_outlined), text: 'Plan'), PlanTab(student: s, me: me)),
+            lgs || s.kocAdi.isNotEmpty
+                ? (Tab(icon: const Icon(Icons.support_agent), text: s.kocAdi.isEmpty ? 'Koçum' : s.kocAdi),
+                    KocTab(student: s, me: me))
+                : (const Tab(icon: Icon(Icons.calendar_month_outlined), text: 'Plan'), PlanTab(student: s, me: me)),
           if (acik('program'))
             (const Tab(icon: Icon(Icons.schedule), text: 'Program'), ProgramTab(student: s, me: me)),
           if (acik('soru'))

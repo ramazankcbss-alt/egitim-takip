@@ -81,6 +81,30 @@ if "OtaUpdateFileProvider" not in m:
         </receiver>
 """
     m = m.replace("    </application>", ota + "    </application>", 1)
+# Koçun WhatsApp mesajları: bildirim dinleyici ve sohbet paylaşımı
+if "WhatsAppDinleyici" not in m:
+    m = m.replace("    </application>", """        <service
+            android:name=".WhatsAppDinleyici"
+            android:label="Eğitim Takip - koç mesajları"
+            android:exported="false"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService"/>
+            </intent-filter>
+        </service>
+    </application>""", 1)
+    m = m.replace("</activity>", """    <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/*"/>
+                <data android:mimeType="application/zip"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+        </activity>""", 1)
 yaz(MANIFEST, m)
 
 xml_klasor = os.path.join(APP, "src", "main", "res", "xml")
@@ -186,6 +210,9 @@ hedef = aktiviteler[0]
 paket = re.search(r"^package\s+([\w.]+)", oku(hedef), re.M).group(1)
 sablon = oku(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kotlin", "MainActivity.kt"))
 yaz(hedef, sablon.replace("package PAKET", "package " + paket, 1))
+dinleyici = oku(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kotlin", "WhatsAppDinleyici.kt"))
+yaz(os.path.join(os.path.dirname(hedef), "WhatsAppDinleyici.kt"),
+    dinleyici.replace("package PAKET", "package " + paket, 1))
 print("MainActivity yazıldı:", hedef)
 
 # --- ML Kit metin tanıma: R8 küçültmede diğer alfabe sınıfları için uyarıları sustur

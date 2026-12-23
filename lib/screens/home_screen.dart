@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models.dart';
 import '../services/db.dart';
 import '../services/guncelleme.dart';
+import '../services/koc_notlari.dart';
 import '../services/notifications.dart';
 import '../services/sms_aktarici.dart';
 import '../widgets/common.dart';
@@ -33,6 +34,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       await Bildirim.izinIste();
       if (mounted) await Guncelleme.kontrolEt(context);
       if (mounted) await _smsTara();
+      if (mounted) await _kocTara();
     });
   }
 
@@ -48,9 +50,59 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
+  bool _kocCalisiyor = false;
+
+  /// WhatsApp bildirimlerinden yakalanan ya da uygulamaya paylaşılan koç mesajları.
+  Future<void> _kocTara() async {
+    if (_kocCalisiyor) return;
+    _kocCalisiyor = true;
+    try {
+      final eklenen = await KocAktarici.tara(widget.me);
+      if (eklenen.isNotEmpty && mounted) {
+        showInfo(context, 'Koçtan yeni not eklendi. ${eklenen.last}');
+      }
+      final metin = await KocAktarici.paylasilan();
+      if (metin == null || metin.trim().isEmpty || !mounted) return;
+      final l = await Db.myStudents(widget.me).first;
+      if (!mounted || l.isEmpty) return;
+      final secilen = l.length == 1
+          ? l.first
+          : await showDialog<Student>(
+              context: context,
+              builder: (ctx) => SimpleDialog(
+                title: const Text('Koç mesajları kime eklensin?'),
+                children: [
+                  for (final o in l)
+                    SimpleDialogOption(
+                      onPressed: () => Navigator.pop(ctx, o),
+                      child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6), child: Text(o.name)),
+                    ),
+                ],
+              ),
+            );
+      if (secilen == null || !mounted) return;
+      final (bulunan, yeni) =
+          await KocAktarici.metinEkle(widget.me, secilen.id, metin, DateTime.now());
+      if (!mounted) return;
+      showInfo(
+          context,
+          bulunan == 0
+              ? 'Paylaşılan metinde koç mesajı bulunamadı.'
+              : '${secilen.name}: $bulunan koç mesajı bulundu, $yeni yeni not eklendi.');
+    } catch (e) {
+      if (mounted) showError(context, e);
+    } finally {
+      _kocCalisiyor = false;
+    }
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _smsTara();
+    if (state == AppLifecycleState.resumed) {
+      _smsTara();
+      _kocTara();
+    }
   }
 
   @override

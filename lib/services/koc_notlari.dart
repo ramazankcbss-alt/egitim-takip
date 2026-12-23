@@ -1,0 +1,296 @@
+import 'dart:io' show Platform;
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+import '../models.dart';
+import 'db.dart';
+import 'kitap_katalog.dart';
+import 'notifications.dart';
+
+/// Koçun mesajından çıkarılan bilgi (henüz kaydedilmemiş).
+class KocMesaji {
+  KocMesaji(this.tur, this.maddeler, this.metin, {this.eksik = false});
+
+  /// 'analiz' | 'devamsizlik' | 'odev'
+  final String tur;
+  final List<String> maddeler;
+  final String metin;
+
+  /// Bildirimde yarıda kesilmiş olabilir.
+  final bool eksik;
+}
+
+/// Kaydedilmiş koç notu.
+class KocNotu {
+  KocNotu({
+    required this.id,
+    required this.tur,
+    required this.tarih,
+    required this.maddeler,
+    required this.metin,
+    required this.eksik,
+  });
+
+  final String id;
+  final String tur;
+  final DateTime tarih;
+  final List<String> maddeler;
+  final String metin;
+  final bool eksik;
+
+  String get turAdi => switch (tur) {
+        'devamsizlik' => 'Devamsızlık',
+        'odev' => 'Ödev uyarısı',
+        _ => 'Haftalık analiz',
+      };
+
+  factory KocNotu.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
+    final m = d.data() ?? const <String, dynamic>{};
+    final t = m['tarih'];
+    final l = m['maddeler'];
+    return KocNotu(
+      id: d.id,
+      tur: '${m['tur'] ?? 'analiz'}',
+      tarih: t is Timestamp ? t.toDate() : DateTime.now(),
+      maddeler: l is List ? l.map((e) => '$e').toList() : const [],
+      metin: '${m['metin'] ?? ''}',
+      eksik: m['eksik'] == true,
+    );
+  }
+}
+
+String _katla(String s) => KitapKatalog.kelimelereAyir(s).join(' ');
+
+/// BÜYÜK HARFLİ cümleyi okunur hâle getirir.
+String cumleDuzeni(String s) {
+  final k = s
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim()
+      .replaceAll('I', 'ı')
+      .replaceAll('İ', 'i')
+      .toLowerCase();
+  return k.replaceAllMapped(RegExp(r'(^|[.!?]\s+)([a-zçğıöşü])'), (m) {
+    final h = m.group(2)!;
+    return '${m.group(1)}${h == 'i' ? 'İ' : h.toUpperCase()}';
+  });
+}
+
+final _renkliKutu = RegExp('[\u{1F7E0}-\u{1F7EB}\u{1F534}\u{1F535}\u{1F6D1}]', unicode: true);
+
+/// Koçun WhatsApp mesajını çözer; koçluk mesajı değilse null.
+KocMesaji? kocMesajiCoz(String ham) {
+  final metin = ham.trim();
+  final k = _katla(metin);
+  final gore = RegExp(r'SONUCUNA\s+G[ÖO]RE\s*:?', caseSensitive: false).firstMatch(metin);
+  if (gore != null && k.contains('analiz')) {
+    if (k.contains('katilim saglamamistir')) {
+      return KocMesaji('devamsizlik', ['Eğitim koçluğu dersine katılmadı.'], metin);
+    }
+    // Mesajlar renkli kutularla biter; bitmiyorsa sonu kesilmiştir.
+    final sonHal = metin.replaceAll(RegExp(r'[\s\uFE0F]+$'), '');
+    final kesik = !RegExp('(?:[\u{1F7E0}-\u{1F7EB}])\$', unicode: true).hasMatch(sonHal);
+    final govde = metin.substring(gore.end).replaceAll(_renkliKutu, ' ');
+    final maddeler = <String>[];
+    final parcalar = RegExp(r'(?:^|\n)\s*\d{1,2}\s*[-–.)]\s*').allMatches(govde).toList();
+    for (var i = 0; i < parcalar.length; i++) {
+      final son = i + 1 < parcalar.length ? parcalar[i + 1].start : govde.length;
+      final m = cumleDuzeni(govde.substring(parcalar[i].end, son));
+      if (m.isNotEmpty) maddeler.add(m);
+    }
+    if (parcalar.isEmpty) {
+      final m = cumleDuzeni(govde);
+      if (m.isNotEmpty) maddeler.add(m);
+    }
+    if (maddeler.isEmpty && !kesik) return null;
+    return KocMesaji('analiz', maddeler, metin, eksik: kesik);
+  }
+  if (k.contains('katilmamistir')) {
+    return KocMesaji('devamsizlik',
+        [k.contains('kamp') ? 'Kamp programına katılmadı.' : 'Derslere katılmadı.'], metin);
+  }
+  if (k.contains('eksik') &&
+      (k.startsWith('odevi') || (k.contains('odevi') && k.contains('odev kontrol')))) {
+    return KocMesaji('odev', ['Ödevlerinde sürekli eksik olduğu bildirildi.'], metin);
+  }
+  return null;
+}
+
+final _satirBasi = RegExp(
+    r'^[\u200e\u200f]*\[?(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?,?\s+(\d{1,2}):(\d{2})(?::\d{2})?\]?\s*(?:[-–]\s*)?',
+    multiLine: true);
+
+/// Dışa aktarılmış sohbeti ya da topluca kopyalanmış mesajları ayırır.
+/// Böyle bir düzen yoksa boş liste döner.
+List<(DateTime, String)> sohbetAyir(String metin, {DateTime? simdi}) {
+  final n = simdi ?? DateTime.now();
+  final m = _satirBasi.allMatches(metin).toList();
+  final out = <(DateTime, String)>[];
+  for (var i = 0; i < m.length; i++) {
+    final son = i + 1 < m.length ? m[i + 1].start : metin.length;
+    final govde = metin.substring(m[i].end, son);
+    final ad = RegExp(r'^[^:\n]{1,60}:\s?').firstMatch(govde);
+    if (ad == null) continue;
+    int s(int g) => int.parse(m[i].group(g)!);
+    var yil = m[i].group(3) == null ? n.year : s(3);
+    if (yil < 100) yil += 2000;
+    var t = DateTime(yil, s(2), s(1), s(4), s(5));
+    if (m[i].group(3) == null && t.isAfter(n.add(const Duration(days: 1)))) {
+      t = DateTime(yil - 1, s(2), s(1), s(4), s(5));
+    }
+    out.add((t, govde.substring(ad.end)));
+  }
+  return out;
+}
+
+class KocDb {
+  KocDb._();
+
+  static CollectionReference<Map<String, dynamic>> _sub(String sid) =>
+      FirebaseFirestore.instance.collection('students').doc(sid).collection('kocNotlari');
+
+  static Stream<List<KocNotu>> notlar(String sid) => _sub(sid)
+      .orderBy('tarih', descending: true)
+      .limit(200)
+      .snapshots()
+      .map((s) => s.docs.map(KocNotu.fromDoc).toList());
+
+  /// Aynı günün aynı tür notu tek kayıttır; yarım kalmış not tam metinle
+  /// değiştirilir. Yeni bilgi eklendiyse true döner.
+  static Future<bool> kaydet(
+      String sid, AppUser me, KocMesaji m, DateTime tarih, String kaynak) async {
+    String iki(int n) => n.toString().padLeft(2, '0');
+    final ref = _sub(sid).doc('${tarih.year}${iki(tarih.month)}${iki(tarih.day)}-${m.tur}');
+    final veri = <String, dynamic>{
+      'tur': m.tur,
+      'tarih': Timestamp.fromDate(tarih),
+      'maddeler': m.maddeler,
+      'metin': m.metin.length > 8000 ? m.metin.substring(0, 8000) : m.metin,
+      'eksik': m.eksik,
+      'kaynak': kaynak,
+    };
+    final d = await ref.get();
+    if (!d.exists) {
+      await ref.set({...veri, 'createdBy': me.uid, 'createdAt': Timestamp.now()});
+      return true;
+    }
+    final eski = KocNotu.fromDoc(d);
+    if (!eski.eksik || (m.eksik && m.metin.length <= eski.metin.length)) return false;
+    await ref.update({...veri, 'updatedAt': Timestamp.now()});
+    return true;
+  }
+}
+
+/// WhatsApp bildirimlerinden yakalanan ve paylaşılan koç mesajlarını işler.
+class KocAktarici {
+  KocAktarici._();
+
+  static const _kanal = MethodChannel('egitim_takip/koc');
+  static bool _calisiyor = false;
+
+  static bool get destekleniyor => !kIsWeb && Platform.isAndroid;
+
+  /// WhatsApp bildirimi okuma yalnızca veli sürümünde vardır (hassas izin).
+  static bool get okumaVar => destekleniyor && !const bool.fromEnvironment('OGRENCI');
+
+  static Future<T?> _cagir<T>(String ad, [Object? arg]) async {
+    if (!destekleniyor) return null;
+    try {
+      return await _kanal.invokeMethod<T>(ad, arg);
+    } catch (e) {
+      debugPrint('Koç kanalı ($ad): $e');
+      return null;
+    }
+  }
+
+  static Future<bool> izinVar() async => await _cagir<bool>('izinVar') ?? false;
+  static Future<void> izinAc() => _cagir<bool>('izinAc');
+  static Future<void> uygulamaBilgisi() => _cagir<bool>('uygulamaBilgisi');
+  static Future<void> ekranAcik(bool acik) => _cagir<bool>('ekranAcik', {'acik': acik});
+  static Future<String?> paylasilan() => _cagir<String>('paylasilan');
+
+  /// (gönderen adı, öğrenci kimliği)
+  static Future<(String, String)> ayar() async {
+    final m = await _cagir<Map<dynamic, dynamic>>('ayar');
+    return ('${m?['gonderen'] ?? ''}', '${m?['ogrenci'] ?? ''}');
+  }
+
+  static Future<void> ayarla(String gonderen, String sid) =>
+      _cagir<bool>('ayarla', {'gonderen': gonderen, 'ogrenci': sid});
+
+  /// Mesajda adı geçen öğrenci: önce tam ad, sonra yalnızca ilk ad.
+  static Student? ogrenciBul(List<Student> l, String metin, String varsayilan) {
+    final k = KitapKatalog.kelimelereAyir(metin).toSet();
+    for (final o in l) {
+      final ad = KitapKatalog.kelimelereAyir(o.name);
+      if (ad.isNotEmpty && ad.every(k.contains)) return o;
+    }
+    for (final o in l) {
+      final ad = KitapKatalog.kelimelereAyir(o.name);
+      if (ad.isNotEmpty && k.contains(ad.first)) return o;
+    }
+    for (final o in l) {
+      if (o.id == varsayilan) return o;
+    }
+    return null;
+  }
+
+  /// Bildirimlerden yakalanan mesajları işler; eklenenleri döndürür.
+  static Future<List<String>> tara(AppUser me) async {
+    if (!okumaVar || _calisiyor) return const [];
+    _calisiyor = true;
+    final eklenen = <String>[];
+    try {
+      final ham = await _cagir<List<dynamic>>('al') ?? const [];
+      if (ham.isEmpty) return const [];
+      final (_, sid) = await ayar();
+      final ogrenciler = await Db.myStudents(me).first;
+      final biten = <String>[];
+      for (final x in ham) {
+        if (x is! Map) continue;
+        final metin = '${x['metin'] ?? ''}';
+        final zaman = x['tarih'];
+        final m = kocMesajiCoz(metin);
+        final o = m == null ? null : ogrenciBul(ogrenciler, metin, sid);
+        if (m != null && o != null) {
+          final t = zaman is num
+              ? DateTime.fromMillisecondsSinceEpoch(zaman.toInt())
+              : DateTime.now();
+          if (await KocDb.kaydet(o.id, me, m, t, 'whatsapp')) {
+            final yazi = '${o.name}: ${m.maddeler.isEmpty ? 'yeni koç mesajı' : m.maddeler.first}';
+            eklenen.add(yazi);
+            await Bildirim.goster(Bildirim.kimlik('koc/${x['id']}'), 'Koçtan yeni not', yazi);
+          }
+        }
+        biten.add('${x['id']}');
+      }
+      await _cagir<bool>('sil', {'idler': biten});
+    } catch (e) {
+      debugPrint('Koç mesajları işlenemedi: $e'); // kuyruk durur, sonra yeniden denenir
+    } finally {
+      _calisiyor = false;
+    }
+    return eklenen;
+  }
+
+  /// Yapıştırılan ya da paylaşılan metni kaydeder: (bulunan, eklenen).
+  static Future<(int, int)> metinEkle(
+      AppUser me, String sid, String metin, DateTime tarih) async {
+    final parcalar = sohbetAyir(metin);
+    final l = parcalar.isEmpty ? [(tarih, metin)] : parcalar;
+    var bulunan = 0, eklenen = 0;
+    for (final (t, m) in l) {
+      final c = kocMesajiCoz(m);
+      if (c == null) continue;
+      bulunan++;
+      // Elle eklenen tam metindir; kutusu kopyalanmamış olsa da eksik sayma.
+      final k = c.metin.contains('Devamını okuyun') || c.metin.trimRight().endsWith('...');
+      if (await KocDb.kaydet(
+          sid, me, KocMesaji(c.tur, c.maddeler, c.metin, eksik: k), t, 'elle')) {
+        eklenen++;
+      }
+    }
+    return (bulunan, eklenen);
+  }
+}
