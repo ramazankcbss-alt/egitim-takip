@@ -117,6 +117,16 @@ if "CoreLibraryDesugaringEnabled" not in g and "coreLibraryDesugaringEnabled" no
         sys.exit("compileOptions bloğu bulunamadı")
     g = g.replace("compileOptions {", "compileOptions {\n        " + satir, 1)
 
+# Sürüm derlemesindeki lint kontrolü (lintVital) eklenti kodunda çöküyor
+# (Firebase eklentisi + lint hatası); APK için gerekli değil, kapatılır.
+if "checkReleaseBuilds" not in g:
+    lint = (
+        "    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n"
+        if kotlin_dsl
+        else "    lintOptions {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n"
+    )
+    g = g.replace("android {", "android {\n" + lint, 1)
+
 # Sabit imza: EGITIM_KEYSTORE_PASSWORD tanımlıysa (GitHub Actions'ta gizli
 # ayar olarak) her derleme ci/egitim-takip.p12 ile imzalanır, böylece yeni
 # sürüm eskisinin üzerine kurulabilir. Tanımlı değilse (yerel derleme)
