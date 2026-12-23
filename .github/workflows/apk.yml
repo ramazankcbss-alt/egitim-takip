@@ -14,6 +14,12 @@ on:
       - '.github/workflows/veri.yml'
   workflow_dispatch:
 
+# Art arda iki değişiklikte eski derleme iptal edilir; yoksa geç biten eski
+# sürüm "en son sürüm" olarak işaretlenip güncellemeyi engelleyebiliyor.
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
