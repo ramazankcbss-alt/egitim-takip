@@ -15,7 +15,9 @@ class Guncelleme {
   static const int buSurum = int.fromEnvironment('BUILD_NUMBER');
 
   static const _depo = 'ramazankcbss-alt/egitim-takip';
-  static const _apkAdi = 'egitim-takip.apk';
+  /// Öğrenci sürümü (SMS izni olmayan APK) kendi dosyasıyla güncellenir.
+  static const _apkAdi =
+      String.fromEnvironment('APK_ADI', defaultValue: 'egitim-takip.apk');
 
   static bool _kontrolEdildi = false;
 

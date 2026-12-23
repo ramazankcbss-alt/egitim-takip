@@ -68,6 +68,22 @@ jobs:
           flutter build apk --release --build-number=$SURUM --dart-define=BUILD_NUMBER=$SURUM
           mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/egitim-takip.apk
 
+      - name: Öğrenci APK'sı (SMS izni yok)
+        # Play Protect, SMS izni isteyen uygulamaların tarayıcı / WhatsApp
+        # üzerinden kurulmasını engelliyor. Öğrencinin bu izne ihtiyacı yok.
+        run: |
+          sed -i '/android.permission.READ_SMS/d' android/app/src/main/AndroidManifest.xml
+          flutter build apk --release --build-number=$SURUM --dart-define=BUILD_NUMBER=$SURUM \
+            --dart-define=OGRENCI=true --dart-define=APK_ADI=egitim-takip-ogrenci.apk
+          cd build/app/outputs/flutter-apk
+          mv app-release.apk egitim-takip-ogrenci.apk
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt | sort -V | tail -1)
+          "$AAPT" dump permissions egitim-takip-ogrenci.apk | tee izinler.txt
+          if grep -qE "SMS|BIND_NOTIFICATION_LISTENER|ACCESSIBILITY" izinler.txt; then
+            echo "::error::Öğrenci sürümünde hassas izin kaldı"; exit 1
+          fi
+          python3 "$GITHUB_WORKSPACE/ci/imza_kontrol.py" egitim-takip-ogrenci.apk "$GITHUB_WORKSPACE/ci/egitim-takip.p12"
+
       - name: İmza kontrolü (güncellemeler eskisinin üzerine kurulabilsin)
         run: python3 ci/imza_kontrol.py build/app/outputs/flutter-apk/egitim-takip.apk ci/egitim-takip.p12
 
@@ -81,6 +97,8 @@ jobs:
             ${{ github.event.head_commit.message }}
 
             Telefona ilk kez kurmak için aşağıdaki egitim-takip.apk dosyasına dokunun. Uygulama kuruluysa güncelleme uygulamanın içinden gelir.
-          files: build/app/outputs/flutter-apk/egitim-takip.apk
+          files: |
+            build/app/outputs/flutter-apk/egitim-takip.apk
+            build/app/outputs/flutter-apk/egitim-takip-ogrenci.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

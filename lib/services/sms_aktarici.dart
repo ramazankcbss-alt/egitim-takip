@@ -30,7 +30,10 @@ class SmsAktarici {
   static bool _calisiyor = false;
   static DateTime? _sonTarama;
 
-  static bool get destekleniyor => !kIsWeb && Platform.isAndroid;
+  /// Öğrenci sürümünde SMS izni yoktur, bu bölüm gizlenir.
+  static const _ogrenciSurumu = bool.fromEnvironment('OGRENCI');
+
+  static bool get destekleniyor => !kIsWeb && Platform.isAndroid && !_ogrenciSurumu;
 
   static Future<bool> izinVar() async {
     if (!destekleniyor) return false;
