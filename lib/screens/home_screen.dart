@@ -82,14 +82,33 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               ),
             );
       if (secilen == null || !mounted) return;
+      final grup = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => SimpleDialog(
+          title: const Text('Bu hangi sohbet?'),
+          children: [
+            SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const ListTile(
+                    leading: Icon(Icons.support_agent), title: Text('Koçun kendi sohbeti'))),
+            SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const ListTile(
+                    leading: Icon(Icons.groups_outlined),
+                    title: Text('Sınıf / veli grubu'),
+                    subtitle: Text('Son 30 günün mesajları eklenir'))),
+          ],
+        ),
+      );
+      if (grup == null || !mounted) return;
       final (bulunan, yeni) =
-          await KocAktarici.metinEkle(widget.me, secilen.id, metin, DateTime.now());
+          await KocAktarici.metinEkle(widget.me, secilen.id, metin, DateTime.now(), grup: grup);
       if (!mounted) return;
       showInfo(
           context,
           bulunan == 0
-              ? 'Paylaşılan metinde koç mesajı bulunamadı.'
-              : '${secilen.name}: $bulunan koç mesajı bulundu, $yeni yeni not eklendi.');
+              ? 'Paylaşılan metinde eklenecek mesaj bulunamadı.'
+              : '${secilen.name}: $bulunan mesaj bulundu, $yeni yeni not eklendi.');
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {

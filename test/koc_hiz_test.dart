@@ -70,6 +70,35 @@ void main() {
     expect(sohbetAyir(_analiz), isEmpty);
   });
 
+  test('Grup ödevi derslere ayrılır, duyuru tek madde olur', () {
+    final m = grupMesajiCoz('''$_kutu
+🟢 HAFTALIK ÖDEVLER
+
+🟪 MATEMATİK
+KÖKLÜ SAYILAR TEST 1-4
+
+🟪 FEN BİLİMLERİ: SAYFA 20-25
+
+3- TÜRKÇE
+🔴 MUTLAKA
+🔴 MUTLAKA
+2 DENEME ‼️
+$_kutu''')!;
+    expect(m.tur, 'liste');
+    expect(m.eksik, isFalse);
+    expect(m.maddeler, [
+      'Matematik: Köklü sayılar test 1-4',
+      'Fen Bilimleri: Sayfa 20-25',
+      'Türkçe: Mutlaka 2 deneme',
+    ]);
+    final d = grupMesajiCoz('$_kutu\n🟢 YARIN DERS SAATİ\n10.00 OLARAK DEĞİŞTİ')!;
+    expect(d.tur, 'duyuru');
+    expect(d.eksik, isTrue);
+    expect(d.maddeler.single, 'Yarın ders saati 10.00 olarak değişti');
+    expect(grupMesajiCoz('TAMAM'), isNull);
+    expect(grupMesajiCoz('<Medya dahil edilmedi>'), isNull);
+  });
+
   test('Hedef süre doğruluğa göre değişir', () {
     final h1 = DateTime(2026, 12, 7), h2 = DateTime(2026, 12, 14), simdi = DateTime(2026, 12, 23);
     expect(hedefDakika([], 'Matematik', simdi), 25);

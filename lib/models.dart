@@ -81,6 +81,7 @@ class Student {
     this.gizliSekmeler = const [],
     this.bireysel = false,
     this.kocAdi = '',
+    this.kocGrup = '',
   });
 
   final String id;
@@ -99,6 +100,9 @@ class Student {
 
   /// Dershane / eğitim koçunun adı (koç sekmesinin başlığı).
   final String kocAdi;
+
+  /// Ödevlerin yazıldığı WhatsApp grubunun adı.
+  final String kocGrup;
 
   int? get yas => dogumYili == null ? null : DateTime.now().year - dogumYili!;
   final String inviteCode;
@@ -126,6 +130,7 @@ class Student {
       gizliSekmeler: _strList(m['gizliSekmeler']),
       bireysel: m['bireysel'] == true,
       kocAdi: _str(m['kocAdi']),
+      kocGrup: _str(m['kocGrup']),
     );
   }
 }

@@ -78,9 +78,11 @@ class MainActivity : FlutterActivity() {
                             result.success(true)
                         }
                         "ayar" -> result.success(mapOf(
-                            "gonderen" to KocKuyrugu.gonderen(this), "ogrenci" to KocKuyrugu.ogrenci(this)))
+                            "gonderen" to KocKuyrugu.gonderen(this), "grup" to KocKuyrugu.grup(this),
+                            "ogrenci" to KocKuyrugu.ogrenci(this)))
                         "ayarla" -> {
                             KocKuyrugu.ayarla(this, call.argument<String>("gonderen") ?: "",
+                                call.argument<String>("grup") ?: "",
                                 call.argument<String>("ogrenci") ?: "")
                             result.success(true)
                         }

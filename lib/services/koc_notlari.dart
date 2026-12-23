@@ -13,7 +13,7 @@ import 'notifications.dart';
 class KocMesaji {
   KocMesaji(this.tur, this.maddeler, this.metin, {this.eksik = false});
 
-  /// 'analiz' | 'devamsizlik' | 'odev'
+  /// 'analiz' | 'devamsizlik' | 'odev' (uyarı) | 'liste' (grup ödevi) | 'duyuru'
   final String tur;
   final List<String> maddeler;
   final String metin;
@@ -43,6 +43,8 @@ class KocNotu {
   String get turAdi => switch (tur) {
         'devamsizlik' => 'Devamsızlık',
         'odev' => 'Ödev uyarısı',
+        'liste' => 'Grup ödevi',
+        'duyuru' => 'Grup duyurusu',
         _ => 'Haftalık analiz',
       };
 
@@ -117,6 +119,77 @@ KocMesaji? kocMesajiCoz(String ham) {
   return null;
 }
 
+final _simge = RegExp('[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\u203C\u2049\uFE0F\u20E3\u200D]',
+    unicode: true);
+
+const _dersAnahtar = <(String, String)>[
+  ('turkce', 'Türkçe'),
+  ('paragraf', 'Paragraf'),
+  ('matematik', 'Matematik'),
+  ('fen ', 'Fen Bilimleri'),
+  ('inkilap', 'T.C. İnkılap Tarihi'),
+  ('t c inkilap', 'T.C. İnkılap Tarihi'),
+  ('sosyal', 'Sosyal Bilgiler'),
+  ('ingilizce', 'İngilizce'),
+  ('din kultur', 'Din Kültürü'),
+  ('din ', 'Din Kültürü'),
+];
+
+/// Satır başındaki ders adı ("3- FEN BİLİMLERİ:").
+final _dersBasligi = RegExp(
+    r'^\s*(?:\d{1,2}\s*[-–.)]\s*)?(?:T\.?\s*C\.?\s*)?'
+    r'(?:T[ÜU]RK[ÇC]E|PARAGRAF|MATEMAT[İI]K|FEN(?:\s+B[İI]L[İI]MLER[İI])?|[İI]NG[İI]L[İI]ZCE|'
+    r'[İI]NK[ILİ]+AP(?:\s+TAR[İI]H[İI])?|SOSYAL(?:\s+B[İI]LG[İI]LER)?|'
+    r'D[İI]N(?:\s+K[ÜU]LT[ÜU]R[ÜU])?(?:\s+VE\s+AHLAK(?:\s+B[İI]LG[İI]S[İI])?)?)'
+    r'(?:\s+DERS[İI])?\s*[:–-]?\s*',
+    caseSensitive: false);
+
+String? _satirDersi(String satir) {
+  final k = '${_katla(satir.replaceFirst(RegExp(r'^\s*\d{1,2}\s*[-–.)]\s*'), ''))} ';
+  for (final (a, ad) in _dersAnahtar) {
+    if (k.startsWith(a)) return ad;
+  }
+  return null;
+}
+
+/// Sınıf grubundaki ödev listesi ya da duyuru. Ödev mesajı ders satırlarından
+/// bölünür ("Matematik: ..."); ders başlığı yoksa tek madde olur.
+KocMesaji? grupMesajiCoz(String ham) {
+  final metin = ham.trim();
+  final k = _katla(metin);
+  if (k.length < 20 || k.contains('medya dahil edilmedi')) return null;
+  final sonHal = metin.replaceAll(RegExp(r'[\s\uFE0F]+$'), '');
+  final kutulu = RegExp('^[\u{1F7E0}-\u{1F7EB}]{4}', unicode: true).hasMatch(metin);
+  final kesik = kutulu && !RegExp('[\u{1F7E0}-\u{1F7EB}]\$', unicode: true).hasMatch(sonHal);
+  // Simgeleri at, art arda yinelenen satırları (MUTLAKA MUTLAKA) teke indir
+  final satirlar = <String>[];
+  for (final s in metin.split('\n')) {
+    final t = s.replaceAll(_simge, ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (t.isEmpty || (satirlar.isNotEmpty && satirlar.last == t)) continue;
+    satirlar.add(t);
+  }
+  if (satirlar.isEmpty) return null;
+  final odev = RegExp(r'\bodev').hasMatch(k);
+  final dersli = <(String, List<String>)>[];
+  if (odev) {
+    for (final s in satirlar) {
+      final d = _satirDersi(s);
+      if (d != null && (dersli.isEmpty || dersli.last.$1 != d)) {
+        dersli.add((d, [s]));
+      } else if (dersli.isNotEmpty) {
+        dersli.last.$2.add(s);
+      }
+    }
+  }
+  final maddeler = dersli.isEmpty
+      ? [cumleDuzeni(satirlar.join(' '))]
+      : [
+          for (final (d, l) in dersli)
+            '$d: ${cumleDuzeni([l.first.replaceFirst(_dersBasligi, ''), ...l.skip(1)].join(' '))}',
+        ];
+  return KocMesaji(odev ? 'liste' : 'duyuru', maddeler, metin, eksik: kesik);
+}
+
 final _satirBasi = RegExp(
     r'^[\u200e\u200f]*\[?(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?,?\s+(\d{1,2}):(\d{2})(?::\d{2})?\]?\s*(?:[-–]\s*)?',
     multiLine: true);
@@ -161,7 +234,13 @@ class KocDb {
   static Future<bool> kaydet(
       String sid, AppUser me, KocMesaji m, DateTime tarih, String kaynak) async {
     String iki(int n) => n.toString().padLeft(2, '0');
-    final ref = _sub(sid).doc('${tarih.year}${iki(tarih.month)}${iki(tarih.day)}-${m.tur}');
+    // Grupta aynı gün birçok mesaj olabilir: başlangıç metniyle ayırt edilir.
+    final grup = m.tur == 'liste' || m.tur == 'duyuru';
+    final bas = _katla(m.metin);
+    final ek = grup
+        ? 'grup-${Bildirim.kimlik(bas.length > 200 ? bas.substring(0, 200) : bas).toRadixString(16)}'
+        : m.tur;
+    final ref = _sub(sid).doc('${tarih.year}${iki(tarih.month)}${iki(tarih.day)}-$ek');
     final veri = <String, dynamic>{
       'tur': m.tur,
       'tarih': Timestamp.fromDate(tarih),
@@ -210,14 +289,14 @@ class KocAktarici {
   static Future<void> ekranAcik(bool acik) => _cagir<bool>('ekranAcik', {'acik': acik});
   static Future<String?> paylasilan() => _cagir<String>('paylasilan');
 
-  /// (gönderen adı, öğrenci kimliği)
-  static Future<(String, String)> ayar() async {
+  /// (gönderen adı, grup adı, öğrenci kimliği)
+  static Future<(String, String, String)> ayar() async {
     final m = await _cagir<Map<dynamic, dynamic>>('ayar');
-    return ('${m?['gonderen'] ?? ''}', '${m?['ogrenci'] ?? ''}');
+    return ('${m?['gonderen'] ?? ''}', '${m?['grup'] ?? ''}', '${m?['ogrenci'] ?? ''}');
   }
 
-  static Future<void> ayarla(String gonderen, String sid) =>
-      _cagir<bool>('ayarla', {'gonderen': gonderen, 'ogrenci': sid});
+  static Future<void> ayarla(String gonderen, String grup, String sid) =>
+      _cagir<bool>('ayarla', {'gonderen': gonderen, 'grup': grup, 'ogrenci': sid});
 
   /// Mesajda adı geçen öğrenci: önce tam ad, sonra yalnızca ilk ad.
   static Student? ogrenciBul(List<Student> l, String metin, String varsayilan) {
@@ -244,15 +323,16 @@ class KocAktarici {
     try {
       final ham = await _cagir<List<dynamic>>('al') ?? const [];
       if (ham.isEmpty) return const [];
-      final (_, sid) = await ayar();
+      final (_, _, sid) = await ayar();
       final ogrenciler = await Db.myStudents(me).first;
       final biten = <String>[];
       for (final x in ham) {
         if (x is! Map) continue;
         final metin = '${x['metin'] ?? ''}';
         final zaman = x['tarih'];
-        final m = kocMesajiCoz(metin);
-        final o = m == null ? null : ogrenciBul(ogrenciler, metin, sid);
+        final grup = x['grup'] == true;
+        final m = grup ? grupMesajiCoz(metin) : kocMesajiCoz(metin);
+        final o = m == null ? null : ogrenciBul(ogrenciler, grup ? '' : metin, sid);
         if (m != null && o != null) {
           final t = zaman is num
               ? DateTime.fromMillisecondsSinceEpoch(zaman.toInt())
@@ -276,12 +356,20 @@ class KocAktarici {
 
   /// Yapıştırılan ya da paylaşılan metni kaydeder: (bulunan, eklenen).
   static Future<(int, int)> metinEkle(
-      AppUser me, String sid, String metin, DateTime tarih) async {
-    final parcalar = sohbetAyir(metin);
+      AppUser me, String sid, String metin, DateTime tarih,
+      {bool grup = false}) async {
+    var parcalar = sohbetAyir(metin);
+    if (grup) {
+      // Grup geçmişi uzun olabilir: son 30 gün yeter
+      final sinir = DateTime.now().subtract(const Duration(days: 30));
+      final hepsi = parcalar.isNotEmpty;
+      parcalar = parcalar.where((p) => p.$1.isAfter(sinir)).toList();
+      if (hepsi && parcalar.isEmpty) return (0, 0);
+    }
     final l = parcalar.isEmpty ? [(tarih, metin)] : parcalar;
     var bulunan = 0, eklenen = 0;
     for (final (t, m) in l) {
-      final c = kocMesajiCoz(m);
+      final c = grup ? grupMesajiCoz(m) : kocMesajiCoz(m);
       if (c == null) continue;
       bulunan++;
       // Elle eklenen tam metindir; kutusu kopyalanmamış olsa da eksik sayma.

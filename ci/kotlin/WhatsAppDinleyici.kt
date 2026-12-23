@@ -37,8 +37,12 @@ class WhatsAppDinleyici : NotificationListenerService() {
     private fun isle(sbn: StatusBarNotification) {
         if (sbn.packageName != "com.whatsapp" && sbn.packageName != "com.whatsapp.w4b") return
         val aranan = KocKuyrugu.gonderen(this)
-        if (aranan.isBlank()) return
+        val grup = KocKuyrugu.grup(this)
+        if (aranan.isBlank() && grup.isBlank()) return
         val ek = sbn.notification?.extras ?: return
+        val sohbet = (ek.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE)?.toString() ?: "") +
+            " " + (ek.getCharSequence(Notification.EXTRA_TITLE)?.toString() ?: "")
+        val gruptan = KocKuyrugu.kisiUyar(sohbet, grup)
         val baslik = ek.getCharSequence(Notification.EXTRA_TITLE)?.toString() ?: ""
         val baslikUyar = KocKuyrugu.kisiUyar(baslik, aranan)
         var bulundu = false
@@ -47,15 +51,15 @@ class WhatsAppDinleyici : NotificationListenerService() {
         mesajlar?.forEach { p ->
             val b = p as? Bundle ?: return@forEach
             val metin = b.getCharSequence("text")?.toString() ?: return@forEach
-            if (baslikUyar || KocKuyrugu.kisiUyar(kisi(b), aranan)) {
+            if (gruptan || baslikUyar || KocKuyrugu.kisiUyar(kisi(b), aranan)) {
                 bulundu = true
-                KocKuyrugu.ekle(this, metin, b.getLong("time", sbn.postTime))
+                KocKuyrugu.ekle(this, metin, b.getLong("time", sbn.postTime), gruptan)
             }
         }
-        if (!bulundu && baslikUyar) {
+        if (!bulundu && (gruptan || baslikUyar)) {
             val metin = (ek.getCharSequence(Notification.EXTRA_BIG_TEXT)
                 ?: ek.getCharSequence(Notification.EXTRA_TEXT))?.toString() ?: return
-            KocKuyrugu.ekle(this, metin, sbn.postTime)
+            KocKuyrugu.ekle(this, metin, sbn.postTime, gruptan)
         }
     }
 
@@ -88,20 +92,23 @@ object KocKuyrugu {
     }
 
     fun gonderen(c: Context): String = depo(c).getString("gonderen", "") ?: ""
+    fun grup(c: Context): String = depo(c).getString("grup", "") ?: ""
     fun ogrenci(c: Context): String = depo(c).getString("ogrenci", "") ?: ""
 
-    fun ayarla(c: Context, gonderen: String, ogrenci: String) {
-        depo(c).edit().putString("gonderen", gonderen).putString("ogrenci", ogrenci).apply()
+    fun ayarla(c: Context, gonderen: String, grup: String, ogrenci: String) {
+        depo(c).edit().putString("gonderen", gonderen).putString("grup", grup).putString("ogrenci", ogrenci).apply()
     }
 
     @Synchronized
-    fun ekle(c: Context, metin: String, zaman: Long) {
+    fun ekle(c: Context, metin: String, zaman: Long, gruptan: Boolean) {
         val s = sade(metin)
-        if (anahtarlar.none { s.contains(it) }) return
+        if (gruptan) {
+            if (metin.trim().length < 25) return
+        } else if (anahtarlar.none { s.contains(it) }) return
         val dizi = JSONArray(depo(c).getString("kuyruk", "[]"))
         val id = metin.hashCode().toString() + "-" + zaman
         for (i in 0 until dizi.length()) if (dizi.getJSONObject(i).getString("id") == id) return
-        dizi.put(JSONObject().put("id", id).put("metin", metin).put("tarih", zaman))
+        dizi.put(JSONObject().put("id", id).put("metin", metin).put("tarih", zaman).put("grup", gruptan))
         while (dizi.length() > 60) dizi.remove(0)
         depo(c).edit().putString("kuyruk", dizi.toString()).apply()
     }
@@ -111,7 +118,8 @@ object KocKuyrugu {
         val dizi = JSONArray(depo(c).getString("kuyruk", "[]"))
         return (0 until dizi.length()).map {
             val o = dizi.getJSONObject(it)
-            mapOf("id" to o.getString("id"), "metin" to o.getString("metin"), "tarih" to o.getLong("tarih"))
+            mapOf("id" to o.getString("id"), "metin" to o.getString("metin"), "tarih" to o.getLong("tarih"),
+                "grup" to o.optBoolean("grup"))
         }
     }
 
