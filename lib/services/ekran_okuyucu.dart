@@ -370,9 +370,14 @@ class EkranOkuyucu {
   // -------------------------------------------------------------------------
   static EkranSonucu metinOku(List<List<String>> satirlar) {
     final out = EkranSonucu();
+    _metinNotKartlari(satirlar, out);
+    if (out.notlar.isNotEmpty) {
+      out.tamTablo = true;
+      return out;
+    }
     final rows = <List<String>>[
       for (final r in satirlar)
-        if (r.any((c) => c.trim().isNotEmpty)) [for (final c in r) c.trim()],
+        if (r.isNotEmpty && !r.first.startsWith('@') && r.any((c) => c.trim().isNotEmpty)) [for (final c in r) c.trim()],
     ];
     _metinEokulNotTablosu(rows, out);
     if (out.notlar.isNotEmpty) {
@@ -384,6 +389,37 @@ class EkranOkuyucu {
     if (out.notlar.isEmpty) _metinNotTablosu(rows, out);
     if (out.notlar.isEmpty) _metinNotSatirlari(rows, out);
     return out;
+  }
+
+  /// Mobil görünümdeki ders kartları: ['@NOT', ders, sıra, sınav, proje,
+  /// etkinlik]. Aynı dersin kartı ikinci kez gelirse 2. dönemdir; tek takım
+  /// varsa dönem açık sekmeden (['@DONEM', 'II. Dönem Ders Notları']) alınır.
+  static void _metinNotKartlari(List<List<String>> satirlar, EkranSonucu out) {
+    var ilkDonem = 1;
+    for (final r in satirlar) {
+      if (r.length == 2 && r.first == '@DONEM' && RegExp(r'^(ii|2) donem').hasMatch(_katla(r[1]))) {
+        ilkDonem = 2;
+      }
+    }
+    final gorulen = <String, int>{}; // ders|sıra -> kaçıncı kez
+    final okunan = <(String, String, int, double, int)>[];
+    for (final r in satirlar) {
+      if (r.length < 6 || r.first != '@NOT') continue;
+      final ders = dersAdiBul(r[1]);
+      final sira = int.tryParse(r[2]);
+      if (ders == null || sira == null) continue;
+      final kez = gorulen.update('${r[1]}|$sira', (v) => v + 1, ifAbsent: () => 1);
+      for (final (i, tur) in const [(3, 'yazili'), (4, 'proje'), (5, 'performans')]) {
+        final v = _notDegeri(r[i]);
+        if (v != null) okunan.add((ders, tur, sira, v, kez));
+      }
+    }
+    final ikiDonem = gorulen.values.any((v) => v > 1);
+    for (final (ders, tur, sira, v, kez) in okunan) {
+      final n = OkunanNot(ders, tur, sira, v, ikiDonem ? (kez > 1 ? 2 : 1) : ilkDonem);
+      out.notlar.removeWhere((x) => x.ayni(n));
+      out.notlar.add(n);
+    }
   }
 
   /// e-Okul VBS "Öğrencinin Ders Notları" (IOV02002) tablosu:

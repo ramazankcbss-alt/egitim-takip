@@ -27,6 +27,34 @@ const sayfaOkumaJs = r'''
         for(var k=0;k<tr.cells.length;k++){var h=tr.cells[k];var m=temiz(h.innerText)||temiz(h.textContent);if(!m){var g=h.querySelector('input:not([type=hidden])');if(g)m=temiz(g.value);}c.push(m);}
         if(c.join('').length) out.push(c);
       }
+      // Mobil görünüm: her ders ayrı kart. Kartın başlığı ile satırlarını eşle:
+      // ['@NOT', ders, sıra, sınav, proje, etkinlik]
+      for(var q=0;q<trs.length;q++){
+        var b=trs[q];
+        if(b.querySelector('table')||b.cells.length<4) continue;
+        if(!/^s[ıi]ra/i.test(temiz(b.cells[0].textContent))||!/snv|s[ıi]nav/i.test(temiz(b.cells[1].textContent))) continue;
+        var tb=b.closest('table'), ata=b.parentElement, ad='';
+        for(var w=0;ata&&w<8&&!ad;w++,ata=ata.parentElement){
+          var ar=doc.createRange();
+          ar.setStart(ata,0); ar.setEndBefore(b);
+          ad=temiz(temiz(ar.toString()).split(/puan\s*:/i)[0]);
+        }
+        if(!ad) continue;
+        var acik=false;
+        for(var z=0;z<tb.rows.length;z++){
+          var rr=tb.rows[z];
+          if(rr===b){acik=true;continue;}
+          if(!acik||rr.cells.length<4) continue;
+          var no=temiz(rr.cells[0].textContent);
+          if(!/^[123]$/.test(no)) continue;
+          out.push(['@NOT',ad,no,temiz(rr.cells[1].textContent),temiz(rr.cells[2].textContent),temiz(rr.cells[3].textContent)]);
+        }
+      }
+      var ak=doc.querySelectorAll('.active');
+      for(var y=0;y<ak.length;y++){
+        var at=temiz(ak[y].textContent);
+        if(at.length<40&&/d[öo]nem/i.test(at)) out.push(['@DONEM',at]);
+      }
       var t=(doc.body&&doc.body.innerText)||'';
       var l=t.split('\n');
       for(var j=0;j<l.length;j++){

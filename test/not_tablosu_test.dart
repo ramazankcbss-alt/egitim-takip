@@ -166,4 +166,26 @@ void main() {
     expect(s.sinavlar, isEmpty);
     expect(s.notlar.every((n) => n.donem == 1), isTrue);
   });
+
+  test('e-Okul sayfası: mobil ders kartları', () {
+    final s = EkranOkuyucu.metinOku([
+      ['1', '88', '', '', ''],
+      ['@NOT', 'BEDEN EĞİTİMİ VE SPOR', '1', '100', '', '100'],
+      ['@NOT', 'BEDEN EĞİTİMİ VE SPOR', '2', '', '', ''],
+      ['@NOT', 'MATEMATİK', '1', '88', '', ''],
+      ['@NOT', 'SEÇMELİ AHLAK VE VATANDAŞLIK EĞİTİMİ', '1', '95', '', ''],
+      ['@NOT', 'YABANCI DİL (*)', '1', '88,75', '', ''],
+      ['@NOT', 'MATEMATİK', '1', '', '', ''],
+      ['@DONEM', 'I. Dönem Ders Notları'],
+      ['(Değişik:RG-31/1/2018-30318)'],
+    ]);
+    expect(_harita(s), {
+      'Beden Eğitimi ve Spor|yazili|1': 100.0,
+      'Beden Eğitimi ve Spor|performans|1': 100.0,
+      'Matematik|yazili|1': 88.0,
+      'Ahlak ve Vatandaşlık Eğitimi|yazili|1': 95.0,
+      'İngilizce|yazili|1': 88.75,
+    });
+    expect(s.notlar.every((n) => n.donem == 1), isTrue);
+  });
 }
