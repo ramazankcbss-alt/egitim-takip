@@ -59,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     try {
       final eklenen = await KocAktarici.tara(widget.me);
       if (eklenen.isNotEmpty && mounted) {
-        showInfo(context, 'Koçtan yeni not eklendi. ${eklenen.last}');
+        showInfo(context, 'WhatsApp\'tan eklendi: ${eklenen.last}');
       }
       final metin = await KocAktarici.paylasilan();
       if (metin == null || metin.trim().isEmpty || !mounted) return;
@@ -96,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 child: const ListTile(
                     leading: Icon(Icons.groups_outlined),
                     title: Text('Sınıf / veli grubu'),
-                    subtitle: Text('Son 30 günün mesajları eklenir'))),
+                    subtitle: Text('Yalnızca ders ödevleri ve ödev kontrolü alınır'))),
           ],
         ),
       );

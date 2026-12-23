@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../models.dart';
 import '../../services/db.dart';
 import '../../widgets/common.dart';
+import 'odev_grubu.dart';
 
 /// ÖDEV KONTROL MODÜLÜ
 /// - Veli, öğretmen ya da öğrenci ödev ekler.
@@ -62,6 +63,7 @@ class _HomeworkTabState extends State<HomeworkTab> {
           return ListView(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
             children: [
+              OdevGrubu(student: widget.student, me: widget.me),
               SegmentedButton<int>(
                 segments: [
                   ButtonSegment(value: 0, label: Text('Bekleyen ($pendingCount)')),

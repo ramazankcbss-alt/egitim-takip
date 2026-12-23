@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../lgs.dart';
 import '../../models.dart';
@@ -8,6 +7,7 @@ import '../../services/kitap_katalog.dart';
 import '../../services/koc_notlari.dart';
 import '../../services/takip_db.dart';
 import '../../widgets/common.dart';
+import '../../widgets/mesaj_yapistir.dart';
 
 const _mor = Color(0xFF6A1B9A);
 
@@ -39,7 +39,6 @@ class KocTab extends StatefulWidget {
 class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
   String get sid => widget.student.id;
   String get _koc => widget.student.kocAdi;
-  String get _grup => widget.student.kocGrup;
   bool get _veli => widget.student.isParent(widget.me.uid);
   late final LiveValue<List<KocNotu>> _notlar = LiveValue(KocDb.notlar(sid));
   late final LiveValue<List<LgsDeneme>> _denemeler = LiveValue(TakipDb.denemeler(sid));
@@ -70,13 +69,13 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
   bool _izin = false;
   String _gonderen = '';
   String _ayarOgrenci = '';
+  String _ayarGrup = '';
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _durumOku();
-    if (_veli) KocAktarici.yenidenIsle(widget.student, widget.me);
   }
 
   @override
@@ -97,12 +96,13 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
   Future<void> _durumOku() async {
     if (!KocAktarici.okumaVar) return;
     final izin = await KocAktarici.izinVar();
-    final (g, _, o) = await KocAktarici.ayar();
+    final (g, grup, o) = await KocAktarici.ayar();
     if (!mounted) return;
     setState(() {
       _izin = izin;
       _gonderen = g;
       _ayarOgrenci = o;
+      _ayarGrup = grup;
     });
   }
 
@@ -110,11 +110,10 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
 
   Future<void> _adDegistir() async {
     final c = TextEditingController(text: _koc);
-    final g = TextEditingController(text: _grup);
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Koç ve WhatsApp grubu'),
+        title: const Text('Koçun adı'),
         content: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             TextField(
@@ -128,17 +127,6 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
                 border: OutlineInputBorder(),
               ),
             ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: g,
-              maxLength: 60,
-              decoration: const InputDecoration(
-                labelText: 'Ödevlerin yazıldığı grup (isteğe bağlı)',
-                helperText: 'Grubun adını aynen yazın. Ödevler Ödevler bölümüne eklenir.',
-                helperMaxLines: 2,
-                border: OutlineInputBorder(),
-              ),
-            ),
           ]),
         ),
         actions: [
@@ -147,115 +135,30 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
         ],
       ),
     );
-    final ad = c.text.trim(), grup = g.text.trim();
+    final ad = c.text.trim();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       c.dispose();
-      g.dispose();
     });
     if (ok != true || ad.isEmpty) return;
     if (_ayarOgrenci == sid && _gonderen.isNotEmpty) {
-      await KocAktarici.ayarla(ad, grup, sid);
+      await KocAktarici.ayarla(ad, _ayarGrup, sid);
       await _durumOku();
     }
     if (!mounted) return;
     await runSafe(
-        context, () => Db.updateStudentAyarlar(sid, {'kocAdi': ad, 'kocGrup': grup}));
+        context, () => Db.updateStudentAyarlar(sid, {'kocAdi': ad}));
   }
 
   Future<void> _ac() async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        icon: const Icon(Icons.mark_chat_read_outlined, size: 36),
-        title: const Text('Koç mesajlarını otomatik oku'),
-        content: SingleChildScrollView(
-          child: Text('Uygulama, WhatsApp bildirimlerinden yalnızca "$_koc" kişisinin koçluk '
-              'mesajlarını${_grup.isEmpty ? '' : ' ve "$_grup" grubunun mesajlarını'} alır. Diğer mesajlarınız kaydedilmez.\n\n'
-              'Açılacak listede "Eğitim Takip"i bulup izin verin.\n\n'
-              'Düğme soluksa ya da "Kısıtlanmış ayar" uyarısı çıkarsa: buradaki '
-              '"Uygulama bilgisi"ne girin, sağ üstteki ⋮ menüsünden '
-              '"Kısıtlanmış ayarlara izin ver"i seçin, sonra tekrar deneyin.'),
-        ),
-        actions: [
-          const TextButton(
-              onPressed: KocAktarici.uygulamaBilgisi, child: Text('Uygulama bilgisi')),
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Vazgeç')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Devam')),
-        ],
-      ),
-    );
-    if (ok != true) return;
-    await KocAktarici.ayarla(_koc, _grup, sid);
-    if (!_izin) await KocAktarici.izinAc();
+    await KocAktarici.ayarla(_koc, _ayarGrup, sid);
+    if (!mounted) return;
+    await whatsappIzniIste(context, '"$_koc" kişisinin koçluk');
     await _durumOku();
   }
 
   Future<void> _kapat() async {
-    await KocAktarici.ayarla('', '', '');
+    await KocAktarici.ayarla('', _ayarGrup, _ayarOgrenci);
     await _durumOku();
-  }
-
-  Future<void> _yapistir() async {
-    final pano = await Clipboard.getData(Clipboard.kTextPlain);
-    if (!mounted) return;
-    final c = TextEditingController(text: pano?.text ?? '');
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Koçun mesajını ekle'),
-        content: SizedBox(
-          width: 400,
-          child: TextField(
-            controller: c,
-            minLines: 5,
-            maxLines: 10,
-            decoration: const InputDecoration(
-              hintText: 'WhatsApp\'ta mesaja uzun basıp kopyalayın, buraya yapıştırın.',
-              border: OutlineInputBorder(),
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Vazgeç')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Ekle')),
-        ],
-      ),
-    );
-    final metin = c.text;
-    WidgetsBinding.instance.addPostFrameCallback((_) => c.dispose());
-    if (ok != true || metin.trim().isEmpty || !mounted) return;
-    var tarih = DateTime.now();
-    final parcalar = sohbetAyir(metin);
-    // Koçluk analizi değilse sınıf grubunun ödevi / duyurusu sayılır
-    final grup = parcalar.isEmpty
-        ? grupMesajiMi(metin, widget.student.name)
-        : parcalar.every((p) => grupMesajiMi(p.$2, widget.student.name));
-    if (parcalar.isEmpty) {
-      if (grup && grupMesajiCoz(metin, ad: widget.student.name) == null) {
-        showInfo(context, 'Bu mesajda ${widget.student.name} için eklenecek bir şey bulunamadı.');
-        return;
-      }
-      final t = await showDatePicker(
-        context: context,
-        helpText: 'Mesaj hangi gün geldi?',
-        initialDate: today(),
-        firstDate: today().subtract(const Duration(days: 400)),
-        lastDate: today(),
-      );
-      if (t == null || !mounted) return;
-      tarih = DateUtils.isSameDay(t, tarih) ? tarih : t.add(const Duration(hours: 12));
-    }
-    await runSafe(context, () async {
-      final (bulunan, eklenen) = await KocAktarici.metinEkle(widget.me, sid, metin, tarih,
-          grup: grup, ad: widget.student.name);
-      if (mounted) {
-        showInfo(
-            context,
-            bulunan == 0
-                ? 'Eklenecek mesaj bulunamadı.'
-                : (eklenen == 0 ? 'Bu mesaj zaten ekli.' : '$eklenen not eklendi.'));
-      }
-    });
   }
 
   String _baslik(String m) => kocOdevBasligi(m);
@@ -321,12 +224,17 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
             return EmptyState(icon: Icons.error_outline, text: errorText(_notlar.error!));
           }
           if (_notlar.loading) return const Loading();
-          final l = _notlar.value!;
+          // Sınıf grubunun bilgileri burada değil, Ödevler bölümündedir
+          final l = _notlar.value!
+              .where((n) => !n.gruptan && !n.id.contains('-grup-'))
+              .toList();
           final hafta = l.where((n) => n.hafta == _hafta).toList();
           final analizler = l.where((n) => n.tur == 'analiz').toList();
           final odevler = [
             for (final h in _odevler.value ?? const <Homework>[])
-              if (h.description.startsWith(kocOdevAciklama)) h,
+              if (h.description.startsWith(kocOdevAciklama) &&
+                  !grupOdeviMi(h.title, h.description))
+                h,
           ];
           // Haftanın ödevleri; bu haftada gecikmiş ve bitmemiş olanlar da görünür
           final haftaOdevi = odevler.where((h) {
@@ -335,25 +243,7 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
             final w = haftaBasi(d);
             return w == _hafta || (_hafta == _buHafta && !h.done && w.isBefore(_hafta));
           }).toList();
-          // Aynı metin haftada kaç kez gönderilirse gönderilsin bir kez gösterilir
-          final eklenmemis = <String>{
-            for (final n in hafta)
-              if (n.tur == 'liste' && n.surum >= 2)
-                for (final m in n.maddeler)
-                  if (!odevler.any((h) => h.title == _baslik(m))) m,
-          }.toList();
-          final duyurular = <String>{
-            for (final n in hafta)
-              if (n.tur == 'duyuru' && n.surum >= 2) ...n.maddeler,
-          }.toList();
-          final kontroller = <(String, DateTime)>[
-            for (final n in hafta)
-              if (n.tur == 'kontrol')
-                for (final m in n.maddeler) (m, n.tarih),
-          ];
-          final mesajlar = hafta
-              .where((n) => !const ['liste', 'duyuru', 'kontrol', 'plan'].contains(n.tur))
-              .toList();
+          final mesajlar = hafta.where((n) => n.tur != 'plan').toList();
           final plan = _haftaPlani.value;
           final planVar = plan != null && plan.toplamDakika > 0;
           KocNotu? dolu;
@@ -395,7 +285,8 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                  onPressed: _yapistir,
+                  onPressed: () =>
+                      mesajYapistir(context, widget.student, widget.me, grup: false),
                   icon: const Icon(Icons.content_paste),
                   label: const Text('Kopyaladığım mesajı ekle'),
                 ),
@@ -449,29 +340,6 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
                 const SectionTitle('Çalışma programı'),
                 _programKarti(plan),
               ],
-              if (kontroller.isNotEmpty) ...[
-                const SectionTitle('Ödev kontrolü'),
-                Card(
-                  margin: EdgeInsets.zero,
-                  child: Column(children: [
-                    for (final (m, t) in kontroller) _kontrolSatiri(m, t),
-                  ]),
-                ),
-              ],
-              if (eklenmemis.isNotEmpty) ...[
-                const SectionTitle('Grup ödevleri'),
-                Card(
-                  margin: EdgeInsets.zero,
-                  child: Column(children: [
-                    for (final (i, m) in eklenmemis.indexed) _maddeSatiri(i, m, odevler),
-                    if (eklenmemis.length > 1)
-                      TextButton.icon(
-                          onPressed: () => _hepsiniOdevYap(eklenmemis),
-                          icon: const Icon(Icons.playlist_add_check),
-                          label: const Text('Hepsini ödevlere ekle')),
-                  ]),
-                ),
-              ],
               if (haftaOdevi.isNotEmpty) ...[
                 SectionTitle('Yapılacaklar (${haftaOdevi.where((h) => !h.done).length} kaldı)'),
                 Card(
@@ -497,41 +365,12 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
                 _maddeKarti(n, odevler),
                 if (analizler.isNotEmpty && n.id == analizler.first.id) ..._karsilastirma(n),
               ],
-              if (mesajlar.isNotEmpty || duyurular.isNotEmpty)
-                const SectionTitle('Haftanın mesajları'),
+              if (mesajlar.isNotEmpty) const SectionTitle('Haftanın mesajları'),
               for (final n in mesajlar) _notKarti(n),
-              if (duyurular.isNotEmpty)
-                Card(
-                  child: ExpansionTile(
-                    leading: const Icon(Icons.campaign_outlined),
-                    title: Text('Grup duyuruları (${duyurular.length})'),
-                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                    expandedCrossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final m in duyurular)
-                        Padding(padding: const EdgeInsets.only(bottom: 8), child: Text('• $m')),
-                    ],
-                  ),
-                ),
             ],
           );
         },
       );
-
-  Widget _kontrolSatiri(String m, DateTime t) {
-    final i = m.indexOf(': ');
-    final sonuc = i < 0 ? m : m.substring(i + 2);
-    final k = KitapKatalog.kelimelereAyir(sonuc).join(' ');
-    final tamam = k.startsWith('yapti') || k.startsWith('tam');
-    return ListTile(
-      dense: true,
-      leading: Icon(tamam ? Icons.check_circle : Icons.error_outline,
-          color: tamam ? Colors.green : Colors.orange.shade800),
-      title: Text(i < 0 ? 'Ödev' : m.substring(0, i)),
-      subtitle: Text(fmtShort(t)),
-      trailing: Text(sonuc, style: const TextStyle(fontWeight: FontWeight.w700)),
-    );
-  }
 
   Widget _maddeKarti(KocNotu n, List<Homework> odevler) => Column(children: [
         if (n.eksik) _eksikUyarisi(),

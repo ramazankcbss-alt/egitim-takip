@@ -43,6 +43,9 @@ class KocNotu {
   final String metin;
   final bool eksik;
 
+  /// Sınıf grubundan gelen not; koç sayfasında gösterilmez.
+  bool get gruptan => const ['liste', 'kontrol', 'duyuru'].contains(tur);
+
   String get turAdi => switch (tur) {
         'devamsizlik' => 'Devamsızlık',
         'odev' => 'Ödev uyarısı',
@@ -224,11 +227,20 @@ List<String> tekrarsiz(List<String> l) {
 /// Koç sayfasından ya da gruptan gelen ödevlerin açıklaması (tanımak için).
 const kocOdevAciklama = 'Koç sayfasından eklendi';
 
+const grupOdevAciklama = 'WhatsApp grubundan eklendi';
+
+/// Gruptan gelen ödev mi? (Eski sürüm bunları da koç açıklamasıyla ekliyordu.)
+bool grupOdeviMi(String baslik, String aciklama) =>
+    aciklama.startsWith(grupOdevAciklama) ||
+    (aciklama.startsWith(kocOdevAciklama) &&
+        _dersAnahtar.any((d) => baslik.startsWith('${d.$2}: ')));
+
 String kocOdevBasligi(String m) => m.length > 190 ? '${m.substring(0, 187)}...' : m;
 
-String kocOdevMetni(String m) => m.length <= 190
-    ? kocOdevAciklama
-    : '$kocOdevAciklama\n\n${m.length > 1900 ? m.substring(0, 1900) : m}';
+String kocOdevMetni(String m, {bool grup = false}) {
+  final a = grup ? grupOdevAciklama : kocOdevAciklama;
+  return m.length <= 190 ? a : '$a\n\n${m.length > 1900 ? m.substring(0, 1900) : m}';
+}
 
 const _dersKalibi = r'(turkce|paragraf|matematik|fen(?: bilimleri| bilgisi)?|'
     r'inkilap(?: tarihi)?(?: ve ataturkculuk)?|sosyal(?: bilgiler)?|ingilizce|'
@@ -291,7 +303,6 @@ KocMesaji? _kontrolCoz(String metin, String ad) {
 /// Sınıf grubu mesajı:
 /// - 'liste': ders ödevi ("8-B TÜRKÇE ÖDEVİ: ...")
 /// - 'kontrol': ödev kontrol listesinde [ad] öğrencisinin sonucu
-/// - 'plan': gün gün plan
 /// - 'duyuru': hatırlatma ve diğerleri (ödev sayılmaz)
 KocMesaji? grupMesajiCoz(String ham, {String ad = ''}) {
   final metin = ham.trim();
@@ -305,9 +316,6 @@ KocMesaji? grupMesajiCoz(String ham, {String ad = ''}) {
       kisiListesi >= 5 && durum >= kisiListesi ~/ 2) {
     return _kontrolCoz(metin, ad);
   }
-  final plan = planMesajiCoz(metin);
-  if (plan != null) return plan;
-
   final sonHal = metin.replaceAll(RegExp(r'[\s\uFE0F]+$'), '');
   final kutulu = RegExp('^[\u{1F7E0}-\u{1F7EB}]{4}', unicode: true).hasMatch(metin);
   final kesik = kutulu && !RegExp('[\u{1F7E0}-\u{1F7EB}]\$', unicode: true).hasMatch(sonHal);
@@ -412,7 +420,7 @@ class KocDb {
       String sid, AppUser me, KocMesaji m, DateTime tarih, String kaynak) async {
     String iki(int n) => n.toString().padLeft(2, '0');
     // Grupta aynı gün birçok mesaj olabilir: başlangıç metniyle ayırt edilir.
-    final grup = const ['liste', 'duyuru', 'plan', 'kontrol'].contains(m.tur);
+    final grup = const ['liste', 'duyuru', 'kontrol'].contains(m.tur);
     final bas = _katla(m.metin);
     final ek = grup
         ? 'grup-${Bildirim.kimlik(bas.length > 200 ? bas.substring(0, 200) : bas).toRadixString(16)}'
@@ -448,11 +456,6 @@ class KocDb {
           'updatedAt': Timestamp.now(),
         });
 }
-
-/// Yapıştırılan metin sınıf grubundan mı (koçun kendi analizi değil mi)?
-bool grupMesajiMi(String metin, String ad) =>
-    kocMesajiCoz(metin) == null ||
-    const ['liste', 'kontrol'].contains(grupMesajiCoz(metin, ad: ad)?.tur);
 
 /// WhatsApp bildirimlerinden yakalanan ve paylaşılan koç mesajlarını işler.
 class KocAktarici {
@@ -529,7 +532,7 @@ class KocAktarici {
       await Db.addHomework(sid, me,
           title: baslik,
           subject: ders == 'Paragraf' ? 'Türkçe' : ders,
-          description: kocOdevMetni(x),
+          description: kocOdevMetni(x, grup: true),
           dueDate: sonGun);
       n++;
     }
@@ -544,8 +547,14 @@ class KocAktarici {
     if (!_yenilenen.add(o.id)) return;
     try {
       for (final n in await KocDb.notlar(o.id).first) {
-        if (n.surum >= 2 || (n.tur != 'liste' && n.tur != 'duyuru')) continue;
-        final m = grupMesajiCoz(n.metin, ad: o.name);
+        if (n.tur == 'duyuru') {
+          await KocDb.yenile(o.id, n, null);
+          continue;
+        }
+        final eskiPlan = n.tur == 'plan' && n.id.contains('-grup-');
+        if (n.surum >= 2 || (n.tur != 'liste' && !eskiPlan)) continue;
+        var m = grupMesajiCoz(n.metin, ad: o.name);
+        if (m?.tur == 'duyuru') m = null;
         await KocDb.yenile(o.id, n, m);
         if (m != null) {
           await odevlereEkle(o.id, me,
@@ -584,7 +593,7 @@ class KocAktarici {
         final grup = x['grup'] == true;
         final o = ogrenciBul(ogrenciler, grup ? '' : metin, sid);
         final m = grup ? grupMesajiCoz(metin, ad: o?.name ?? '') : kocMesajiCoz(metin);
-        if (m != null && o != null) {
+        if (m != null && o != null && m.tur != 'duyuru') {
           final t = zaman is num
               ? DateTime.fromMillisecondsSinceEpoch(zaman.toInt())
               : DateTime.now();
@@ -592,7 +601,8 @@ class KocAktarici {
             await odevlereEkle(o.id, me, m, t);
             final yazi = '${o.name}: ${m.maddeler.isEmpty ? 'yeni koç mesajı' : m.maddeler.first}';
             eklenen.add(yazi);
-            await Bildirim.goster(Bildirim.kimlik('koc/${x['id']}'), 'Koçtan yeni not', yazi);
+            await Bildirim.goster(Bildirim.kimlik('koc/${x['id']}'),
+                grup ? 'Sınıf grubundan' : 'Koçtan yeni not', yazi);
           }
         }
         biten.add('${x['id']}');
@@ -622,7 +632,7 @@ class KocAktarici {
     var bulunan = 0, eklenen = 0;
     for (final (t, m) in l) {
       final c = grup ? grupMesajiCoz(m, ad: ad) : kocMesajiCoz(m);
-      if (c == null) continue;
+      if (c == null || c.tur == 'duyuru') continue; // hatırlatma ve duyurular alınmaz
       bulunan++;
       // Elle eklenen tam metindir; kutusu kopyalanmamış olsa da eksik sayma.
       final k = c.metin.contains('Devamını okuyun') || c.metin.trimRight().endsWith('...');

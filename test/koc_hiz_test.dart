@@ -117,6 +117,12 @@ $_kutu''')!;
     expect(t.maddeler, ['T.C. İnkılap Tarihi: Yaptı']);
   });
 
+  test('Grup ödevi koç ödevinden ayrılır', () {
+    expect(grupOdeviMi('Türkçe: Test 5', kocOdevAciklama), isTrue);
+    expect(grupOdeviMi('x', grupOdevAciklama), isTrue);
+    expect(grupOdeviMi('Deyimler her gün çözülmeli.', kocOdevAciklama), isFalse);
+  });
+
   test('Grup: hatırlatmalar ödev sayılmaz, tekrarlar teke iner', () {
     for (final m in [
       'HATIRLATMA\nÖDEVLERİ EKSİK OLAN ÖĞRENCİLERİMİZ KURSTA KALACAK.',
@@ -134,7 +140,7 @@ $_kutu''')!;
   });
 
   test('Gün gün haftalık plan ve ait olduğu hafta', () {
-    final m = grupMesajiCoz('''🟢 HAFTALIK PLAN
+    final m = planMesajiCoz('''🟢 HAFTALIK PLAN
 PAZARTESİ: MATEMATİK 20 SORU
 🟪 SALI
 FEN TEKRARI
