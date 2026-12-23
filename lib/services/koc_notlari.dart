@@ -75,7 +75,9 @@ class KocNotu {
   }
 }
 
-String _katla(String s) => KitapKatalog.kelimelereAyir(s).join(' ');
+String _katla(String s) => KitapKatalog.kelimelereAyir(
+        s.replaceAll('Â', 'A').replaceAll('Î', 'İ').replaceAll('Û', 'U'))
+    .join(' ');
 
 /// BÜYÜK HARFLİ cümleyi okunur hâle getirir.
 String cumleDuzeni(String s) {
@@ -190,7 +192,7 @@ const _dersAnahtar = <(String, String)>[
 final _dersBasligi = RegExp(
     r'^\s*(?:\d{1,2}\s*[-–.)]\s*)?(?:T\.?\s*C\.?\s*)?'
     r'(?:T[ÜU]RK[ÇC]E|PARAGRAF|MATEMAT[İI]K|FEN(?:\s+B[İI]L[İI]MLER[İI])?|[İI]NG[İI]L[İI]ZCE|'
-    r'[İI]NK[ILİ]+AP(?:\s+TAR[İI]H[İI])?|SOSYAL(?:\s+B[İI]LG[İI]LER)?|'
+    r'[İI]NK[ILİ]+[AÂ]P(?:\s+TAR[İI]H[İI])?|SOSYAL(?:\s+B[İI]LG[İI]LER)?|'
     r'D[İI]N(?:\s+K[ÜU]LT[ÜU]R[ÜU])?(?:\s+VE\s+AHLAK(?:\s+B[İI]LG[İI]S[İI])?)?)'
     r'(?:\s+DERS[İI])?\s*[:–-]?\s*',
     caseSensitive: false);
