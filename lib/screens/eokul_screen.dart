@@ -76,8 +76,8 @@ String _katla(String s) => KitapKatalog.kelimelereAyir(s).join(' ');
 
 /// Eşitlemede açılacak sayfalar; anahtarlar öncelik sırasıyla denenir.
 const _hedefler = <(String, List<String>)>[
-  ('Sınav ve Proje/Ödev Tarihleri', ['sinav ve proje', 'sinav tarihleri']),
-  ('Not Bilgisi', ['not bilgi', 'ders notlari', 'donemlik ders', 'notlarim']),
+  ('Sınav ve Proje/Ödev Tarihleri', ['sinav ve proje', 'sinav tarihleri', 'sinav bilgileri']),
+  ('Not Bilgisi', ['ogrencinin ders notlari', 'ders notlari', 'not bilgi', 'donemlik ders']),
   ('Yıl Sonu Notları', ['yil sonu notlari', 'yil sonu not']),
 ];
 
@@ -273,9 +273,27 @@ class _EOkulEkraniState extends State<EOkulEkrani> {
               sure: const Duration(seconds: 12));
         }
         await Future<void>.delayed(const Duration(milliseconds: 1500));
-        await _sayfayiOku(ad);
+        if (await _sayfayiOku(ad) == 0) {
+          // Tablo geç yükleniyor olabilir: biraz bekleyip yeniden oku.
+          await Future<void>.delayed(const Duration(milliseconds: 2500));
+          await _sayfayiOku(ad);
+        }
       } catch (_) {
         eksik.add(ad);
+      }
+    }
+    // Notlar okunamadıysa "Öğrencinin Ders Notları" (IOV02002) sayfasını
+    // adresinden doğrudan aç (menü düğmesi bağlantı olmayabilir).
+    if (_toplanan.notlar.isEmpty && ana != null && mounted) {
+      final m = RegExp(r'IOV\d{5}', caseSensitive: false).firstMatch(ana);
+      if (m != null) {
+        setState(() => _durum = 'Ders notları okunuyor...');
+        try {
+          final u = ana.replaceFirst(m.group(0)!, 'IOV02002');
+          await _bekle(() => _c.loadRequest(Uri.parse(u)), sure: const Duration(seconds: 12));
+          await Future<void>.delayed(const Duration(milliseconds: 2500));
+          await _sayfayiOku('Öğrencinin Ders Notları');
+        } catch (_) {}
       }
     }
     // Menünün olduğu sayfaya geri dön (oturum açık kalır).
