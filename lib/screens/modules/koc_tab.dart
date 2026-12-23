@@ -27,7 +27,7 @@ List<LgsDers> metindekiDersler(String metin) {
   return lgsDersler.where(geciyor).toList();
 }
 
-/// KOÇ: analizler, öneriler, koç ödevleri ve haftalık plan.
+/// KOÇ: hafta hafta plan, ödev, analiz ve öneriler tek sayfada.
 class KocTab extends StatefulWidget {
   const KocTab({super.key, required this.student, required this.me});
 
@@ -46,7 +46,29 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
   late final LiveValue<List<KocNotu>> _notlar = LiveValue(KocDb.notlar(sid));
   late final LiveValue<List<LgsDeneme>> _denemeler = LiveValue(TakipDb.denemeler(sid));
   late final LiveValue<List<Homework>> _odevler = LiveValue(Db.homeworks(sid));
-  bool _plan = false;
+  late DateTime _hafta = _buHafta;
+  late LiveValue<HaftalikPlan?> _haftaPlani = _planAc();
+
+  /// Pazar günü yeni haftanın ödevi geldiği için o gün de içinde bulunulan hafta açılır.
+  static DateTime get _buHafta => haftaBasi(DateTime.now());
+
+  LiveValue<HaftalikPlan?> _planAc() =>
+      LiveValue(TakipDb.plan(widget.student.id, haftaAnahtari(_hafta)));
+
+  void _haftaSec(DateTime h) {
+    final eski = _haftaPlani;
+    setState(() {
+      _hafta = h;
+      _haftaPlani = _planAc();
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => eski.dispose());
+  }
+
+  DateTime _kaydir(DateTime h, int gun) => DateTime(h.year, h.month, h.day + gun);
+
+  /// Seçili haftanın son günü; geçmiş haftaysa bu haftanınki.
+  DateTime get _sonGun => _kaydir(_hafta.isBefore(_buHafta) ? _buHafta : _hafta, 6);
+
   bool _izin = false;
   String _gonderen = '';
   String _ayarOgrenci = '';
@@ -64,6 +86,7 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
     _notlar.dispose();
     _denemeler.dispose();
     _odevler.dispose();
+    _haftaPlani.dispose();
     super.dispose();
   }
 
@@ -237,7 +260,7 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
   String _baslik(String m) => m.length > 190 ? '${m.substring(0, 187)}...' : m;
 
   Future<void> _odevYap(String madde) async {
-    final pazar = today().add(Duration(days: 7 - today().weekday));
+    final pazar = _sonGun;
     final d = metindekiDersler(madde);
     final ok = await confirm(context,
         title: 'Ödevlere ekle', message: '$madde\n\nSon gün: ${fmtDate(pazar)}', ok: 'Ekle');
@@ -258,7 +281,7 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
   }
 
   Future<void> _hepsiniOdevYap(List<String> maddeler) async {
-    final pazar = today().add(Duration(days: 7 - today().weekday));
+    final pazar = _sonGun;
     final ok = await confirm(context,
         title: 'Hepsini ödevlere ekle',
         message: '${maddeler.length} ödev eklenecek.\nSon gün: ${fmtDate(pazar)}',
@@ -293,42 +316,36 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
       );
 
   @override
-  Widget build(BuildContext context) {
-    return Column(children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
-        child: SegmentedButton<bool>(
-          showSelectedIcon: false,
-          segments: const [
-            ButtonSegment(value: false, icon: Icon(Icons.insights), label: Text('Koç notları')),
-            ButtonSegment(
-                value: true, icon: Icon(Icons.calendar_month_outlined), label: Text('Haftalık plan')),
-          ],
-          selected: {_plan},
-          onSelectionChanged: (v) => setState(() => _plan = v.first),
-        ),
-      ),
-      Expanded(
-          child: _plan ? PlanTab(student: widget.student, me: widget.me) : _kocSayfasi(context)),
-    ]);
-  }
-
-  Widget _kocSayfasi(BuildContext context) => ListenableBuilder(
-        listenable: Listenable.merge([_notlar, _denemeler, _odevler]),
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Listenable.merge([_notlar, _denemeler, _odevler, _haftaPlani]),
         builder: (context, _) {
           if (_notlar.error != null) {
             return EmptyState(icon: Icons.error_outline, text: errorText(_notlar.error!));
           }
           if (_notlar.loading) return const Loading();
           final l = _notlar.value!;
+          final hafta = l.where((n) => n.hafta == _hafta).toList();
           final analizler = l.where((n) => n.tur == 'analiz').toList();
-          final son = analizler.isEmpty ? null : analizler.first;
-          final listeler = l.where((n) => n.tur == 'liste').toList();
-          final liste = listeler.isEmpty ? null : listeler.first;
           final odevler = [
             for (final h in _odevler.value ?? const <Homework>[])
               if (h.description.startsWith(_odevAciklama)) h,
           ];
+          // Haftanın ödevleri; bu haftada gecikmiş ve bitmemiş olanlar da görünür
+          final haftaOdevi = odevler.where((h) {
+            final d = h.dueDate;
+            if (d == null) return _hafta == _buHafta;
+            final w = haftaBasi(d);
+            return w == _hafta || (_hafta == _buHafta && !h.done && w.isBefore(_hafta));
+          }).toList();
+          final plan = _haftaPlani.value;
+          final planVar = plan != null && plan.toplamDakika > 0;
+          KocNotu? dolu;
+          for (final n in l) {
+            if (n.hafta != _hafta) {
+              dolu = n;
+              break;
+            }
+          }
           return ListView(
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 32),
             children: [
@@ -378,12 +395,53 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
                     textAlign: TextAlign.center,
                   ),
                 ),
-              if (odevler.isNotEmpty) ...[
-                SectionTitle('Koç ödevleri (${odevler.where((h) => !h.done).length} kaldı)'),
+              const SizedBox(height: 8),
+              Row(children: [
+                IconButton(
+                    tooltip: 'Önceki hafta',
+                    icon: const Icon(Icons.chevron_left),
+                    onPressed: () => _haftaSec(_kaydir(_hafta, -7))),
+                Expanded(
+                  child: Text(
+                      '${fmtShort(_hafta)} – ${fmtShort(_kaydir(_hafta, 6))}'
+                      '${_hafta == _buHafta ? ' (bu hafta)' : ''}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                ),
+                IconButton(
+                    tooltip: 'Sonraki hafta',
+                    icon: const Icon(Icons.chevron_right),
+                    onPressed: () => _haftaSec(_kaydir(_hafta, 7))),
+              ]),
+              if (hafta.isEmpty && !planVar && haftaOdevi.isEmpty && l.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  child: Column(children: [
+                    const Text('Bu haftaya ait koç mesajı yok.'),
+                    if (dolu != null)
+                      TextButton(
+                          onPressed: () => _haftaSec(dolu!.hafta),
+                          child: Text('Son mesaja git (${fmtShort(dolu.tarih)})')),
+                  ]),
+                ),
+              for (final n in hafta.where((n) => n.tur == 'plan')) ...[
+                SectionTitle('Haftalık plan • ${fmtShort(n.tarih)}'),
+                _maddeKarti(n, odevler),
+              ],
+              if (planVar) ...[
+                const SectionTitle('Çalışma programı'),
+                _programKarti(plan),
+              ],
+              for (final n in hafta.where((n) => n.tur == 'liste')) ...[
+                SectionTitle('Grup ödevi • ${fmtShort(n.tarih)}'),
+                _maddeKarti(n, odevler),
+              ],
+              if (haftaOdevi.isNotEmpty) ...[
+                SectionTitle('Yapılacaklar (${haftaOdevi.where((h) => !h.done).length} kaldı)'),
                 Card(
                   margin: EdgeInsets.zero,
                   child: Column(children: [
-                    for (final h in odevler.take(20))
+                    for (final h in haftaOdevi)
                       CheckboxListTile(
                         value: h.done,
                         controlAffinity: ListTileControlAffinity.leading,
@@ -398,40 +456,70 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
                   ]),
                 ),
               ],
-              if (liste != null) ...[
-                SectionTitle('Son grup ödevi • ${fmtDate(liste.tarih)}'),
-                if (liste.eksik) _eksikUyarisi(),
-                Card(
-                  margin: EdgeInsets.zero,
-                  child: Column(children: [
-                    for (final (i, m) in liste.maddeler.indexed) _maddeSatiri(i, m, odevler),
-                    if (liste.maddeler.length > 1)
-                      TextButton.icon(
-                          onPressed: () => _hepsiniOdevYap([
-                                for (final m in liste.maddeler)
-                                  if (!odevler.any((h) => !h.done && h.title == _baslik(m))) m,
-                              ]),
-                          icon: const Icon(Icons.playlist_add_check),
-                          label: const Text('Hepsini ödevlere ekle')),
-                  ]),
-                ),
+              for (final n in hafta.where((n) => n.tur == 'analiz')) ...[
+                SectionTitle('Analiz ve öneriler • ${fmtShort(n.tarih)}'),
+                _maddeKarti(n, odevler),
+                if (analizler.isNotEmpty && n.id == analizler.first.id) ..._karsilastirma(n),
               ],
-              if (son != null) ...[
-                SectionTitle('Son analiz ve öneriler • ${fmtDate(son.tarih)}'),
-                if (son.eksik) _eksikUyarisi(),
-                Card(
-                  margin: EdgeInsets.zero,
-                  child: Column(children: [
-                    for (final (i, m) in son.maddeler.indexed) _maddeSatiri(i, m, odevler),
-                  ]),
-                ),
-                ..._karsilastirma(son),
-              ],
-              if (l.isNotEmpty) const SectionTitle('Bütün mesajlar'),
-              for (final n in l) _notKarti(n),
+              if (hafta.isNotEmpty) const SectionTitle('Haftanın mesajları'),
+              for (final n in hafta) _notKarti(n),
+              const SizedBox(height: 12),
+              TextButton.icon(
+                icon: const Icon(Icons.calendar_month_outlined),
+                label: const Text('Kendi çalışma programını düzenle'),
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => Scaffold(
+                    appBar: AppBar(title: const Text('Çalışma programı')),
+                    body: PlanTab(student: widget.student, me: widget.me),
+                  ),
+                )),
+              ),
             ],
           );
         },
+      );
+
+  Widget _maddeKarti(KocNotu n, List<Homework> odevler) => Column(children: [
+        if (n.eksik) _eksikUyarisi(),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Column(children: [
+            for (final (i, m) in n.maddeler.indexed) _maddeSatiri(i, m, odevler),
+            if (n.tur != 'analiz' && n.maddeler.length > 1)
+              TextButton.icon(
+                  onPressed: () {
+                    final yeni = [
+                      for (final m in n.maddeler)
+                        if (!odevler.any((h) => h.title == _baslik(m))) m,
+                    ];
+                    if (yeni.isEmpty) {
+                      showInfo(context, 'Hepsi zaten ödevlerde.');
+                    } else {
+                      _hepsiniOdevYap(yeni);
+                    }
+                  },
+                  icon: const Icon(Icons.playlist_add_check),
+                  label: const Text('Hepsini ödevlere ekle')),
+          ]),
+        ),
+      ]);
+
+  /// Uygulamada o hafta için hazırlanmış programın özeti.
+  Widget _programKarti(HaftalikPlan p) => Card(
+        margin: EdgeInsets.zero,
+        child: Column(children: [
+          for (var g = 0; g < 7; g++)
+            if (p.gunler[g].isNotEmpty)
+              ListTile(
+                dense: true,
+                title: Text('${gunUzun[g]} • ${sureYaz(p.gunDakika(g))}',
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text([
+                  for (final b in p.gunler[g])
+                    '${b.tamam ? '✓ ' : ''}${b.ders}${b.konu.isEmpty ? '' : ': ${b.konu}'} (${b.dakika} dk)',
+                ].join('\n')),
+              ),
+        ]),
       );
 
   Widget _whatsappKarti() => Card(
@@ -510,6 +598,7 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
             'devamsizlik' => Icons.event_busy,
             'odev' => Icons.assignment_late_outlined,
             'liste' => Icons.assignment_outlined,
+            'plan' => Icons.calendar_month_outlined,
             'duyuru' => Icons.campaign_outlined,
             _ => Icons.insights,
           }),

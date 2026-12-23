@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../lgs.dart' show gunUzun, haftaBasi;
 import '../models.dart';
 import 'db.dart';
 import 'kitap_katalog.dart';
@@ -44,9 +45,13 @@ class KocNotu {
         'devamsizlik' => 'Devamsızlık',
         'odev' => 'Ödev uyarısı',
         'liste' => 'Grup ödevi',
+        'plan' => 'Haftalık plan',
         'duyuru' => 'Grup duyurusu',
         _ => 'Haftalık analiz',
       };
+
+  /// Notun ait olduğu haftanın Pazartesi günü.
+  DateTime get hafta => kocHaftasi(tur, tarih);
 
   factory KocNotu.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
     final m = d.data() ?? const <String, dynamic>{};
@@ -116,7 +121,40 @@ KocMesaji? kocMesajiCoz(String ham) {
       (k.startsWith('odevi') || (k.contains('odevi') && k.contains('odev kontrol')))) {
     return KocMesaji('odev', ['Ödevlerinde sürekli eksik olduğu bildirildi.'], metin);
   }
-  return null;
+  return planMesajiCoz(metin);
+}
+
+/// Ödev listesi ve plan Pazar günü gelirse sonraki haftaya aittir.
+DateTime kocHaftasi(String tur, DateTime t) {
+  final h = haftaBasi(t);
+  return (tur == 'liste' || tur == 'plan') && t.weekday == DateTime.sunday
+      ? DateTime(h.year, h.month, h.day + 7)
+      : h;
+}
+
+/// Gün gün yazılmış haftalık plan ("PAZARTESİ ... SALI ..."); en az üç gün
+/// başlığı yoksa plan sayılmaz.
+KocMesaji? planMesajiCoz(String ham) {
+  final gunler = <(String, List<String>)>[];
+  for (final s in ham.split('\n')) {
+    final t = s.replaceAll(_simge, ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (t.isEmpty) continue;
+    final ilk = _katla(t).split(' ').first;
+    final g = gunUzun.indexWhere((x) => _katla(x) == ilk);
+    if (g >= 0) {
+      final kalan =
+          t.replaceFirst(RegExp(r'^\S*?[A-Za-zÇĞİÖŞÜçğıöşü]+\s*(?:G[ÜüUu]N[ÜüUu])?\s*[:–-]*\s*'), '');
+      gunler.add((gunUzun[g], [if (kalan.isNotEmpty) kalan]));
+    } else if (gunler.isNotEmpty && (gunler.last.$2.isEmpty || gunler.last.$2.last != t)) {
+      gunler.last.$2.add(t);
+    }
+  }
+  if (gunler.map((g) => g.$1).toSet().length < 3) return null;
+  final maddeler = [
+    for (final (g, l) in gunler)
+      if (l.isNotEmpty) '$g: ${cumleDuzeni(l.join(' '))}',
+  ];
+  return maddeler.isEmpty ? null : KocMesaji('plan', maddeler, ham.trim());
 }
 
 final _simge = RegExp('[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\u203C\u2049\uFE0F\u20E3\u200D]',
@@ -158,6 +196,8 @@ KocMesaji? grupMesajiCoz(String ham) {
   final metin = ham.trim();
   final k = _katla(metin);
   if (k.length < 20 || k.contains('medya dahil edilmedi')) return null;
+  final plan = planMesajiCoz(metin);
+  if (plan != null) return plan;
   final sonHal = metin.replaceAll(RegExp(r'[\s\uFE0F]+$'), '');
   final kutulu = RegExp('^[\u{1F7E0}-\u{1F7EB}]{4}', unicode: true).hasMatch(metin);
   final kesik = kutulu && !RegExp('[\u{1F7E0}-\u{1F7EB}]\$', unicode: true).hasMatch(sonHal);
@@ -235,7 +275,7 @@ class KocDb {
       String sid, AppUser me, KocMesaji m, DateTime tarih, String kaynak) async {
     String iki(int n) => n.toString().padLeft(2, '0');
     // Grupta aynı gün birçok mesaj olabilir: başlangıç metniyle ayırt edilir.
-    final grup = m.tur == 'liste' || m.tur == 'duyuru';
+    final grup = const ['liste', 'duyuru', 'plan'].contains(m.tur);
     final bas = _katla(m.metin);
     final ek = grup
         ? 'grup-${Bildirim.kimlik(bas.length > 200 ? bas.substring(0, 200) : bas).toRadixString(16)}'

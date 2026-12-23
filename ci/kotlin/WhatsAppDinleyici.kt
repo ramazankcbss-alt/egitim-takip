@@ -77,7 +77,7 @@ class WhatsAppDinleyici : NotificationListenerService() {
 /** Yakalanan mesajların telefondaki kuyruğu (uygulama açılınca işlenir). */
 object KocKuyrugu {
     private const val DOSYA = "egitim_takip_koc"
-    private val anahtarlar = listOf("analiz", "katilma", "odev", "kocluk")
+    private val anahtarlar = listOf("analiz", "katilma", "odev", "kocluk", "plan", "program")
 
     private fun depo(c: Context) = c.getSharedPreferences(DOSYA, Context.MODE_PRIVATE)
 

@@ -99,6 +99,26 @@ $_kutu''')!;
     expect(grupMesajiCoz('<Medya dahil edilmedi>'), isNull);
   });
 
+  test('Gün gün haftalık plan ve ait olduğu hafta', () {
+    final m = grupMesajiCoz('''🟢 HAFTALIK PLAN
+PAZARTESİ: MATEMATİK 20 SORU
+🟪 SALI
+FEN TEKRARI
+CUMARTESİ GÜNÜ - DENEME
+PAZAR''')!;
+    expect(m.tur, 'plan');
+    expect(m.maddeler, [
+      'Pazartesi: Matematik 20 soru',
+      'Salı: Fen tekrarı',
+      'Cumartesi: Deneme',
+    ]);
+    expect(planMesajiCoz('CUMARTESİ\nPAZAR\nGÜNLERİ KONTROL'), isNull);
+    final pazar = DateTime(2026, 12, 20, 19, 25);
+    expect(kocHaftasi('liste', pazar), DateTime(2026, 12, 21));
+    expect(kocHaftasi('analiz', pazar), DateTime(2026, 12, 14));
+    expect(kocHaftasi('liste', DateTime(2026, 12, 23)), DateTime(2026, 12, 21));
+  });
+
   test('Hedef süre doğruluğa göre değişir', () {
     final h1 = DateTime(2026, 12, 7), h2 = DateTime(2026, 12, 14), simdi = DateTime(2026, 12, 23);
     expect(hedefDakika([], 'Matematik', simdi), 25);
