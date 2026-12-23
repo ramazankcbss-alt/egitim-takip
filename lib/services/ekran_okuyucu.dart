@@ -276,9 +276,47 @@ class EkranOkuyucu {
     ];
     _metinSinavlar(rows, out);
     _metinYilSonlari(rows, out);
-    _metinNotTablosu(rows, out);
+    _metinEokulNotTablosu(rows, out);
+    if (out.notlar.isEmpty) _metinNotTablosu(rows, out);
     if (out.notlar.isEmpty) _metinNotSatirlari(rows, out);
     return out;
+  }
+
+  /// e-Okul VBS "Öğrencinin Ders Notları" (IOV02002) tablosu:
+  /// DERSLER | Sınav 1 | Sınav 2 | Proje 1 | Proje 2 | Etkinlik 1 | 2 | 3 | Ort. | Puan | Muaf.
+  /// Başlık iki satırdır (ikinci satır yalnızca sıra numaraları). I. ve II. dönem
+  /// tabloları sayfada sırayla durur; her başlık bir sonraki dönemi başlatır.
+  static void _metinEokulNotTablosu(List<List<String>> rows, EkranSonucu out) {
+    const turler = [
+      ('yazili', 1), ('yazili', 2), ('proje', 1), ('proje', 2),
+      ('performans', 1), ('performans', 2), ('performans', 3),
+    ];
+    var donem = 0;
+    var tabloda = false;
+    for (final r in rows) {
+      final k = r.map(_katla).toList();
+      if (k.isNotEmpty && k.first == 'dersler' && k.any((c) => c.contains('sinav puan'))) {
+        donem++;
+        tabloda = true;
+        continue;
+      }
+      if (!tabloda) continue;
+      // Tablonun bittiği yer: tek hücreli uzun metin (ör. "Not Hesaplama Yöntemi")
+      if (r.length < 8) {
+        if (r.length == 1 && r.first.length > 25) tabloda = false;
+        continue;
+      }
+      final ders = dersAdiBul(r.first);
+      if (ders == null) continue;
+      for (var i = 0; i < turler.length && i + 1 < r.length; i++) {
+        final v = _notDegeri(r[i + 1]);
+        if (v == null) continue;
+        final (tur, sira) = turler[i];
+        final n = OkunanNot(ders, tur, sira, v, donem > 2 ? 2 : donem);
+        out.notlar.removeWhere((x) => x.ayni(n));
+        out.notlar.add(n);
+      }
+    }
   }
 
   static String _katla(String s) => KitapKatalog.kelimelereAyir(s).join(' ');

@@ -77,7 +77,7 @@ String _katla(String s) => KitapKatalog.kelimelereAyir(s).join(' ');
 /// Eşitlemede açılacak sayfalar; anahtarlar öncelik sırasıyla denenir.
 const _hedefler = <(String, List<String>)>[
   ('Sınav ve Proje/Ödev Tarihleri', ['sinav ve proje', 'sinav tarihleri']),
-  ('Not Bilgisi', ['not bilgisi', 'ders notlari']),
+  ('Not Bilgisi', ['not bilgi', 'ders notlari', 'donemlik ders', 'notlarim']),
   ('Yıl Sonu Notları', ['yil sonu notlari', 'yil sonu not']),
 ];
 
