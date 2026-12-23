@@ -99,6 +99,41 @@ $_kutu''')!;
     expect(grupMesajiCoz('<Medya dahil edilmedi>'), isNull);
   });
 
+  test('Alt alta yazılan dersler ortak ödevi paylaşır, tekrarlar teke iner', () {
+    final m = grupMesajiCoz('''$_kutu
+🟢 SORU
+      BANKALARINI
+      TAMAMLA ‼️
+🟢 SORU
+      BANKALARINI
+      TAMAMLA ‼️
+🟢 SORU
+      BANKALARINI
+      TAMAMLA ‼️
+
+🅿️ TÜRKÇE
+🅿️ FEN BİLİMLERİ
+🅿️ İNKILAP TARİHİ
+
+SORU
+BANKALARINDAKİ
+
+🟨 EKSİK
+🟨 EKSİK
+🟩 YARIM KALAN
+🟩 YARIM KALAN
+
+TESTLERİ BİTİR.
+$_kutu''')!;
+    expect(m.tur, 'liste');
+    expect(m.maddeler, [
+      for (final d in ['Türkçe', 'Fen Bilimleri', 'T.C. İnkılap Tarihi'])
+        '$d: Soru bankalarındaki eksik yarım kalan testleri bitir.',
+    ]);
+    expect(tekrarsiz(['A', 'B', 'A', 'B', 'C', 'C', 'C']), ['A', 'B', 'C']);
+    expect(grupMesajiCoz('ÖDEV KONTROLÜ YARIN YAPILACAKTIR')!.tur, 'duyuru');
+  });
+
   test('Gün gün haftalık plan ve ait olduğu hafta', () {
     final m = grupMesajiCoz('''🟢 HAFTALIK PLAN
 PAZARTESİ: MATEMATİK 20 SORU

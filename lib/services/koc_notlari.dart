@@ -196,6 +196,36 @@ String? _satirDersi(String satir) {
   return null;
 }
 
+/// Art arda yinelenen satır ve satır öbeklerini teke indirir
+/// ("MUTLAKA MUTLAKA MUTLAKA", "SORU / BANKALARINI / TAMAMLA" x3).
+List<String> tekrarsiz(List<String> l) {
+  final out = [...l];
+  for (var n = 1; n <= 6; n++) {
+    var i = 0;
+    while (i + 2 * n <= out.length) {
+      var ayni = true;
+      for (var j = 0; j < n && ayni; j++) {
+        ayni = out[i + j] == out[i + n + j];
+      }
+      if (ayni) {
+        out.removeRange(i + n, i + 2 * n);
+      } else {
+        i++;
+      }
+    }
+  }
+  return out;
+}
+
+/// Koç sayfasından ya da gruptan gelen ödevlerin açıklaması (tanımak için).
+const kocOdevAciklama = 'Koç sayfasından eklendi';
+
+String kocOdevBasligi(String m) => m.length > 190 ? '${m.substring(0, 187)}...' : m;
+
+String kocOdevMetni(String m) => m.length <= 190
+    ? kocOdevAciklama
+    : '$kocOdevAciklama\n\n${m.length > 1900 ? m.substring(0, 1900) : m}';
+
 /// Sınıf grubundaki ödev listesi ya da duyuru. Ödev mesajı ders satırlarından
 /// bölünür ("Matematik: ..."); ders başlığı yoksa tek madde olur.
 KocMesaji? grupMesajiCoz(String ham) {
@@ -207,32 +237,38 @@ KocMesaji? grupMesajiCoz(String ham) {
   final sonHal = metin.replaceAll(RegExp(r'[\s\uFE0F]+$'), '');
   final kutulu = RegExp('^[\u{1F7E0}-\u{1F7EB}]{4}', unicode: true).hasMatch(metin);
   final kesik = kutulu && !RegExp('[\u{1F7E0}-\u{1F7EB}]\$', unicode: true).hasMatch(sonHal);
-  // Simgeleri at, art arda yinelenen satırları (MUTLAKA MUTLAKA) teke indir
-  final satirlar = <String>[];
-  for (final s in metin.split('\n')) {
-    final t = s.replaceAll(_simge, ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
-    if (t.isEmpty || (satirlar.isNotEmpty && satirlar.last == t)) continue;
-    satirlar.add(t);
-  }
+  final satirlar = tekrarsiz([
+    for (final s in metin.split('\n'))
+      if (s.replaceAll(_simge, ' ').trim().isNotEmpty)
+        s.replaceAll(_simge, ' ').replaceAll(RegExp(r'\s+'), ' ').trim(),
+  ]);
   if (satirlar.isEmpty) return null;
-  final odev = RegExp(r'\bodev').hasMatch(k);
-  final dersli = <(String, List<String>)>[];
-  if (odev) {
-    for (final s in satirlar) {
-      final d = _satirDersi(s);
-      if (d != null && (dersli.isEmpty || dersli.last.$1 != d)) {
-        dersli.add((d, [s]));
-      } else if (dersli.isNotEmpty) {
-        dersli.last.$2.add(s);
-      }
+  // (dersler, ödev metni). Alt alta yazılan dersler sonraki ortak metni paylaşır.
+  final bolumler = <(List<String>, List<String>)>[];
+  for (final s in satirlar) {
+    final d = _satirDersi(s);
+    if (d == null) {
+      if (bolumler.isNotEmpty) bolumler.last.$2.add(s);
+      continue;
+    }
+    final kalan = s.replaceFirst(_dersBasligi, '').trim();
+    if (kalan.isEmpty && bolumler.isNotEmpty && bolumler.last.$2.isEmpty) {
+      if (!bolumler.last.$1.contains(d)) bolumler.last.$1.add(d);
+    } else {
+      bolumler.add(([d], [if (kalan.isNotEmpty) kalan]));
     }
   }
-  final maddeler = dersli.isEmpty
-      ? [cumleDuzeni(satirlar.join(' '))]
-      : [
-          for (final (d, l) in dersli)
-            '$d: ${cumleDuzeni([l.first.replaceFirst(_dersBasligi, ''), ...l.skip(1)].join(' '))}',
-        ];
+  bolumler.removeWhere((b) => b.$2.isEmpty);
+  final dersSayisi = bolumler.expand((b) => b.$1).toSet().length;
+  final odev = dersSayisi > 0 &&
+      (RegExp(r'\bodev').hasMatch(k) ||
+          (dersSayisi > 1 && RegExp(r'tamamla|soru banka|\bcoz|\btest').hasMatch(k)));
+  final maddeler = odev
+      ? [
+          for (final (dersler, l) in bolumler)
+            for (final d in dersler) '$d: ${cumleDuzeni(l.join(' '))}',
+        ]
+      : [cumleDuzeni(satirlar.join(' '))];
   return KocMesaji(odev ? 'liste' : 'duyuru', maddeler, metin, eksik: kesik);
 }
 
@@ -361,6 +397,34 @@ class KocAktarici {
     return null;
   }
 
+  /// Grup ödevlerini Ödevler bölümüne ekler. Geçmiş haftaların ödevi ve aynı
+  /// haftada zaten ekli olanlar atlanır. Eklenen sayısını döndürür.
+  static Future<int> odevlereEkle(String sid, AppUser me, KocMesaji m, DateTime tarih) async {
+    if (m.tur != 'liste') return 0;
+    final h = kocHaftasi(m.tur, tarih);
+    if (h.isBefore(haftaBasi(DateTime.now()))) return 0;
+    final sonGun = DateTime(h.year, h.month, h.day + 6);
+    final varolan = <String>{
+      for (final o in await Db.homeworks(sid).first)
+        if (o.dueDate != null && haftaBasi(o.dueDate!) == h) o.title,
+    };
+    var n = 0;
+    for (final (i, x) in m.maddeler.indexed) {
+      // Kesilen mesajın son maddesi yarım olabilir, tam metin gelince eklenir
+      if (m.eksik && i == m.maddeler.length - 1) continue;
+      final baslik = kocOdevBasligi(x);
+      if (!varolan.add(baslik)) continue;
+      final ders = x.split(':').first;
+      await Db.addHomework(sid, me,
+          title: baslik,
+          subject: ders == 'Paragraf' ? 'Türkçe' : ders,
+          description: kocOdevMetni(x),
+          dueDate: sonGun);
+      n++;
+    }
+    return n;
+  }
+
   /// Bildirimlerden yakalanan mesajları işler; eklenenleri döndürür.
   static Future<List<String>> tara(AppUser me) async {
     if (!okumaVar || _calisiyor) return const [];
@@ -384,6 +448,7 @@ class KocAktarici {
               ? DateTime.fromMillisecondsSinceEpoch(zaman.toInt())
               : DateTime.now();
           if (await KocDb.kaydet(o.id, me, m, t, 'whatsapp')) {
+            await odevlereEkle(o.id, me, m, t);
             final yazi = '${o.name}: ${m.maddeler.isEmpty ? 'yeni koç mesajı' : m.maddeler.first}';
             eklenen.add(yazi);
             await Bildirim.goster(Bildirim.kimlik('koc/${x['id']}'), 'Koçtan yeni not', yazi);
@@ -420,9 +485,10 @@ class KocAktarici {
       bulunan++;
       // Elle eklenen tam metindir; kutusu kopyalanmamış olsa da eksik sayma.
       final k = c.metin.contains('Devamını okuyun') || c.metin.trimRight().endsWith('...');
-      if (await KocDb.kaydet(
-          sid, me, KocMesaji(c.tur, c.maddeler, c.metin, eksik: k), t, 'elle')) {
+      final tam = KocMesaji(c.tur, c.maddeler, c.metin, eksik: k);
+      if (await KocDb.kaydet(sid, me, tam, t, 'elle')) {
         eklenen++;
+        await odevlereEkle(sid, me, tam, t);
       }
     }
     return (bulunan, eklenen);

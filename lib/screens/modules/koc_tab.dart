@@ -10,7 +10,6 @@ import '../../services/takip_db.dart';
 import '../../widgets/common.dart';
 
 const _mor = Color(0xFF6A1B9A);
-const _odevAciklama = 'Koç sayfasından eklendi';
 
 /// Metinde adı geçen LGS dersleri.
 List<LgsDers> metindekiDersler(String metin) {
@@ -134,7 +133,8 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
               maxLength: 60,
               decoration: const InputDecoration(
                 labelText: 'Ödevlerin yazıldığı grup (isteğe bağlı)',
-                helperText: 'Grubun WhatsApp\'taki adını aynen yazın.',
+                helperText: 'Grubun adını aynen yazın. Ödevler Ödevler bölümüne eklenir.',
+                helperMaxLines: 2,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -256,7 +256,7 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
     });
   }
 
-  String _baslik(String m) => m.length > 190 ? '${m.substring(0, 187)}...' : m;
+  String _baslik(String m) => kocOdevBasligi(m);
 
   Future<void> _odevYap(String madde) async {
     final pazar = _sonGun;
@@ -274,10 +274,7 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
         success: 'Ödevlere eklendi.');
   }
 
-  String _aciklama(String m) {
-    if (m.length <= 190) return _odevAciklama;
-    return '$_odevAciklama\n\n${m.length > 1900 ? m.substring(0, 1900) : m}';
-  }
+  String _aciklama(String m) => kocOdevMetni(m);
 
   Future<void> _hepsiniOdevYap(List<String> maddeler) async {
     final pazar = _sonGun;
@@ -327,7 +324,7 @@ class _KocTabState extends State<KocTab> with WidgetsBindingObserver {
           final analizler = l.where((n) => n.tur == 'analiz').toList();
           final odevler = [
             for (final h in _odevler.value ?? const <Homework>[])
-              if (h.description.startsWith(_odevAciklama)) h,
+              if (h.description.startsWith(kocOdevAciklama)) h,
           ];
           // Haftanın ödevleri; bu haftada gecikmiş ve bitmemiş olanlar da görünür
           final haftaOdevi = odevler.where((h) {
