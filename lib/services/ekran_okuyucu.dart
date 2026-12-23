@@ -119,12 +119,105 @@ class EkranOkuyucu {
         ]..sort((a, b) => a.y.compareTo(b.y));
         _sinavTarihleri(satirlar, sonuc);
         _yilSonlari(satirlar, sonuc);
-        _notlar(satirlar, sonuc);
+        if (!_eokulNotTablosu(metin, sonuc)) _notlar(satirlar, sonuc);
       }
     } finally {
       await tanima.close();
     }
     return sonuc;
+  }
+
+  /// e-Okul "Öğrencinin Ders Notları" tablosunun ekran görüntüsü: sütunlar
+  /// ikinci başlık satırındaki 1 2 | 1 2 | 1 2 3 | Ort. | Puan konumlarından
+  /// bulunur, her sayı en yakın sütuna yerleştirilir. Tablo bulunamazsa false.
+  static bool _eokulNotTablosu(RecognizedText metin, EkranSonucu out) {
+    final el = <(String, Rect)>[
+      for (final b in metin.blocks)
+        for (final l in b.lines)
+          for (final e in l.elements)
+            if (e.text.trim().isNotEmpty) (e.text.trim(), e.boundingBox),
+    ];
+    Rect? baslik;
+    for (final e in el) {
+      if (e.$1.toUpperCase().replaceAll('İ', 'I') == 'DERSLER') {
+        baslik = e.$2;
+        break;
+      }
+    }
+    if (baslik == null) return false;
+    final h = baslik.height;
+    // İkinci başlık satırı: DERSLER'in hizasından biraz aşağıya kadar.
+    final alt = el
+        .where((e) =>
+            e.$2.center.dy > baslik!.top - h &&
+            e.$2.center.dy < baslik.bottom + h * 3 &&
+            e.$2.center.dx > baslik.right)
+        .toList();
+    String rakam(String t) => t.replaceAll(RegExp(r'^[lI|]$'), '1');
+    final rakamlar = alt.where((e) => RegExp(r'^[123]$').hasMatch(rakam(e.$1))).toList()
+      ..sort((a, b) => a.$2.center.dx.compareTo(b.$2.center.dx));
+    if (rakamlar.length < 7) return false;
+    final ilk7 = rakamlar.take(7).toList();
+    if (ilk7.map((e) => rakam(e.$1)).join() != '1212123') return false;
+    final sutunX = [for (final e in ilk7) e.$2.center.dx];
+    // Ort. ve Puan sütunları (bu sütunlardaki sayılar not değildir)
+    for (final ad in ['ORT', 'PUAN']) {
+      final adaylar = alt
+          .where((e) => e.$1.toUpperCase().startsWith(ad) && e.$2.center.dx > sutunX.last)
+          .toList()
+        ..sort((a, b) => b.$2.center.dy.compareTo(a.$2.center.dy));
+      if (adaylar.isNotEmpty) sutunX.add(adaylar.first.$2.center.dx);
+    }
+    const turler = [
+      ('yazili', 1), ('yazili', 2), ('proje', 1), ('proje', 2),
+      ('performans', 1), ('performans', 2), ('performans', 3),
+    ];
+    final basY = ilk7.map((e) => e.$2.bottom).reduce((a, b) => a > b ? a : b);
+    final govde = el.where((e) => e.$2.center.dy > basY + 2).toList()
+      ..sort((a, b) => a.$2.center.dy.compareTo(b.$2.center.dy));
+    // Satırlara ayır
+    final satirlar = <List<(String, Rect)>>[];
+    for (final e in govde) {
+      if (satirlar.isNotEmpty) {
+        final r = satirlar.last;
+        final y = r.first.$2.center.dy;
+        if ((e.$2.center.dy - y).abs() < e.$2.height * 0.6) {
+          r.add(e);
+          continue;
+        }
+      }
+      satirlar.add([e]);
+    }
+    final sinir = sutunX.first - (sutunX[1] - sutunX[0]);
+    var bulunan = 0;
+    for (final r in satirlar) {
+      r.sort((a, b) => a.$2.left.compareTo(b.$2.left));
+      final ad = r.where((e) => e.$2.center.dx < sinir).map((e) => e.$1).join(' ');
+      final ders = dersAdiBul(ad);
+      if (ders == null) continue;
+      for (final e in r.where((e) => e.$2.center.dx >= sinir)) {
+        final v = _ekranNot(e.$1);
+        if (v == null) continue;
+        var en = 0;
+        for (var i = 1; i < sutunX.length; i++) {
+          if ((sutunX[i] - e.$2.center.dx).abs() < (sutunX[en] - e.$2.center.dx).abs()) en = i;
+        }
+        if (en >= turler.length) continue; // Ort. / Puan
+        final (tur, sira) = turler[en];
+        final n = OkunanNot(ders, tur, sira, v);
+        out.notlar.removeWhere((x) => x.ayni(n));
+        out.notlar.add(n);
+        bulunan++;
+      }
+    }
+    return bulunan > 0;
+  }
+
+  static double? _ekranNot(String c) {
+    final m = RegExp(r'^(\d{1,3})(?:[.,](\d{1,4}))?$').firstMatch(c.trim());
+    if (m == null) return null;
+    final v = double.tryParse('${m.group(1)}.${m.group(2) ?? '0'}');
+    return (v != null && v >= 0 && v <= 100) ? v : null;
   }
 
   static final _tarihRe = RegExp(r'(\d{1,2})\s*([A-Za-zÇĞİÖŞÜçğıöşü]+)\s*(20\d\d)');
