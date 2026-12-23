@@ -32,8 +32,10 @@ class KocNotu {
     required this.maddeler,
     required this.metin,
     required this.eksik,
+    this.surum = 1,
   });
 
+  final int surum;
   final String id;
   final String tur;
   final DateTime tarih;
@@ -45,6 +47,7 @@ class KocNotu {
         'devamsizlik' => 'Devamsızlık',
         'odev' => 'Ödev uyarısı',
         'liste' => 'Grup ödevi',
+        'kontrol' => 'Ödev kontrolü',
         'plan' => 'Haftalık plan',
         'duyuru' => 'Grup duyurusu',
         _ => 'Haftalık analiz',
@@ -64,6 +67,7 @@ class KocNotu {
       maddeler: l is List ? l.map((e) => '$e').toList() : const [],
       metin: '${m['metin'] ?? ''}',
       eksik: m['eksik'] == true,
+      surum: m['surum'] is num ? (m['surum'] as num).toInt() : 1,
     );
   }
 }
@@ -163,7 +167,7 @@ KocMesaji? planMesajiCoz(String ham) {
   return maddeler.isEmpty ? null : KocMesaji('plan', maddeler, ham.trim());
 }
 
-final _simge = RegExp('[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\u203C\u2049\uFE0F\u20E3\u200D]',
+final _simge = RegExp('[\u{1F000}-\u{1FAFF}\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF\u203C\u2049\uFE0F\u20E3\u200D]',
     unicode: true);
 
 const _dersAnahtar = <(String, String)>[
@@ -226,14 +230,84 @@ String kocOdevMetni(String m) => m.length <= 190
     ? kocOdevAciklama
     : '$kocOdevAciklama\n\n${m.length > 1900 ? m.substring(0, 1900) : m}';
 
-/// Sınıf grubundaki ödev listesi ya da duyuru. Ödev mesajı ders satırlarından
-/// bölünür ("Matematik: ..."); ders başlığı yoksa tek madde olur.
-KocMesaji? grupMesajiCoz(String ham) {
+const _dersKalibi = r'(turkce|paragraf|matematik|fen(?: bilimleri| bilgisi)?|'
+    r'inkilap(?: tarihi)?(?: ve ataturkculuk)?|sosyal(?: bilgiler)?|ingilizce|'
+    r'din(?: kulturu)?(?: ve ahlak(?: bilgisi)?)?)';
+
+/// "8-B SINIFI TÜRKÇE ÖDEVİ: ..." başlığı (katlanmış metinde).
+final _odevBasligi = RegExp(
+    r'^(?:[a-z] )?(?:\d{1,2} ?[a-z] )?(?:sinif[a-z]* )?(?:\d{1,2} ?[a-z] )?(?:sinif[a-z]* )?'
+    r'(?:haftalik )?(?:t ?c )?' +
+        _dersKalibi +
+        r' (?:dersi? )?(?:haftalik )?odev[a-z]*(?! kontrol)\b');
+
+/// Listedeki öğrenci başı: "3- AD SOYAD" ("1-15" sayfa aralığı sayılmaz).
+final _listeBasi = RegExp(r'(?:^|\s)\d{1,2}\s*[-–.)]\s*(?=[A-Za-zÇĞİÖŞÜçğıöşü])');
+
+String? _icindekiDers(String katli) {
+  final m = RegExp('\\b$_dersKalibi\\b').firstMatch(katli);
+  return m == null ? null : _satirDersi(m.group(1)!);
+}
+
+/// Ödev kontrol listesinden yalnızca [ad] öğrencisinin sonucunu alır; diğer
+/// öğrencilerin adları hiçbir yere yazılmaz.
+KocMesaji? _kontrolCoz(String metin, String ad) {
+  final duz = metin.replaceAll(RegExp(r'\s+'), ' ').trim();
+  final m = _listeBasi.allMatches(duz).toList();
+  final satirlar = m.length >= 3
+      ? [
+          for (var i = 0; i < m.length; i++)
+            duz.substring(m[i].end, i + 1 < m.length ? m[i + 1].start : duz.length),
+        ]
+      : metin.split('\n');
+  final baslik = _katla(m.length >= 3 ? duz.substring(0, m.first.start) : metin.split('\n').take(6).join(' '));
+  final aranan = _katla(ad);
+  if (aranan.isEmpty) return null;
+  for (final s in satirlar) {
+    final k = _katla(s);
+    if (!' $k '.contains(' $aranan ')) continue;
+    // Addan sonrası: "YAPTI", "EKSİK", "KİTAP YOK" ya da işaret
+    final kelime = s.replaceAll(_simge, ' ').trim().split(RegExp(r'\s+'));
+    var kalan = <String>[];
+    for (var i = 0; i < kelime.length; i++) {
+      if (_katla(kelime.take(i + 1).join(' ')).endsWith(aranan)) {
+        kalan = kelime.skip(i + 1).toList();
+        break;
+      }
+    }
+    var sonuc = cumleDuzeni(kalan.join(' ').replaceFirst(RegExp(r'^[\s:;,–-]+'), ''));
+    if (sonuc.isEmpty) {
+      if (RegExp('[\u2705\u2714]').hasMatch(s)) sonuc = 'Yaptı';
+      if (RegExp('[\u274C\u2716]').hasMatch(s)) sonuc = 'Yapmadı';
+    }
+    if (sonuc.isEmpty) return null;
+    if (sonuc.length > 80) sonuc = sonuc.substring(0, 80);
+    final madde = '${_icindekiDers(baslik) ?? 'Ödev'}: $sonuc';
+    return KocMesaji('kontrol', [madde], madde);
+  }
+  return null;
+}
+
+/// Sınıf grubu mesajı:
+/// - 'liste': ders ödevi ("8-B TÜRKÇE ÖDEVİ: ...")
+/// - 'kontrol': ödev kontrol listesinde [ad] öğrencisinin sonucu
+/// - 'plan': gün gün plan
+/// - 'duyuru': hatırlatma ve diğerleri (ödev sayılmaz)
+KocMesaji? grupMesajiCoz(String ham, {String ad = ''}) {
   final metin = ham.trim();
   final k = _katla(metin);
-  if (k.length < 20 || k.contains('medya dahil edilmedi')) return null;
+  if (k.length < 12 || k.contains('medya dahil edilmedi')) return null;
+
+  final kisiListesi = _listeBasi.allMatches(metin.replaceAll(RegExp(r'\s+'), ' ')).length;
+  final durum =
+      RegExp(r'\b(yapti|yapmadi|eksik|gelmedi|kitap yok|yarim|getirmedi)\b').allMatches(k).length;
+  if (k.contains('kontrol') && durum >= 3 && kisiListesi >= 3 ||
+      kisiListesi >= 5 && durum >= kisiListesi ~/ 2) {
+    return _kontrolCoz(metin, ad);
+  }
   final plan = planMesajiCoz(metin);
   if (plan != null) return plan;
+
   final sonHal = metin.replaceAll(RegExp(r'[\s\uFE0F]+$'), '');
   final kutulu = RegExp('^[\u{1F7E0}-\u{1F7EB}]{4}', unicode: true).hasMatch(metin);
   final kesik = kutulu && !RegExp('[\u{1F7E0}-\u{1F7EB}]\$', unicode: true).hasMatch(sonHal);
@@ -243,7 +317,22 @@ KocMesaji? grupMesajiCoz(String ham) {
         s.replaceAll(_simge, ' ').replaceAll(RegExp(r'\s+'), ' ').trim(),
   ]);
   if (satirlar.isEmpty) return null;
-  // (dersler, ödev metni). Alt alta yazılan dersler sonraki ortak metni paylaşır.
+  final duz = satirlar.join(' ');
+
+  // Tek dersin ödevi
+  final b = _odevBasligi.firstMatch(_katla(duz));
+  if (b != null) {
+    final ders = _satirDersi(b.group(1)!)!;
+    final o = RegExp(r'[ÖöOo][Dd][Ee][Vv][A-Za-zÇĞİÖŞÜçğıöşü]*\s*[:;.–-]*\s*').firstMatch(duz);
+    final icerik = o == null ? '' : cumleDuzeni(duz.substring(o.end));
+    return KocMesaji(
+        'liste',
+        ['$ders: ${icerik.isEmpty ? 'Ödev grupta ayrıca gönderilmiş, WhatsApp\'tan bakın.' : icerik}'],
+        metin,
+        eksik: kesik);
+  }
+
+  // Tek mesajda birkaç dersin ödevi
   final bolumler = <(List<String>, List<String>)>[];
   for (final s in satirlar) {
     final d = _satirDersi(s);
@@ -258,18 +347,24 @@ KocMesaji? grupMesajiCoz(String ham) {
       bolumler.add(([d], [if (kalan.isNotEmpty) kalan]));
     }
   }
-  bolumler.removeWhere((b) => b.$2.isEmpty);
-  final dersSayisi = bolumler.expand((b) => b.$1).toSet().length;
-  final odev = dersSayisi > 0 &&
-      (RegExp(r'\bodev').hasMatch(k) ||
-          (dersSayisi > 1 && RegExp(r'tamamla|soru banka|\bcoz|\btest').hasMatch(k)));
-  final maddeler = odev
-      ? [
+  bolumler.removeWhere((x) => x.$2.isEmpty);
+  final hatirlatma =
+      RegExp(r'\b(hatirlat|unutma|tamamla|eksik|kontrol|getirsin|getirelim|cozmedig)').hasMatch(k);
+  if (RegExp(r'\bodev').hasMatch(k) &&
+      !hatirlatma &&
+      bolumler.expand((x) => x.$1).toSet().length > 1) {
+    return KocMesaji(
+        'liste',
+        [
           for (final (dersler, l) in bolumler)
             for (final d in dersler) '$d: ${cumleDuzeni(l.join(' '))}',
-        ]
-      : [cumleDuzeni(satirlar.join(' '))];
-  return KocMesaji(odev ? 'liste' : 'duyuru', maddeler, metin, eksik: kesik);
+        ],
+        metin,
+        eksik: kesik);
+  }
+  // Kişi listesi olabilecek uzun numaralı mesajlar saklanmaz
+  if (kisiListesi >= 5) return null;
+  return KocMesaji('duyuru', [cumleDuzeni(duz)], metin, eksik: kesik);
 }
 
 final _satirBasi = RegExp(
@@ -317,7 +412,7 @@ class KocDb {
       String sid, AppUser me, KocMesaji m, DateTime tarih, String kaynak) async {
     String iki(int n) => n.toString().padLeft(2, '0');
     // Grupta aynı gün birçok mesaj olabilir: başlangıç metniyle ayırt edilir.
-    final grup = const ['liste', 'duyuru', 'plan'].contains(m.tur);
+    final grup = const ['liste', 'duyuru', 'plan', 'kontrol'].contains(m.tur);
     final bas = _katla(m.metin);
     final ek = grup
         ? 'grup-${Bildirim.kimlik(bas.length > 200 ? bas.substring(0, 200) : bas).toRadixString(16)}'
@@ -330,6 +425,7 @@ class KocDb {
       'metin': m.metin.length > 8000 ? m.metin.substring(0, 8000) : m.metin,
       'eksik': m.eksik,
       'kaynak': kaynak,
+      'surum': 2,
     };
     final d = await ref.get();
     if (!d.exists) {
@@ -341,7 +437,22 @@ class KocDb {
     await ref.update({...veri, 'updatedAt': Timestamp.now()});
     return true;
   }
+
+  static Future<void> yenile(String sid, KocNotu n, KocMesaji? m) => m == null
+      ? _sub(sid).doc(n.id).delete()
+      : _sub(sid).doc(n.id).update({
+          'tur': m.tur,
+          'maddeler': m.maddeler,
+          'metin': m.metin.length > 8000 ? m.metin.substring(0, 8000) : m.metin,
+          'surum': 2,
+          'updatedAt': Timestamp.now(),
+        });
 }
+
+/// Yapıştırılan metin sınıf grubundan mı (koçun kendi analizi değil mi)?
+bool grupMesajiMi(String metin, String ad) =>
+    kocMesajiCoz(metin) == null ||
+    const ['liste', 'kontrol'].contains(grupMesajiCoz(metin, ad: ad)?.tur);
 
 /// WhatsApp bildirimlerinden yakalanan ve paylaşılan koç mesajlarını işler.
 class KocAktarici {
@@ -425,6 +536,36 @@ class KocAktarici {
     return n;
   }
 
+  static final _yenilenen = <String>{};
+
+  /// Eski sürümün yanlış ayırdığı grup mesajlarını yeniden işler: hatırlatmalar
+  /// ödevden çıkar, kontrol listelerinde yalnızca bu öğrenci kalır.
+  static Future<void> yenidenIsle(Student o, AppUser me) async {
+    if (!_yenilenen.add(o.id)) return;
+    try {
+      for (final n in await KocDb.notlar(o.id).first) {
+        if (n.surum >= 2 || (n.tur != 'liste' && n.tur != 'duyuru')) continue;
+        final m = grupMesajiCoz(n.metin, ad: o.name);
+        await KocDb.yenile(o.id, n, m);
+        if (m != null) {
+          await odevlereEkle(o.id, me,
+              KocMesaji(m.tur, m.maddeler, m.metin, eksik: n.eksik), n.tarih);
+        }
+      }
+      // İçeriği boş eklenmiş ödevler ("Fen Bilimleri: Ödevleri :")
+      for (final h in await Db.homeworks(o.id).first) {
+        if (!h.done &&
+            h.description.startsWith(kocOdevAciklama) &&
+            RegExp(r'^[^:]+: ödev[a-zçğıöşü]*\s*:?\s*$', caseSensitive: false).hasMatch(h.title)) {
+          await Db.deleteDoc(o.id, 'homeworks', h.id);
+        }
+      }
+    } catch (e) {
+      _yenilenen.remove(o.id);
+      debugPrint('Koç notları yenilenemedi: $e');
+    }
+  }
+
   /// Bildirimlerden yakalanan mesajları işler; eklenenleri döndürür.
   static Future<List<String>> tara(AppUser me) async {
     if (!okumaVar || _calisiyor) return const [];
@@ -441,8 +582,8 @@ class KocAktarici {
         final metin = '${x['metin'] ?? ''}';
         final zaman = x['tarih'];
         final grup = x['grup'] == true;
-        final m = grup ? grupMesajiCoz(metin) : kocMesajiCoz(metin);
-        final o = m == null ? null : ogrenciBul(ogrenciler, grup ? '' : metin, sid);
+        final o = ogrenciBul(ogrenciler, grup ? '' : metin, sid);
+        final m = grup ? grupMesajiCoz(metin, ad: o?.name ?? '') : kocMesajiCoz(metin);
         if (m != null && o != null) {
           final t = zaman is num
               ? DateTime.fromMillisecondsSinceEpoch(zaman.toInt())
@@ -468,7 +609,7 @@ class KocAktarici {
   /// Yapıştırılan ya da paylaşılan metni kaydeder: (bulunan, eklenen).
   static Future<(int, int)> metinEkle(
       AppUser me, String sid, String metin, DateTime tarih,
-      {bool grup = false}) async {
+      {bool grup = false, String ad = ''}) async {
     var parcalar = sohbetAyir(metin);
     if (grup) {
       // Grup geçmişi uzun olabilir: son 30 gün yeter
@@ -480,7 +621,7 @@ class KocAktarici {
     final l = parcalar.isEmpty ? [(tarih, metin)] : parcalar;
     var bulunan = 0, eklenen = 0;
     for (final (t, m) in l) {
-      final c = grup ? grupMesajiCoz(m) : kocMesajiCoz(m);
+      final c = grup ? grupMesajiCoz(m, ad: ad) : kocMesajiCoz(m);
       if (c == null) continue;
       bulunan++;
       // Elle eklenen tam metindir; kutusu kopyalanmamış olsa da eksik sayma.

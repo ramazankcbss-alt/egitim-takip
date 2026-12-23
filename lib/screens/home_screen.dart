@@ -102,7 +102,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       );
       if (grup == null || !mounted) return;
       final (bulunan, yeni) =
-          await KocAktarici.metinEkle(widget.me, secilen.id, metin, DateTime.now(), grup: grup);
+          await KocAktarici.metinEkle(widget.me, secilen.id, metin, DateTime.now(),
+              grup: grup, ad: secilen.name);
       if (!mounted) return;
       showInfo(
           context,

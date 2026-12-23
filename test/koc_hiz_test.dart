@@ -70,68 +70,67 @@ void main() {
     expect(sohbetAyir(_analiz), isEmpty);
   });
 
-  test('Grup ödevi derslere ayrılır, duyuru tek madde olur', () {
+  test('Grup: ders ödevleri', () {
+    String tek(String m) {
+      final c = grupMesajiCoz(m)!;
+      expect(c.tur, 'liste');
+      return c.maddeler.single;
+    }
+
+    expect(tek('7-A TÜRKÇE ÖDEV: ÖRNEK KONUSU BİTECEK.\nTÜM SORULAR ÇÖZÜLECEK.'),
+        'Türkçe: Örnek konusu bitecek. Tüm sorular çözülecek.');
+    expect(tek('7/A MATEMATİK ÖDEVİ ÖRNEK DENEME İLK 5'), 'Matematik: Örnek deneme ilk 5');
+    expect(tek('I 7/A İNGİLİZCE ÖDEVİ KELİMELER'), 'İngilizce: Kelimeler');
+    expect(tek('7/A İNKILAP TARİHİ ÖDEVİ : ⏳SAYFA 15-54 ARASI'),
+        'T.C. İnkılap Tarihi: Sayfa 15-54 arası');
+    expect(tek('FEN BİLİMLERİ ÖDEVLERİ :'), startsWith('Fen Bilimleri: Ödev grupta'));
     final m = grupMesajiCoz('''$_kutu
 🟢 HAFTALIK ÖDEVLER
-
 🟪 MATEMATİK
 KÖKLÜ SAYILAR TEST 1-4
-
 🟪 FEN BİLİMLERİ: SAYFA 20-25
-
 3- TÜRKÇE
 🔴 MUTLAKA
 🔴 MUTLAKA
 2 DENEME ‼️
 $_kutu''')!;
-    expect(m.tur, 'liste');
-    expect(m.eksik, isFalse);
     expect(m.maddeler, [
       'Matematik: Köklü sayılar test 1-4',
       'Fen Bilimleri: Sayfa 20-25',
       'Türkçe: Mutlaka 2 deneme',
     ]);
-    final d = grupMesajiCoz('$_kutu\n🟢 YARIN DERS SAATİ\n10.00 OLARAK DEĞİŞTİ')!;
-    expect(d.tur, 'duyuru');
-    expect(d.eksik, isTrue);
-    expect(d.maddeler.single, 'Yarın ders saati 10.00 olarak değişti');
-    expect(grupMesajiCoz('TAMAM'), isNull);
-    expect(grupMesajiCoz('<Medya dahil edilmedi>'), isNull);
   });
 
-  test('Alt alta yazılan dersler ortak ödevi paylaşır, tekrarlar teke iner', () {
-    final m = grupMesajiCoz('''$_kutu
-🟢 SORU
-      BANKALARINI
-      TAMAMLA ‼️
-🟢 SORU
-      BANKALARINI
-      TAMAMLA ‼️
-🟢 SORU
-      BANKALARINI
-      TAMAMLA ‼️
+  test('Grup: kontrol listesinden yalnızca öğrenci alınır', () {
+    const liste = '7-A SINIFI FEN BİLİMLERİ ÖDEV KONTROLÜ\n'
+        '1- BİRİNCİ KİŞİ YAPTI\n2- İKİNCİ KİŞİ YAPMADI\n'
+        '3- ÖRNEK ÖĞRENCİ KİTAP YOK\n4-DÖRDÜNCÜ KİŞİ EKSİK';
+    final m = grupMesajiCoz(liste, ad: 'Örnek Öğrenci')!;
+    expect(m.tur, 'kontrol');
+    expect(m.maddeler, ['Fen Bilimleri: Kitap yok']);
+    expect(m.metin.contains('KİŞİ'), isFalse);
+    expect(grupMesajiCoz(liste, ad: 'Başka Biri'), isNull);
+    final t = grupMesajiCoz(
+        '7/A SINIFI TC İNKILÂP TARİHİ DERSİ SAYFA 1-15 ARASINDAKİ TESTLERİN ÖDEV KONTROLÜ '
+        '1- BİRİNCİ KİŞİ YAPTI 2- İKİNCİ KİŞİ YAPTI 3- ÖRNEK ÖĞRENCİ YAPTI',
+        ad: 'Örnek Öğrenci')!;
+    expect(t.maddeler, ['T.C. İnkılap Tarihi: Yaptı']);
+  });
 
-🅿️ TÜRKÇE
-🅿️ FEN BİLİMLERİ
-🅿️ İNKILAP TARİHİ
-
-SORU
-BANKALARINDAKİ
-
-🟨 EKSİK
-🟨 EKSİK
-🟩 YARIM KALAN
-🟩 YARIM KALAN
-
-TESTLERİ BİTİR.
-$_kutu''')!;
-    expect(m.tur, 'liste');
-    expect(m.maddeler, [
-      for (final d in ['Türkçe', 'Fen Bilimleri', 'T.C. İnkılap Tarihi'])
-        '$d: Soru bankalarındaki eksik yarım kalan testleri bitir.',
-    ]);
+  test('Grup: hatırlatmalar ödev sayılmaz, tekrarlar teke iner', () {
+    for (final m in [
+      'HATIRLATMA\nÖDEVLERİ EKSİK OLAN ÖĞRENCİLERİMİZ KURSTA KALACAK.',
+      'ÖDEVLERİMİZİ BİTİRDİKTEN SONRA MUTLAKA KONTROL EDELİM.',
+      'SEVGİLİ ÖĞRENCİLERİMİZ, HAFTALIK ÖDEVLERİMİZİ BİTİRELİM.',
+      '$_kutu\n🟢 SORU\nBANKALARINI\nTAMAMLA\n🅿️ TÜRKÇE\n🅿️ MATEMATİK\nEKSİK TESTLERİ ÇÖZ\n$_kutu',
+    ]) {
+      expect(grupMesajiCoz(m)!.tur, 'duyuru', reason: m);
+    }
     expect(tekrarsiz(['A', 'B', 'A', 'B', 'C', 'C', 'C']), ['A', 'B', 'C']);
-    expect(grupMesajiCoz('ÖDEV KONTROLÜ YARIN YAPILACAKTIR')!.tur, 'duyuru');
+    expect(grupMesajiCoz('🟢 YARIN\n🟢 YARIN\nDERS 10.00 OLARAK DEĞİŞTİ')!.maddeler.single,
+        'Yarın ders 10.00 olarak değişti');
+    expect(grupMesajiCoz('TAMAM'), isNull);
+    expect(grupMesajiCoz('<Medya dahil edilmedi>'), isNull);
   });
 
   test('Gün gün haftalık plan ve ait olduğu hafta', () {
