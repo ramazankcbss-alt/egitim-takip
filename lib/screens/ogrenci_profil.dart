@@ -21,7 +21,7 @@ const secilebilirSekmeler = <(String, String)>[
   ('ags', 'AGS Hazırlık (AGS hedefinde)'),
   ('oneriler', 'Önerilerim'),
   ('hiz', 'Hız Çalışması'),
-  ('odevler', 'Ödevler'),
+  ('odevler', 'Dersane Ödev / Ödevler'),
   ('plan', 'Koç / Plan'),
   ('program', 'Program'),
   ('soru', 'Soru Takibi'),

@@ -96,7 +96,12 @@ class _StudentScreenState extends State<StudentScreen> {
           if (lgs && acik('hiz'))
             (const Tab(icon: Icon(Icons.timer_outlined), text: 'Hız Çalışması'), HizTab(student: s, me: me)),
           if (acik('odevler'))
-            (const Tab(icon: Icon(Icons.assignment_outlined), text: 'Ödevler'), HomeworkTab(student: s, me: me)),
+            (
+              Tab(
+                  icon: const Icon(Icons.assignment_outlined),
+                  text: lgs || s.kocGrup.isNotEmpty ? 'Dersane Ödev' : 'Ödevler'),
+              HomeworkTab(student: s, me: me)
+            ),
           if (acik('plan'))
             lgs || s.kocAdi.isNotEmpty
                 ? (Tab(icon: const Icon(Icons.support_agent), text: s.kocAdi.isEmpty ? 'Koçum' : s.kocAdi),

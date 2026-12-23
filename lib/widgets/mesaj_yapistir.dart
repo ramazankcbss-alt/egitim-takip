@@ -45,7 +45,7 @@ Future<void> mesajYapistir(BuildContext context, Student o, AppUser me,
           context,
           grup
               ? 'Bu mesajda ders ödevi ya da ${o.name} için kontrol sonucu yok.'
-              : 'Bu metin koçun mesajına benzemiyor. Grup ödevlerini Ödevler bölümünden ekleyin.');
+              : 'Bu metin koçun mesajına benzemiyor. Grup ödevlerini Dersane Ödev bölümünden ekleyin.');
       return;
     }
     final t = await showDatePicker(
