@@ -461,6 +461,32 @@ class KocDb {
         });
 }
 
+/// "Fen Bilimleri: Yaptı" -> (ders, sonuç)
+(String, String) kontrolAyir(String madde) {
+  final i = madde.indexOf(': ');
+  return i < 0 ? ('Ödev', madde) : (madde.substring(0, i), madde.substring(i + 2));
+}
+
+bool kontrolTamamMi(String sonuc) {
+  final ilk = _katla(sonuc).split(' ').first;
+  return ilk == 'yapti' || ilk == 'tam' || ilk == 'tamam';
+}
+
+/// Ders ders (ders, yapılan, toplam); eksiği en çok olan ders önce.
+List<(String, int, int)> kontrolOzeti(Iterable<String> maddeler) {
+  final m = <String, (int, int)>{};
+  for (final x in maddeler) {
+    final (ders, sonuc) = kontrolAyir(x);
+    final (y, t) = m[ders] ?? (0, 0);
+    m[ders] = (y + (kontrolTamamMi(sonuc) ? 1 : 0), t + 1);
+  }
+  return [for (final e in m.entries) (e.key, e.value.$1, e.value.$2)]
+    ..sort((a, b) {
+      final f = (b.$3 - b.$2).compareTo(a.$3 - a.$2);
+      return f != 0 ? f : a.$1.compareTo(b.$1);
+    });
+}
+
 /// WhatsApp bildirimlerinden yakalanan ve paylaşılan koç mesajlarını işler.
 class KocAktarici {
   KocAktarici._();

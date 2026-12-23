@@ -123,6 +123,18 @@ $_kutu''')!;
     expect(grupOdeviMi('Deyimler her gün çözülmeli.', kocOdevAciklama), isFalse);
   });
 
+  test('Ödev kontrol özeti: eksiği çok olan ders önce', () {
+    expect(
+        kontrolOzeti([
+          'Fen Bilimleri: Yaptı',
+          'Türkçe: Yapmadı',
+          'Türkçe: Yaptı',
+          'Matematik: Kitap yok',
+          'Matematik: Eksik yaptı',
+        ]),
+        [('Matematik', 0, 2), ('Türkçe', 1, 2), ('Fen Bilimleri', 1, 1)]);
+  });
+
   test('Grup: hatırlatmalar ödev sayılmaz, tekrarlar teke iner', () {
     for (final m in [
       'HATIRLATMA\nÖDEVLERİ EKSİK OLAN ÖĞRENCİLERİMİZ KURSTA KALACAK.',

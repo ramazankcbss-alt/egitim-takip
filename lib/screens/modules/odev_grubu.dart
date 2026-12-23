@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../lgs.dart' show haftaBasi;
 import '../../models.dart';
 import '../../services/db.dart';
-import '../../services/kitap_katalog.dart';
 import '../../services/koc_notlari.dart';
 import '../../widgets/common.dart';
 import '../../widgets/mesaj_yapistir.dart';
@@ -146,24 +145,89 @@ class _OdevGrubuState extends State<OdevGrubu> with WidgetsBindingObserver {
                   leading: const Icon(Icons.fact_check_outlined),
                   title: const Text('Son ödev kontrolü'),
                   subtitle: Text(fmtDate(kontrol.first.tarih)),
-                  children: [for (final m in satirlar) _satir(m)],
+                  children: [
+                    for (final m in satirlar) _KontrolSatiri(m),
+                    TextButton.icon(
+                      icon: const Icon(Icons.history, size: 18),
+                      label: const Text('Geçmiş kontroller'),
+                      onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                          builder: (_) => KontrolGecmisi(student: o, kontroller: kontrol))),
+                    ),
+                  ],
                 ),
               ),
           ]);
         },
       );
+}
 
-  Widget _satir(String m) {
-    final i = m.indexOf(': ');
-    final sonuc = i < 0 ? m : m.substring(i + 2);
-    final k = KitapKatalog.kelimelereAyir(sonuc).join(' ');
-    final tamam = k == 'yapti' || k.startsWith('yapti ') || k.startsWith('tam ') || k == 'tam';
+class _KontrolSatiri extends StatelessWidget {
+  const _KontrolSatiri(this.madde);
+
+  final String madde;
+
+  @override
+  Widget build(BuildContext context) {
+    final (ders, sonuc) = kontrolAyir(madde);
+    final tamam = kontrolTamamMi(sonuc);
     return ListTile(
       dense: true,
       leading: Icon(tamam ? Icons.check_circle : Icons.error_outline,
           color: tamam ? Colors.green : Colors.orange.shade800),
-      title: Text(i < 0 ? 'Ödev' : m.substring(0, i)),
+      title: Text(ders),
       trailing: Text(sonuc, style: const TextStyle(fontWeight: FontWeight.w700)),
+    );
+  }
+}
+
+/// Öğrencinin bütün ödev kontrol sonuçları: ders özeti ve hafta hafta liste.
+class KontrolGecmisi extends StatelessWidget {
+  const KontrolGecmisi({super.key, required this.student, required this.kontroller});
+
+  final Student student;
+  final List<KocNotu> kontroller; // yeniden eskiye
+
+  @override
+  Widget build(BuildContext context) {
+    final haftalar = <DateTime, Set<String>>{};
+    for (final n in kontroller) {
+      (haftalar[haftaBasi(n.tarih)] ??= {}).addAll(n.maddeler);
+    }
+    final ozet = kontrolOzeti(haftalar.values.expand((m) => m));
+    return Scaffold(
+      appBar: AppBar(title: const Text('Ödev kontrolleri')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 32),
+        children: [
+          const SectionTitle('Derslere göre'),
+          Card(
+            margin: EdgeInsets.zero,
+            child: Column(children: [
+              for (final (ders, y, t) in ozet)
+                ListTile(
+                  title: Text(ders),
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: LinearProgressIndicator(
+                        value: y / t,
+                        minHeight: 6,
+                        color: y == t ? Colors.green : Colors.orange.shade800),
+                  ),
+                  trailing: Text(y == t ? '$t/$t yaptı' : '${t - y} eksik ($y/$t)',
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                ),
+            ]),
+          ),
+          for (final h in haftalar.entries) ...[
+            SectionTitle('${fmtShort(h.key)} – '
+                '${fmtShort(DateTime(h.key.year, h.key.month, h.key.day + 6))}'),
+            Card(
+              margin: EdgeInsets.zero,
+              child: Column(children: [for (final m in h.value) _KontrolSatiri(m)]),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
