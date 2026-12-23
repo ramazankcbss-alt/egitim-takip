@@ -796,6 +796,25 @@ class _AktarimOnizlemeState extends State<_AktarimOnizleme> {
               padding: EdgeInsets.symmetric(horizontal: 20),
               child: Text('Yanlış okunanların işaretini kaldırın, sonra Aktar\'a basın.'),
             ),
+            if (EOkulEkrani.sonMetin.isNotEmpty)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: TextButton.icon(
+                    icon: const Icon(Icons.copy, size: 18),
+                    label: const Text('Eksik mi? Okunan sayfaları kopyala'),
+                    onPressed: () async {
+                      await Clipboard.setData(ClipboardData(text: EOkulEkrani.sonMetin));
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                            content: Text('Sayfa metni kopyalandı. Paylaşmadan önce T.C. kimlik '
+                                'numarası gibi bilgileri silin.')));
+                      }
+                    },
+                  ),
+                ),
+              ),
             Expanded(
               child: ListView(
                 children: [

@@ -93,6 +93,9 @@ class EOkulEkrani extends StatefulWidget {
   /// Uygulama açık kaldıkça son VBS sayfası (yeniden giriş gerekmesin diye).
   static String? sonSayfa;
 
+  /// Son eşitlemede okunan sayfaların metni (sorun bildirmek için).
+  static String sonMetin = '';
+
   @override
   State<EOkulEkrani> createState() => _EOkulEkraniState();
 }
@@ -317,6 +320,8 @@ class _EOkulEkraniState extends State<EOkulEkrani> {
       ));
       return;
     }
+    EOkulEkrani.sonMetin =
+        _metinler.entries.map((e) => '=== ${e.key} ===\n${e.value}').join('\n\n');
     Navigator.pop(context, _toplanan);
   }
 
