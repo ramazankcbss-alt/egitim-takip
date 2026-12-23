@@ -254,7 +254,9 @@ final _odevBasligi = RegExp(
         r' (?:dersi? )?(?:haftalik )?odev[a-z]*(?! kontrol)\b');
 
 /// Listedeki öğrenci başı: "3- AD SOYAD" ("1-15" sayfa aralığı sayılmaz).
-final _listeBasi = RegExp(r'(?:^|\s)\d{1,2}\s*[-–.)]\s*(?=[A-Za-zÇĞİÖŞÜçğıöşü])');
+final _listeBasi = RegExp(
+    // "7-A SINIFI" gibi tek harfli şube adı liste maddesi değildir
+    r'(?:^|\s)\d{1,2}\s*[-–.)]\s*(?![A-Za-z](?:[^A-Za-zÇĞİÖŞÜçğıöşü]|$))(?=[A-Za-zÇĞİÖŞÜçğıöşü])');
 
 String? _icindekiDers(String katli) {
   final m = RegExp('\\b$_dersKalibi\\b').firstMatch(katli);
