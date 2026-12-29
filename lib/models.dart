@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import 'ozel_sinav.dart';
+
 // ---------------------------------------------------------------------------
 // Yardımcı dönüştürücüler
 // ---------------------------------------------------------------------------
@@ -82,7 +84,11 @@ class Student {
     this.bireysel = false,
     this.kocAdi = '',
     this.kocGrup = '',
+    this.ozelSinavlar = const [],
   });
+
+  /// Kullanıcının kendi eklediği sınavlar.
+  final List<OzelSinav> ozelSinavlar;
 
   final String id;
   final String name;
@@ -131,6 +137,7 @@ class Student {
       bireysel: m['bireysel'] == true,
       kocAdi: _str(m['kocAdi']),
       kocGrup: _str(m['kocGrup']),
+      ozelSinavlar: OzelSinav.listeden(m['ozelSinavlar']),
     );
   }
 }

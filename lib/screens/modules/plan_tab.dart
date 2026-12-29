@@ -10,6 +10,7 @@ import '../../services/takip_db.dart';
 import '../../services/takip_dersleri.dart';
 import '../../widgets/common.dart';
 import '../../widgets/grafik.dart';
+import '../../widgets/sinavlarim.dart';
 
 const _mor = Color(0xFF7E57C2);
 
@@ -307,6 +308,7 @@ class _PlanTabState extends State<PlanTab> {
             ),
           ),
         ),
+        SinavlarimKarti(student: widget.student, me: widget.me),
         const SizedBox(height: 8),
         SegmentedButton<bool>(
           segments: const [

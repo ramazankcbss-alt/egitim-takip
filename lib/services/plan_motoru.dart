@@ -44,16 +44,17 @@ class PlanMotoru {
   List<LgsDers> get planDersleri => _dersler;
   late final List<LgsDers> _dersler = () {
     if (_lgs) return lgsDersler;
-    final d = donem;
-    final l = d == null
-        ? takip!.dersler
-        : takip!.dersler.where((x) => d.agirlik(x.ad) > 0).toList();
+    final l = takip!.dersler.where((x) => _agirlik(x) > 0).toList();
     return l.isEmpty ? takip!.dersler : l;
   }();
 
-  double _agirlik(LgsDers d) => _lgs
-      ? (d.katsayi == 4 ? 1.0 : 0.35)
-      : (donem?.agirlik(d.ad) ?? 0.7);
+  double _agirlik(LgsDers d) {
+    if (_lgs) return d.katsayi == 4 ? 1.0 : 0.35;
+    final hedef =
+        takip!.profilDersleri.contains(d.ad) ? (donem?.agirlik(d.ad) ?? 0.7) : 0.0;
+    final ek = takip!.ozelAgirlik(d.ad, _hafta) ?? 0.0;
+    return ek > hedef ? ek : hedef;
+  }
 
   final List<SoruGirisi> sorular;
   final List<LgsDeneme> denemeler;

@@ -79,7 +79,12 @@ class _StudentScreenState extends State<StudentScreen> {
         final osym = sinavGruplari(hedef).isNotEmpty ||
             (s.hedefSinav.isEmpty && !ortaokulVeAlti(s.grade));
         final gizli = s.gizliSekmeler.toSet();
-        DersAyari.aktif = s.dersler;
+        DersAyari.aktif = s.dersler.isEmpty
+            ? s.dersler
+            : {
+                ...s.dersler,
+                for (final x in s.ozelSinavlar) ...x.dersler.map((d) => d.ad),
+              }.toList();
         DersAyari.sinif = s.grade;
         DersAyari.hedef = hedef;
         bool acik(String id) => !gizli.contains(id);

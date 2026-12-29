@@ -219,6 +219,7 @@ class OneriMotoru {
     this.duzen,
     this.profil = 'LGS',
     this.dersAdlari = const [],
+    this.ekAgirlik = const {},
     this.osym = const [],
     this.okulVar = true,
     this.yas,
@@ -230,6 +231,9 @@ class OneriMotoru {
 
   /// Öğrencinin profilindeki dersler (LGS dışında öneriler bunlara göre).
   final List<String> dersAdlari;
+
+  /// Kullanıcının eklediği sınavların dersleri -> ağırlık (0-1).
+  final Map<String, double> ekAgirlik;
 
   /// ÖSYM sınav ve deneme sonuçları (yeniden eskiye).
   final List<OsymSonuc> osym;
@@ -757,7 +761,10 @@ class OneriMotoru {
       final basari = oranlar.isEmpty ? null : oranlar.reduce((a, b) => a + b) / oranlar.length;
       final soru = (soruSayisi[ad] ?? 0).round();
       final donem = calismaDonemi(profil, simdi);
-      final agirlik = donem != null
+      final ek = ekAgirlik[ad];
+      final agirlik = ek != null
+          ? ek
+          : donem != null
           ? donem.agirlik(ad).clamp(0.05, 1.0).toDouble()
           : _osymMi
           ? (soru == 0 ? 0.3 : 0.3 + 0.7 * soru / enCokSoru)

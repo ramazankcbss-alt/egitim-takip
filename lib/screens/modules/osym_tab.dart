@@ -6,6 +6,7 @@ import '../../services/osym_ayristirici.dart';
 import '../../services/osym_db.dart';
 import '../../widgets/common.dart';
 import '../../widgets/grafik.dart';
+import '../../widgets/sinavlarim.dart';
 import '../osym_screen.dart';
 
 const _mavi = Color(0xFF0D47A1);
@@ -189,6 +190,7 @@ class _OsymTabState extends State<OsymTab> {
                 ),
             ]),
           ),
+        SinavlarimKarti(student: widget.student, me: widget.me),
         SizedBox(
           height: 44,
           child: ListView(

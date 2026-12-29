@@ -4,6 +4,7 @@ import '../calisma_donemi.dart';
 import '../lgs.dart';
 import '../models.dart';
 import '../osym.dart';
+import '../ozel_sinav.dart';
 import '../screens/ogrenci_profil.dart' show dersOnerisi, hedefOnerisi;
 import 'oneri_motoru.dart' show osymKonuDersi;
 
@@ -15,7 +16,23 @@ import 'oneri_motoru.dart' show osymKonuDersi;
 ///   adlarını kullandığı için soru takibi verisi önerilere doğrudan yansır.
 /// * Okul: profildeki okul dersleri; LGS'de karşılığı olan derslerin konuları.
 class TakipDersleri {
-  TakipDersleri._(this.profil, this.dersler, this.konular);
+  TakipDersleri._(this.profil, this.dersler, this.konular,
+      {this.ozel = const [], this.profilDersleri = const {}});
+
+  /// Kullanıcının eklediği sınavlar ve hedefin kendi ders adları.
+  final List<OzelSinav> ozel;
+  final Set<String> profilDersleri;
+
+  /// Dersin, eklenen sınavlardan gelen plan ağırlığı (hiçbirinde yoksa null).
+  double? ozelAgirlik(String ders, DateTime gun) {
+    double? en;
+    for (final s in ozel) {
+      if (!s.dersler.any((d) => d.ad == ders)) continue;
+      final a = s.agirlik(gun);
+      if (en == null || a > en) en = a;
+    }
+    return en;
+  }
 
   final String profil;
   final List<LgsDers> dersler;
@@ -25,13 +42,33 @@ class TakipDersleri {
 
   factory TakipDersleri.ogrenci(Student s) {
     final profil = s.hedefSinav.isNotEmpty ? s.hedefSinav : hedefOnerisi(s.grade);
-    return TakipDersleri.ayarlardan(profil, s.grade, s.alan, s.dersler);
+    return TakipDersleri.ayarlardan(profil, s.grade, s.alan, s.dersler,
+        ozel: s.ozelSinavlar);
   }
 
   factory TakipDersleri.ayarlardan(
-      String profil, String sinif, String alan, List<String> dersler) {
-    final anahtar = '$profil|$alan|$sinif|${dersler.join(',')}';
-    return _onbellek[anahtar] ??= _olustur(profil, sinif, alan, dersler);
+      String profil, String sinif, String alan, List<String> dersler,
+      {List<OzelSinav> ozel = const []}) {
+    final anahtar = '$profil|$alan|$sinif|${dersler.join(',')}'
+        '|${[for (final s in ozel) s.toMap()]}';
+    return _onbellek[anahtar] ??= _ozelEkle(_olustur(profil, sinif, alan, dersler), ozel);
+  }
+
+  static TakipDersleri _ozelEkle(TakipDersleri t, List<OzelSinav> ozel) {
+    final adlar = {for (final d in t.dersler) d.ad};
+    if (ozel.isEmpty || t.profil == 'LGS') {
+      return TakipDersleri._(t.profil, t.dersler, t.konular, profilDersleri: adlar);
+    }
+    final dersler = [...t.dersler];
+    final konular = {for (final e in t.konular.entries) e.key: [...e.value]};
+    for (final d in ozel.expand((s) => s.dersler)) {
+      if (!dersler.any((x) => x.ad == d.ad)) {
+        dersler.add(_ders(d.ad, _palet[dersler.length % _palet.length]));
+      }
+      final l = konular.putIfAbsent(d.ad, () => <String>[]);
+      l.addAll(d.konular.where((k) => !l.contains(k)));
+    }
+    return TakipDersleri._(t.profil, dersler, konular, ozel: ozel, profilDersleri: adlar);
   }
 
   static TakipDersleri _olustur(

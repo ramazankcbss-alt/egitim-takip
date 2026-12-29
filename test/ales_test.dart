@@ -5,6 +5,7 @@ import 'package:egitim_takip/services/osym_ayristirici.dart';
 import 'package:egitim_takip/services/plan_motoru.dart';
 import 'package:egitim_takip/services/takip_dersleri.dart';
 import 'package:egitim_takip/calisma_donemi.dart';
+import 'package:egitim_takip/ozel_sinav.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -125,5 +126,50 @@ void main() {
       final d = p.gunler.expand((x) => x).map((b) => b.ders).toSet();
       expect(d, containsAll(['İngilizce', 'Borçlar Hukuku (AÖF)']));
     }
+  });
+
+  group('Kendi sınavlarım', () {
+    const h = 'ALES_KPSS_ADL';
+    final dersler = dersOnerisi('Mezun', h, 'Lisans');
+    final hafta = DateTime(2027, 1, 4);
+    Map<String, int> plan(List<OzelSinav> ozel, [DateTime? g]) {
+      final t = TakipDersleri.ayarlardan(h, 'Mezun', 'Lisans', dersler, ozel: ozel);
+      final p = PlanMotoru(
+              sorular: [], denemeler: [], takip: t, hafta: g ?? hafta, simdi: g ?? hafta)
+          .uret('x', [90, 90, 90, 90, 60, 180, 120]);
+      final m = <String, int>{};
+      for (final b in p.gunler.expand((x) => x)) {
+        m[b.ders] = (m[b.ders] ?? 0) + b.dakika;
+      }
+      return m;
+    }
+
+    OzelSinav tarihli(DateTime t) => OzelSinav(
+        ad: 'Deneme', tarih: t, dersler: const [OzelDers('Özel Ders', ['Konu 1', 'Konu 2'])]);
+
+    test('kayıt gidiş dönüş', () {
+      for (final s in [...ozelSinavSablonlari, tarihli(DateTime(2027, 5, 9))]) {
+        final y = OzelSinav.listeden([s.toMap()]).single;
+        expect(y.toMap(), s.toMap());
+      }
+      expect(OzelSinav.listeden([null, 5, {'ad': ''}]), isEmpty);
+      final adlar = [for (final s in ozelSinavSablonlari) ...s.dersler.map((d) => d.ad)];
+      expect(adlar.toSet().length, adlar.length);
+      expect(adlar.any(dersler.contains), isFalse);
+    });
+
+    test('kapalı şablon planı değiştirmez, ders listesine girer', () {
+      expect(plan(ozelSinavSablonlari), plan(const []));
+      final t = TakipDersleri.ayarlardan(h, 'Mezun', 'Lisans', dersler, ozel: ozelSinavSablonlari);
+      expect(t.konular['Mevzuat (Bitki Koruma)'], hasLength(5));
+      expect(t.dersler.length, dersler.length + 9);
+    });
+
+    test('yaklaştıkça ağırlık artar, geçince çıkar', () {
+      final uzak = plan([tarihli(DateTime(2027, 11, 1))])['Özel Ders']!;
+      final yakin = plan([tarihli(DateTime(2027, 1, 20))])['Özel Ders']!;
+      expect(yakin, greaterThan(uzak));
+      expect(plan([tarihli(DateTime(2027, 1, 3))]).containsKey('Özel Ders'), isFalse);
+    });
   });
 }

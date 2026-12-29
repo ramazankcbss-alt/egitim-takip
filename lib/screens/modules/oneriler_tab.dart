@@ -78,6 +78,18 @@ class _OnerilerTabState extends State<OnerilerTab> {
           return const Loading();
         }
         final etk = _etkinlikler.value ?? const <ProgramEtkinligi>[];
+        final temel =
+            s.dersler.isNotEmpty ? s.dersler : dersOnerisi(s.grade, _profil, s.alan);
+        final ek = <String, double>{};
+        if (_profil != 'LGS') {
+          for (final x in s.ozelSinavlar) {
+            final a = x.agirlik(DateTime.now());
+            if (a <= 0) continue;
+            for (final d in x.dersler) {
+              if (!temel.contains(d.ad) && a > (ek[d.ad] ?? 0)) ek[d.ad] = a;
+            }
+          }
+        }
         final rapor = OneriMotoru(
           sorular: _sorular.value!,
           denemeler: _denemeler.value!,
@@ -91,7 +103,8 @@ class _OnerilerTabState extends State<OnerilerTab> {
                   .hafta(plan: _plan.value),
           duzen: _duzen.value,
           profil: _profil,
-          dersAdlari: s.dersler.isNotEmpty ? s.dersler : dersOnerisi(s.grade, _profil, s.alan),
+          dersAdlari: [...temel, ...ek.keys],
+          ekAgirlik: ek,
           osym: _osym.value ?? const [],
           okulVar: !okulDisi(s.grade),
           yas: s.yas,
