@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../calisma_donemi.dart';
+import '../lgs.dart' show haftaAnahtari, haftaBasi;
 import '../models.dart';
 import '../osym.dart';
 import '../services/db.dart';
