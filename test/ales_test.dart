@@ -102,4 +102,15 @@ void main() {
       expect(p.gunler.expand((g) => g).map((b) => b.ders), contains('Fen Bilimleri'));
     });
   });
+
+  test('Görünecek bölümler hedefe göre', () {
+    Set<String> ids(String h, String s) => {for (final x in secilebilirSekmeler(h, s)) x.$1};
+    final ben = ids('ALES_KPSS_ADL', 'Üniversite Mezunu');
+    for (final x in ['ags', 'hiz', 'okul']) {
+      expect(ben, isNot(contains(x)));
+    }
+    expect(ben, containsAll(['plan', 'program', 'soru', 'oneriler']));
+    expect(ids('AGS', 'Üniversite Mezunu'), contains('ags'));
+    expect(ids('LGS', '8. Sınıf'), containsAll(['hiz', 'okul']));
+  });
 }

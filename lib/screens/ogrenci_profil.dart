@@ -25,20 +25,24 @@ const hedefSinavlar = <(String, String, IconData)>[
 const yksAlanlari = ['SAY', 'EA', 'SÖZ', 'DİL'];
 const kpssDuzeyleri = ['Lisans', 'Önlisans', 'Ortaöğretim'];
 
-/// Gizlenebilen sekmeler: kimlik, ad.
-const secilebilirSekmeler = <(String, String)>[
-  ('ags', 'AGS Hazırlık (AGS hedefinde)'),
-  ('oneriler', 'Önerilerim'),
-  ('hiz', 'Hız Çalışması'),
-  ('odevler', 'Dersane Ödev / Ödevler'),
-  ('plan', 'Koç / Plan'),
-  ('program', 'Program'),
-  ('soru', 'Soru Takibi'),
-  ('okul', 'Okul'),
-  ('kitaplar', 'Kitaplar'),
-  ('testkitaplari', 'Test Kitapları'),
-  ('testler', 'Testler'),
-];
+/// Seçilen hedefe ve sınıfa göre öğrenci ekranında çıkacak, gizlenebilen
+/// sekmeler: kimlik, ad. student_screen.dart'taki sekme koşullarıyla aynıdır.
+List<(String, String)> secilebilirSekmeler(String hedef, String sinif) {
+  final lgs = hedef == 'LGS';
+  return [
+    if (hedef == 'AGS') ('ags', 'AGS Hazırlık'),
+    ('oneriler', 'Önerilerim'),
+    if (lgs) ('hiz', 'Hız Çalışması'),
+    ('odevler', lgs ? 'Dersane Ödev' : 'Ödevler'),
+    ('plan', lgs ? 'Koç / Plan' : 'Plan'),
+    ('program', 'Program'),
+    ('soru', 'Soru Takibi'),
+    if (!okulDisi(sinif)) ('okul', 'Okul'),
+    ('kitaplar', 'Kitaplar'),
+    ('testkitaplari', 'Test Kitapları'),
+    ('testler', 'Testler'),
+  ];
+}
 
 /// Sınıfa göre önerilen hedef.
 String hedefOnerisi(String sinif) {
@@ -179,6 +183,8 @@ class _OgrenciAyarFormuState extends State<OgrenciAyarFormu> {
       ...a.dersler,
       ...dersOnerisi(a.sinif, a.hedef, a.alan),
     }.toList();
+    final sekmeler = secilebilirSekmeler(a.hedef, a.sinif);
+    final gizliSayisi = sekmeler.where((s) => a.gizli.contains(s.$1)).length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -289,9 +295,9 @@ class _OgrenciAyarFormuState extends State<OgrenciAyarFormu> {
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
             title: const Text('Görünecek bölümler', style: TextStyle(fontWeight: FontWeight.w700)),
-            subtitle: Text(a.gizli.isEmpty ? 'Hepsi açık' : '${a.gizli.length} bölüm gizli'),
+            subtitle: Text(gizliSayisi == 0 ? 'Hepsi açık' : '$gizliSayisi bölüm gizli'),
             children: [
-              for (final s in secilebilirSekmeler)
+              for (final s in sekmeler)
                 SwitchListTile(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
