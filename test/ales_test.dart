@@ -154,7 +154,6 @@ void main() {
       }
       expect(OzelSinav.listeden([null, 5, {'ad': ''}]), isEmpty);
       final adlar = [for (final s in ozelSinavSablonlari) ...s.dersler.map((d) => d.ad)];
-      expect(adlar.toSet().length, adlar.length);
       expect(adlar.any(dersler.contains), isFalse);
     });
 
@@ -162,7 +161,10 @@ void main() {
       expect(plan(ozelSinavSablonlari), plan(const []));
       final t = TakipDersleri.ayarlardan(h, 'Mezun', 'Lisans', dersler, ozel: ozelSinavSablonlari);
       expect(t.konular['Mevzuat (Bitki Koruma)'], hasLength(5));
-      expect(t.dersler.length, dersler.length + 9);
+      final yeni = {for (final s in ozelSinavSablonlari) ...s.dersler.map((d) => d.ad)};
+      expect(yeni, hasLength(12));
+      expect(t.dersler.length, dersler.length + yeni.length);
+      expect(t.konular['Ziraat Alan Bilgisi'], hasLength(10));
     });
 
     test('yaklaştıkça ağırlık artar, geçince çıkar', () {

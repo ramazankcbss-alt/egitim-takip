@@ -156,4 +156,37 @@ final ozelSinavSablonlari = <OzelSinav>[
       ]),
     ],
   ),
+  OzelSinav(
+    ad: 'TİGEM Ziraat Mühendisi Alım Sınavı',
+    planda: false,
+    aciklama: 'Yazılı ve sözlü yapılır. Konular 2020 ve 2025 ilanlarına göredir; '
+        'yeni ilan çıkınca kontrol edin.',
+    dersler: const [
+      OzelDers('Kurum Bilgisi ve Mevzuat (TİGEM)', [
+        'TİGEM Ana Statüsü', 'TİGEM organizasyon yapısı', '399 sayılı KHK', 'İnkılap tarihi',
+      ]),
+      _ziraatAlan,
+    ],
+  ),
+  OzelSinav(
+    ad: 'Ziraat Mühendisi İşe Alım Sınavı (TMO, Tarım Kredi, Türkşeker, Bakanlık)',
+    planda: false,
+    aciklama: 'Genel hazırlık şablonudur. Konular ve şartlar kurumun ilanına göre '
+        'değişir; ilan çıkınca adını, tarihini ve konularını düzeltin.',
+    dersler: const [
+      _ziraatAlan,
+      OzelDers('Kurum ve Memuriyet Mevzuatı', [
+        '657 sayılı Devlet Memurları Kanunu', 'Kurumun yapısı ve görevleri',
+        '5488 sayılı Tarım Kanunu', 'Toprak koruma ve arazi kullanımı mevzuatı',
+      ]),
+    ],
+  ),
 ];
+
+/// Ziraat mühendisi alım sınavlarının ortak alan dersi; iki şablonda da aynı
+/// ders olduğu için çalışma kayıtları ortak kalır.
+const _ziraatAlan = OzelDers('Ziraat Alan Bilgisi', [
+  'Botanik ve ekoloji', 'Toprak bilimi', 'Bitki besleme ve gübreleme', 'Tarla bitkileri',
+  'Bahçe bitkileri', 'Bitki koruma', 'Hayvansal üretim', 'Tarımsal mekanizasyon',
+  'Tarımsal yapılar ve sulama', 'Tarım ekonomisi',
+]);
