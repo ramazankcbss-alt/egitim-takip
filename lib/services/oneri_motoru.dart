@@ -105,7 +105,14 @@ String? osymKonuDersi(OsymTest t, String konu, List<String> dersler) {
     final d = _onekDersi(konu.substring(0, i), dersler);
     if (d != null) return d;
   }
-  return osymTestDersi(t, dersler);
+  final test = osymTestDersi(t, dersler);
+  if (test != null) return test;
+  // Konu adı dersin kendisiyse (ör. KPSS "Güncel Bilgiler")
+  final k = _norm(konu);
+  for (final d in dersler) {
+    if (_norm(d) == k) return d;
+  }
+  return null;
 }
 
 String? _onekDersi(String onek, List<String> dersler) {
