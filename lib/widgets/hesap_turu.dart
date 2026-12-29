@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../models.dart';
 import '../services/db.dart';
+import '../services/guncelleme.dart';
 import 'common.dart';
 
 /// Sağ üstte hesap menüsü: hesap türünü değiştir, çıkış yap.
@@ -131,6 +132,7 @@ class HesapMenusu extends StatelessWidget {
       onSelected: (v) async {
         if (v == 'tur') await _turDegistir(context);
         if (v == 'eposta' && context.mounted) await _epostaDegistir(context);
+        if (v == 'guncelle' && context.mounted) await Guncelleme.kontrolEt(context, elle: true);
         if (v == 'cikis' && context.mounted) await cikisYap(context);
       },
       itemBuilder: (_) => [
@@ -153,6 +155,15 @@ class HesapMenusu extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             leading: Icon(Icons.alternate_email),
             title: Text('Giriş e-postasını değiştir'),
+          ),
+        ),
+        const PopupMenuItem(
+          value: 'guncelle',
+          child: ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(Icons.system_update),
+            title: Text('Güncellemeyi denetle'),
+            subtitle: Text('Sizdeki sürüm: ${Guncelleme.buSurum}'),
           ),
         ),
         const PopupMenuItem(

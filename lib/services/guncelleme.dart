@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:ota_update/ota_update.dart';
 
+import '../widgets/common.dart';
+
 /// Uygulama içi güncelleme: GitHub'daki son sürümü kontrol eder, daha yeniyse
 /// kullanıcıya sorar, APK'yı indirip kurulum ekranını açar.
 class Guncelleme {
@@ -19,23 +21,47 @@ class Guncelleme {
   static const _apkAdi =
       String.fromEnvironment('APK_ADI', defaultValue: 'egitim-takip.apk');
 
-  static bool _kontrolEdildi = false;
+  static bool _calisiyor = false;
+  static DateTime? _sonKontrol; // son başarılı kontrol
+  static int _ertelenen = 0; // "Sonra" denen sürüm
+  static DateTime? _ertelemeZamani;
 
-  /// Uygulama açılışında bir kez çağrılır.
-  static Future<void> kontrolEt(BuildContext context) async {
-    if (_kontrolEdildi || buSurum == 0) return;
-    _kontrolEdildi = true;
+  /// Açılışta ve uygulamaya her dönüşte çağrılır; en çok 10 dakikada bir
+  /// sorgular. İnternet yoksa bir sonraki dönüşte yeniden dener.
+  /// [elle]: kullanıcı menüden istedi; sonuç her durumda bildirilir.
+  static Future<void> kontrolEt(BuildContext context, {bool elle = false}) async {
+    void bildir(String m) {
+      if (elle && context.mounted) showInfo(context, m);
+    }
+
+    if (buSurum == 0) return bildir('Bu derlemede güncelleme denetimi yok.');
+    if (_calisiyor) return;
+    final simdi = DateTime.now();
+    if (!elle &&
+        _sonKontrol != null &&
+        simdi.difference(_sonKontrol!) < const Duration(minutes: 10)) {
+      return;
+    }
+    _calisiyor = true;
     try {
       final r = await http.get(
         Uri.https('api.github.com', '/repos/$_depo/releases/latest'),
         headers: const {'Accept': 'application/vnd.github+json'},
       ).timeout(const Duration(seconds: 10));
-      if (r.statusCode != 200) return;
+      if (r.statusCode != 200) {
+        return bildir('Güncelleme sunucusuna ulaşılamadı. Biraz sonra tekrar deneyin.');
+      }
+      _sonKontrol = simdi;
       final j = jsonDecode(utf8.decode(r.bodyBytes));
       if (j is! Map) return;
       final etiket = (j['tag_name'] ?? '').toString(); // ör. surum-12
       final yeni = int.tryParse(etiket.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
-      if (yeni <= buSurum) return;
+      if (yeni <= buSurum) return bildir('Uygulama güncel (sürüm $buSurum).');
+      if (!elle &&
+          yeni == _ertelenen &&
+          simdi.difference(_ertelemeZamani!) < const Duration(hours: 6)) {
+        return;
+      }
 
       String? url;
       final dosyalar = j['assets'];
@@ -69,6 +95,10 @@ class Guncelleme {
           ],
         ),
       );
+      if (evet != true) {
+        _ertelenen = yeni;
+        _ertelemeZamani = DateTime.now();
+      }
       if (evet == true && context.mounted) {
         await showDialog<void>(
           context: context,
@@ -78,6 +108,9 @@ class Guncelleme {
       }
     } catch (e) {
       debugPrint('Güncelleme kontrolü yapılamadı: $e');
+      bildir('Güncelleme denetlenemedi. İnternet bağlantınızı kontrol edin.');
+    } finally {
+      _calisiyor = false;
     }
   }
 
