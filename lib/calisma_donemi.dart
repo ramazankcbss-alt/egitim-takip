@@ -26,7 +26,16 @@ class CalismaDonemi {
 
   /// Ders -> 0-1 ağırlık; listede olmayan dersler bu dönemde plana girmez.
   final Map<String, double> agirliklar;
+
+  /// Dersin bu dönemdeki ağırlığı. Takvimde hiç geçmeyen, kullanıcının sonradan
+  /// eklediği dersler her dönemde orta ağırlıkla plana girer.
+  double agirlik(String ders) =>
+      agirliklar[ders] ?? (_takvimDersleri.contains(ders) ? 0 : 0.4);
 }
+
+final _takvimDersleri = {
+  for (final d in [_ales, _aof, _kpss]) ...d.agirliklar.keys,
+};
 
 final _ales = CalismaDonemi('ALES ağırlıklı', DateTime(2027, 4, 18), const {
   'Matematik': 1.0,

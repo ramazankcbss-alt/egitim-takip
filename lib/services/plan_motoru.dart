@@ -47,13 +47,13 @@ class PlanMotoru {
     final d = donem;
     final l = d == null
         ? takip!.dersler
-        : takip!.dersler.where((x) => (d.agirliklar[x.ad] ?? 0) > 0).toList();
+        : takip!.dersler.where((x) => d.agirlik(x.ad) > 0).toList();
     return l.isEmpty ? takip!.dersler : l;
   }();
 
   double _agirlik(LgsDers d) => _lgs
       ? (d.katsayi == 4 ? 1.0 : 0.35)
-      : (donem?.agirliklar[d.ad] ?? 0.7);
+      : (donem?.agirlik(d.ad) ?? 0.7);
 
   final List<SoruGirisi> sorular;
   final List<LgsDeneme> denemeler;

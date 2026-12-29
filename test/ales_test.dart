@@ -113,4 +113,17 @@ void main() {
     expect(ids('AGS', 'Üniversite Mezunu'), contains('ags'));
     expect(ids('LGS', '8. Sınıf'), containsAll(['hiz', 'okul']));
   });
+
+  test('Sonradan eklenen ders her dönemde plana girer', () {
+    const h = 'ALES_KPSS_ADL';
+    final t = TakipDersleri.ayarlardan(h, 'Mezun', 'Lisans',
+        [...dersOnerisi('Mezun', h, 'Lisans'), 'İngilizce', 'Borçlar Hukuku (AÖF)']);
+    expect(t.konular['Borçlar Hukuku (AÖF)']!.first, 'Ünite 1');
+    for (final g in [DateTime(2027, 1, 4), DateTime(2027, 6, 7), DateTime(2027, 8, 30)]) {
+      final p = PlanMotoru(sorular: [], denemeler: [], takip: t, hafta: g, simdi: g)
+          .uret('x', [90, 90, 90, 90, 60, 180, 120]);
+      final d = p.gunler.expand((x) => x).map((b) => b.ders).toSet();
+      expect(d, containsAll(['İngilizce', 'Borçlar Hukuku (AÖF)']));
+    }
+  });
 }

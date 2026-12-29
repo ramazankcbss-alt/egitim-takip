@@ -758,7 +758,7 @@ class OneriMotoru {
       final soru = (soruSayisi[ad] ?? 0).round();
       final donem = calismaDonemi(profil, simdi);
       final agirlik = donem != null
-          ? (donem.agirliklar[ad] ?? 0.05)
+          ? donem.agirlik(ad).clamp(0.05, 1.0).toDouble()
           : _osymMi
           ? (soru == 0 ? 0.3 : 0.3 + 0.7 * soru / enCokSoru)
           : dersAgirligi(ad) / 5;
