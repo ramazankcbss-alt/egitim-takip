@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../models.dart';
+import '../osym.dart';
 import '../services/db.dart';
 import '../widgets/common.dart';
 import '../widgets/hesap_turu.dart';
@@ -75,7 +76,7 @@ class _StudentScreenState extends State<StudentScreen> {
             : (ortaokulVeAlti(s.grade) ? (s.grade == '8. Sınıf' ? 'LGS' : 'okul') : 'YKS');
         final lgs = hedef == 'LGS' ||
             (s.hedefSinav.isEmpty && ortaokulVeAlti(s.grade) && !okulDisi(s.grade));
-        final osym = const ['YKS', 'KPSS', 'AGS'].contains(hedef) ||
+        final osym = sinavGruplari(hedef).isNotEmpty ||
             (s.hedefSinav.isEmpty && !ortaokulVeAlti(s.grade));
         final gizli = s.gizliSekmeler.toSet();
         DersAyari.aktif = s.dersler;
@@ -88,7 +89,11 @@ class _StudentScreenState extends State<StudentScreen> {
             (const Tab(icon: Icon(Icons.tips_and_updates_outlined), text: 'Önerilerim'), OnerilerTab(student: s, me: me)),
           if (osym)
             (const Tab(icon: Icon(Icons.workspace_premium_outlined), text: 'ÖSYM Sınavları'),
-                OsymTab(student: s, me: me, varsayilanGrup: const ['YKS', 'KPSS', 'AGS'].contains(hedef) ? hedef : null)),
+                OsymTab(
+                    student: s,
+                    me: me,
+                    hedef: hedef,
+                    varsayilanGrup: osymGruplari.contains(hedef) ? hedef : null)),
           if (hedef == 'AGS' && acik('ags'))
             (const Tab(icon: Icon(Icons.local_fire_department_outlined), text: 'AGS Hazırlık'), AgsTab(student: s, me: me)),
           if (lgs)
@@ -133,7 +138,7 @@ class _StudentScreenState extends State<StudentScreen> {
                   Text(
                       [
                         s.grade,
-                        if (hedef != 'okul') hedef + (s.alan.isEmpty ? '' : ' ${s.alan}'),
+                        if (hedef != 'okul') hedefAdi(hedef) + (s.alan.isEmpty ? '' : ' ${s.alan}'),
                         if (s.yas != null) '${s.yas} yaş',
                       ].join(' • '),
                       style: Theme.of(context).textTheme.bodySmall),

@@ -219,7 +219,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       const Text('Kendi başıma kullanacağım',
                           style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                       const SizedBox(height: 4),
-                      const Text('YKS, KPSS, AGS ya da LGS hazırlığını kendin takip et. '
+                      const Text('YKS, KPSS, ALES, AGS ya da LGS hazırlığını kendin takip et. '
                           'ÖSYM sonuçlarını aktar, konu eksiklerini gör. İstersen sonra '
                           'koçunu ya da velini davet kodunla eklersin.'),
                       const SizedBox(height: 12),
@@ -541,7 +541,7 @@ class _KendimKarti extends StatelessWidget {
                     Text('Kendimi de takip etmek istiyorum',
                         style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
                     SizedBox(height: 2),
-                    Text('KPSS, AGS, YKS ya da başka bir sınava hazırlanıyorsanız kendi '
+                    Text('ALES, KPSS, AGS, YKS ya da başka bir sınava hazırlanıyorsanız kendi '
                         'çalışmanızı, denemelerinizi ve ÖSYM sonuçlarınızı takip edin.',
                         style: TextStyle(fontSize: 13)),
                   ],

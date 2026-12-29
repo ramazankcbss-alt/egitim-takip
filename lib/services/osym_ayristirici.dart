@@ -41,6 +41,7 @@ class OsymAyristirici {
     if (RegExp(r'\b(tyt|temel yeterlilik)\b').hasMatch(k)) return 'TYT';
     if (RegExp(r'\b(ydt|yabanci dil testi)\b').hasMatch(k)) return 'YDT';
     if (RegExp(r'\b(oabt|ogretmenlik alan bilgisi)\b').hasMatch(k)) return 'OABT';
+    if (RegExp(r'\b(ales|lisansustu egitimi giris)\b').hasMatch(k)) return 'ALES';
     if (RegExp(r'\b(ags|akademi giris)\b').hasMatch(k)) return 'AGS';
     if (RegExp(r'\bkpss\b|genel yetenek genel kultur').hasMatch(k)) return 'KPSS';
     return null;
@@ -83,6 +84,8 @@ class OsymAyristirici {
     'tyt': 'TYT', 'say': 'SAY', 'sayisal': 'SAY', 'ea': 'EA', 'esit agirlik': 'EA',
     'soz': 'SÖZ', 'sozel': 'SÖZ', 'dil': 'DİL', 'kpssp3': 'KPSSP3', 'kpssp93': 'KPSSP93',
     'kpssp94': 'KPSSP94', 'ags': 'AGS', 'oabt': 'ÖABT',
+    'ales say': 'SAY', 'ales sayisal': 'SAY', 'ales soz': 'SÖZ', 'ales sozel': 'SÖZ',
+    'ales ea': 'EA', 'ales esit agirlik': 'EA',
   };
 
   static List<OsymTaslak> oku(List<List<String>> satirlar) {
@@ -132,6 +135,11 @@ class OsymAyristirici {
         for (var j = i + 1; j < r.length && j <= i + 3; j++) {
           final v = _ondalik(r[j]);
           if (v != null && v > 0 && v <= 600) {
+            // ALES sayfasında SAY / SÖZ / EA puanları ALES'e aittir
+            if (baglam == 'ALES' && const ['SAY', 'SÖZ', 'EA'].contains(ad)) {
+              taslak('ALES').puanlar['ALES $ad'] = v;
+              break;
+            }
             final tur = switch (ad) {
               'TYT' => 'TYT',
               'SAY' || 'EA' || 'SÖZ' => 'AYT',

@@ -10,6 +10,8 @@ const hedefSinavlar = <(String, String, IconData)>[
   ('LGS', 'LGS', Icons.flag_outlined),
   ('YKS', 'YKS (Üniversite)', Icons.account_balance_outlined),
   ('KPSS', 'KPSS', Icons.work_outline),
+  ('ALES', 'ALES', Icons.history_edu_outlined),
+  ('ALES_KPSS', 'ALES + KPSS', Icons.join_full_outlined),
   ('AGS', 'AGS / ÖABT (Öğretmenlik)', Icons.co_present_outlined),
 ];
 
@@ -53,7 +55,10 @@ List<String> dersOnerisi(String sinif, String hedef, String alan) {
         'DİL' => [...tyt, 'İngilizce', 'Tarih', 'Coğrafya', 'Felsefe', 'Din Kültürü', 'Fizik', 'Kimya', 'Biyoloji'],
         _ => [...tyt, 'Fizik', 'Kimya', 'Biyoloji', 'Tarih', 'Coğrafya', 'Felsefe', 'Din Kültürü'],
       };
+    case 'ALES':
+      return ['Türkçe', 'Matematik', 'Geometri'];
     case 'KPSS':
+    case 'ALES_KPSS':
       return ['Türkçe', 'Matematik', 'Geometri', 'Tarih', 'Coğrafya', 'Vatandaşlık', 'Güncel Bilgiler'];
     case 'AGS':
       return ['Sözel Yetenek', 'Sayısal Yetenek', 'Tarih', 'Türkiye Coğrafyası', 'Eğitim Bilimleri',
@@ -70,6 +75,8 @@ List<String> dersOnerisi(String sinif, String hedef, String alan) {
   return ['Edebiyat', 'Matematik', 'Fizik', 'Kimya', 'Biyoloji', 'Tarih', 'Coğrafya', 'Felsefe',
     'Din Kültürü', 'İngilizce'];
 }
+
+bool _kpssVar(String hedef) => hedef == 'KPSS' || hedef == 'ALES_KPSS';
 
 /// Formun ürettiği ayarlar.
 class OgrenciAyarlari {
@@ -103,7 +110,7 @@ class OgrenciAyarlari {
 
   factory OgrenciAyarlari.yeni([String sinif = '12. Sınıf']) {
     final h = hedefOnerisi(sinif);
-    final a = h == 'YKS' ? 'SAY' : (h == 'KPSS' ? 'Lisans' : '');
+    final a = h == 'YKS' ? 'SAY' : (_kpssVar(h) ? 'Lisans' : '');
     return OgrenciAyarlari(sinif: sinif, hedef: h, alan: a, dersler: dersOnerisi(sinif, h, a));
   }
 
@@ -175,7 +182,7 @@ class _OgrenciAyarFormuState extends State<OgrenciAyarFormu> {
           onChanged: (v) => setState(() {
             a.sinif = v ?? a.sinif;
             a.hedef = hedefOnerisi(a.sinif);
-            a.alan = a.hedef == 'YKS' ? 'SAY' : (a.hedef == 'KPSS' ? 'Lisans' : '');
+            a.alan = a.hedef == 'YKS' ? 'SAY' : (_kpssVar(a.hedef) ? 'Lisans' : '');
             _dersleriYenile();
           }),
         ),
@@ -193,13 +200,13 @@ class _OgrenciAyarFormuState extends State<OgrenciAyarFormu> {
                 selected: a.hedef == h.$1,
                 onSelected: (_) => setState(() {
                   a.hedef = h.$1;
-                  a.alan = h.$1 == 'YKS' ? 'SAY' : (h.$1 == 'KPSS' ? 'Lisans' : '');
+                  a.alan = h.$1 == 'YKS' ? 'SAY' : (_kpssVar(h.$1) ? 'Lisans' : '');
                   _dersleriYenile();
                 }),
               ),
           ],
         ),
-        if (a.hedef == 'YKS' || a.hedef == 'KPSS') ...[
+        if (a.hedef == 'YKS' || _kpssVar(a.hedef)) ...[
           const SizedBox(height: 12),
           Text(a.hedef == 'YKS' ? 'Puan türün (alan)' : 'KPSS düzeyi',
               style: const TextStyle(fontWeight: FontWeight.w700)),

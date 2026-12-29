@@ -35,8 +35,9 @@ class TakipDersleri {
 
     final konular = <String, List<String>>{for (final a in adlar) a: <String>[]};
     final renk = <String, Color>{};
-    if (const ['YKS', 'KPSS', 'AGS'].contains(profil)) {
-      for (final sinav in osymSinavlari.where((x) => x.grup == profil)) {
+    final gruplar = sinavGruplari(profil);
+    if (gruplar.isNotEmpty) {
+      for (final sinav in osymSinavlari.where((x) => gruplar.contains(x.grup))) {
         for (final t in sinav.testler) {
           for (final k in t.konular) {
             final d = osymKonuDersi(t, k, adlar);

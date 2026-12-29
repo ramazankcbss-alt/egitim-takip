@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../lgs.dart';
 import '../../models.dart';
+import '../../osym.dart';
 import '../../services/db.dart';
 import '../../services/okul_db.dart';
 import '../../services/oneri_motoru.dart';
@@ -108,14 +109,15 @@ class _OnerilerTabState extends State<OnerilerTab> {
     final dersRenk = {for (final d in r.dersler) d.ders.ad: d.ders};
     final kaynakMetni = switch (_profil) {
       'LGS' => 'son 3 LGS denemesi, ',
-      'YKS' || 'KPSS' || 'AGS' => 'son $_profil sınav ve deneme sonuçları (konu eksikleriyle), ',
+      'YKS' || 'KPSS' || 'AGS' || 'ALES' || 'ALES_KPSS' =>
+        'son ${hedefAdi(_profil)} sınav ve deneme sonuçları (konu eksikleriyle), ',
       _ => '',
     };
     final profil = _profil;
     final baslik = switch (profil) {
       'LGS' => 'LGS hazırlığı',
       'YKS' => 'YKS hazırlığı${s.alan.isEmpty ? '' : ' (${s.alan})'}',
-      'KPSS' => 'KPSS hazırlığı',
+      'KPSS' || 'ALES' || 'ALES_KPSS' => '${hedefAdi(profil)} hazırlığı',
       'AGS' => 'AGS / ÖABT hazırlığı',
       _ => '${s.grade} okul dersleri',
     };

@@ -16,11 +16,12 @@ String _p(double v) => v.toStringAsFixed(3).replaceAll('.', ',');
 /// ÖSYM SINAVLARIM: YKS (TYT/AYT/YDT), KPSS, AGS/ÖABT sonuçları;
 /// doğru / yanlış / boş, net, puan ve konu bazında eksikler.
 class OsymTab extends StatefulWidget {
-  const OsymTab({super.key, required this.student, required this.me, this.varsayilanGrup});
+  const OsymTab({super.key, required this.student, required this.me, this.varsayilanGrup, this.hedef = ''});
 
   final Student student;
   final AppUser me;
   final String? varsayilanGrup;
+  final String hedef;
 
   @override
   State<OsymTab> createState() => _OsymTabState();
@@ -125,6 +126,8 @@ class _OsymTabState extends State<OsymTab> {
     final konuSirali = konu.entries.where((e) => e.value > 0).toList()
       ..sort((a, b) => b.value.compareTo(a.value));
 
+    final sinavlar = siradakiSinavlar(widget.hedef, DateTime.now());
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
       children: [
@@ -138,7 +141,7 @@ class _OsymTabState extends State<OsymTab> {
               const SizedBox(height: 4),
               Text(
                 son == null
-                    ? 'YKS, KPSS ve AGS sonuçlarını ekleyin ya da ÖSYM\'den aktarın.'
+                    ? 'YKS, KPSS, ALES ve AGS sonuçlarını ekleyin ya da ÖSYM\'den aktarın.'
                     : 'Son: ${son.ad} • ${_n(son.toplamNet)} net'
                         '${son.puanlar.isEmpty ? '' : ' • ${son.puanlar.entries.map((e) => '${e.key} ${_p(e.value)}').join(', ')}'}',
                 style: const TextStyle(fontSize: 13.5),
@@ -171,6 +174,21 @@ class _OsymTabState extends State<OsymTab> {
             ],
           ),
         ),
+        if (sinavlar.isNotEmpty)
+          Card(
+            child: Column(children: [
+              for (final s in sinavlar)
+                ListTile(
+                  leading: const Icon(Icons.event, color: _mavi),
+                  title: Text('${s.ad} • ${fmtDate(s.tarih)}'),
+                  subtitle: Text('Başvuru: ${fmtDate(s.basvuruBas)} – ${fmtDate(s.basvuruSon)}'
+                      '${s.aciklama.isEmpty ? '' : '\n${s.aciklama}'}'),
+                  trailing: Text(
+                      '${DateTime.utc(s.tarih.year, s.tarih.month, s.tarih.day).difference(DateTime.utc(today().year, today().month, today().day)).inDays} gün',
+                      style: const TextStyle(fontWeight: FontWeight.w800)),
+                ),
+            ]),
+          ),
         SizedBox(
           height: 44,
           child: ListView(

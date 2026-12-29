@@ -242,12 +242,13 @@ class OneriMotoru {
   }
 
   bool get _lgs => profil == 'LGS';
-  bool get _osymMi => const ['YKS', 'KPSS', 'AGS'].contains(profil);
+  bool get _osymMi => sinavGruplari(profil).isNotEmpty;
 
   int get gunlukSoruHedefi => switch (profil) {
         'LGS' => 60,
         'YKS' => 120,
-        'KPSS' || 'AGS' => 100,
+        'ALES' => 80,
+        'KPSS' || 'AGS' || 'ALES_KPSS' => 100,
         // Okul profilinde küçük yaşlarda yük azaltılır.
         _ => switch (yas) {
             final int y when y <= 8 => 10,
@@ -260,7 +261,8 @@ class OneriMotoru {
   (int, int) get haftalikSaat => switch (profil) {
         'LGS' => (10, 15),
         'YKS' => (25, 35),
-        'KPSS' || 'AGS' => (20, 30),
+        'ALES' => (12, 20),
+        'KPSS' || 'AGS' || 'ALES_KPSS' => (20, 30),
         _ => switch (yas) {
             final int y when y <= 8 => (2, 4),
             final int y when y <= 10 => (4, 7),
@@ -271,12 +273,12 @@ class OneriMotoru {
   String get _sinavAdi => switch (profil) {
         'AGS' => 'AGS / ÖABT',
         'okul' => 'okul',
-        _ => profil,
+        _ => hedefAdi(profil),
       };
 
   /// İlgili ÖSYM sonuçları (hedef sınav grubunda).
   List<OsymSonuc> get _osymSonuclari =>
-      osym.where((x) => osymTuru(x.tur)?.grup == profil).toList();
+      osym.where((x) => sinavGruplari(profil).contains(osymTuru(x.tur)?.grup)).toList();
 
   final List<SoruGirisi> sorular;
   final List<LgsDeneme> denemeler; // yeniden eskiye
@@ -702,7 +704,7 @@ class OneriMotoru {
     final denemeOran = <String, List<double>>{};
     final soruSayisi = <String, double>{};
     final renk = <String, Color>{};
-    for (final t in [for (final s in osymSinavlari.where((s) => s.grup == profil)) ...s.testler]) {
+    for (final t in [for (final s in osymSinavlari.where((s) => sinavGruplari(profil).contains(s.grup))) ...s.testler]) {
       final ds = osymTestDersleri(t, adlar);
       for (final d in ds) {
         soruSayisi[d] = (soruSayisi[d] ?? 0) + t.soru / ds.length;

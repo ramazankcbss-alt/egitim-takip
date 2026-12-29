@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// ÖSYM sınavları (YKS, KPSS, AGS) tanımları: testler, soru sayıları,
+/// ÖSYM sınavları (YKS, KPSS, ALES, AGS) tanımları: testler, soru sayıları,
 /// konular ve puan türleri. Soru sayıları ÖSYM'nin yıllara göre
 /// değişebileceği için girişte düzeltilebilir.
 
@@ -137,6 +137,21 @@ const _vatandaslik = [
   'Vatandaşlık: Temel Hak ve Özgürlükler',
 ];
 
+/// ALES sayısal: temel matematik (mantık ve polinom ayrı sorulmaz) + geometri.
+final _alesSayisal = [
+  for (final k in _temelMat)
+    if (k != 'Mantık' && k != 'Polinomlar') k.startsWith('Geometri: ') ? k : 'Matematik: $k',
+  'Matematik: İşlem ve Modüler Aritmetik',
+  'Matematik: Tablo-Grafik Yorumlama',
+  'Matematik: Sayısal Mantık',
+];
+const _alesSozel = [
+  'Türkçe: Sözcükte Anlam', 'Türkçe: Cümlede Anlam', 'Türkçe: Cümle Tamamlama',
+  'Türkçe: Anlatım Akışı ve Cümle Sıralama', 'Türkçe: Paragrafta Ana Düşünce',
+  'Türkçe: Paragrafta Yardımcı Düşünce', 'Türkçe: Uzun Paragraf Soruları',
+  'Türkçe: Sözel Mantık',
+];
+
 final osymSinavlari = <OsymSinavTuru>[
   OsymSinavTuru(
     id: 'TYT',
@@ -200,6 +215,19 @@ final osymSinavlari = <OsymSinavTuru>[
     ],
   ),
   OsymSinavTuru(
+    id: 'ALES',
+    ad: 'ALES',
+    grup: 'ALES',
+    aciklama: 'Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı (100 soru)',
+    puanlar: ['ALES SAY', 'ALES SÖZ', 'ALES EA'],
+    testler: [
+      OsymTest('sayisal', 'Sayısal Test', 50, _alesSayisal,
+          renk: Color(0xFF1E88E5)),
+      OsymTest('sozel', 'Sözel Test', 50, _alesSozel,
+          renk: Color(0xFFE53935)),
+    ],
+  ),
+  OsymSinavTuru(
     id: 'AGS',
     ad: 'MEB - AGS',
     grup: 'AGS',
@@ -246,4 +274,50 @@ OsymSinavTuru? osymTuru(String id) {
   return null;
 }
 
-const osymGruplari = ['YKS', 'KPSS', 'AGS'];
+const osymGruplari = ['YKS', 'KPSS', 'ALES', 'AGS'];
+
+/// Hedefin kapsadığı ÖSYM sınav grupları ('ALES_KPSS' ikisini birden kapsar);
+/// LGS ve okul için boş.
+Set<String> sinavGruplari(String hedef) => switch (hedef) {
+      'ALES_KPSS' => const {'ALES', 'KPSS'},
+      _ => osymGruplari.contains(hedef) ? {hedef} : const {},
+    };
+
+String hedefAdi(String hedef) => hedef == 'ALES_KPSS' ? 'ALES + KPSS' : hedef;
+
+/// ÖSYM 2027 sınav takvimi: grup, ad, sınav günü, başvuru başlangıcı ve bitişi.
+class SinavGunu {
+  const SinavGunu(this.grup, this.ad, this.tarih, this.basvuruBas, this.basvuruSon,
+      {this.aciklama = ''});
+  final String grup;
+  final String ad;
+  final DateTime tarih;
+  final DateTime basvuruBas;
+  final DateTime basvuruSon;
+  final String aciklama;
+}
+
+final sinavTakvimi = <SinavGunu>[
+  SinavGunu('ALES', 'ALES/1', DateTime(2027, 4, 18), DateTime(2027, 2, 24), DateTime(2027, 3, 4)),
+  SinavGunu('ALES', 'ALES/2', DateTime(2027, 7, 11), DateTime(2027, 5, 25), DateTime(2027, 6, 2)),
+  SinavGunu('ALES', 'ALES/3', DateTime(2027, 11, 28), DateTime(2027, 10, 12), DateTime(2027, 10, 20)),
+  SinavGunu('KPSS', 'KPSS Lisans GY-GK (A Grubu)', DateTime(2027, 9, 12), DateTime(2027, 7, 8),
+      DateTime(2027, 7, 19),
+      aciklama: '2027 sınavı yalnız A Grubu içindir. B Grubu (KPSSP3), ön lisans ve '
+          'ortaöğretim sınavları 2028\'de bekleniyor.'),
+];
+
+/// Hedefteki her sınav grubunun sıradaki sınavı (yakından uzağa).
+List<SinavGunu> siradakiSinavlar(String hedef, DateTime simdi) {
+  final bugun = DateTime(simdi.year, simdi.month, simdi.day);
+  final out = <SinavGunu>[];
+  for (final g in sinavGruplari(hedef)) {
+    for (final s in sinavTakvimi) {
+      if (s.grup == g && !s.tarih.isBefore(bugun)) {
+        out.add(s);
+        break;
+      }
+    }
+  }
+  return out..sort((a, b) => a.tarih.compareTo(b.tarih));
+}
