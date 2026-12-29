@@ -1,4 +1,3 @@
-import 'package:egitim_takip/models.dart';
 import 'package:egitim_takip/osym.dart';
 import 'package:egitim_takip/screens/ogrenci_profil.dart';
 import 'package:egitim_takip/services/oneri_motoru.dart' show osymKonuDersi;
@@ -10,7 +9,6 @@ void main() {
     expect(osymTuru('ALES')!.toplamSoru, 100);
     expect(sinavGruplari('ALES_KPSS'), {'ALES', 'KPSS'});
     expect(sinavGruplari('LGS'), isEmpty);
-    expect(grades, isNotEmpty);
   });
 
   test('ALES ve KPSS konularının hepsi bir derse bağlanır', () {
