@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../calisma_donemi.dart';
 import '../models.dart';
+import '../osym.dart';
 import '../services/db.dart';
+import '../services/plan_motoru.dart';
+import '../services/takip_db.dart';
+import '../services/takip_dersleri.dart';
 import '../widgets/common.dart';
 
 /// Hedef sınavlar.
@@ -12,6 +17,7 @@ const hedefSinavlar = <(String, String, IconData)>[
   ('KPSS', 'KPSS', Icons.work_outline),
   ('ALES', 'ALES', Icons.history_edu_outlined),
   ('ALES_KPSS', 'ALES + KPSS', Icons.join_full_outlined),
+  ('ALES_KPSS_ADL', 'ALES + KPSS + Adalet (AÖF)', Icons.balance_outlined),
   ('AGS', 'AGS / ÖABT (Öğretmenlik)', Icons.co_present_outlined),
 ];
 
@@ -55,6 +61,8 @@ List<String> dersOnerisi(String sinif, String hedef, String alan) {
         'DİL' => [...tyt, 'İngilizce', 'Tarih', 'Coğrafya', 'Felsefe', 'Din Kültürü', 'Fizik', 'Kimya', 'Biyoloji'],
         _ => [...tyt, 'Fizik', 'Kimya', 'Biyoloji', 'Tarih', 'Coğrafya', 'Felsefe', 'Din Kültürü'],
       };
+    case 'ALES_KPSS_ADL':
+      return [...dersOnerisi(sinif, 'ALES_KPSS', alan), ...aofAdaletDersleri];
     case 'ALES':
       return ['Türkçe', 'Matematik', 'Geometri'];
     case 'KPSS':
@@ -76,7 +84,7 @@ List<String> dersOnerisi(String sinif, String hedef, String alan) {
     'Din Kültürü', 'İngilizce'];
 }
 
-bool _kpssVar(String hedef) => hedef == 'KPSS' || hedef == 'ALES_KPSS';
+bool _kpssVar(String hedef) => sinavGruplari(hedef).contains('KPSS');
 
 /// Formun ürettiği ayarlar.
 class OgrenciAyarlari {
@@ -322,6 +330,27 @@ class _OgrenciProfilOlusturEkraniState extends State<OgrenciProfilOlusturEkrani>
     super.dispose();
   }
 
+  /// Dönemli hedeflerde (ALES + KPSS ...) bu haftanın ve gelecek haftanın planı
+  /// hazır gelsin. Plan yazılamazsa profil yine de açılır.
+  Future<void> _ilkPlanlar(String sid) async {
+    if (calismaDonemi(_ayar.hedef, DateTime.now()) == null) return;
+    try {
+      final takip = TakipDersleri.ayarlardan(_ayar.hedef, _ayar.sinif, _ayar.alan, _ayar.dersler);
+      final bu = haftaBasi(DateTime.now());
+      for (final h in [bu, DateTime(bu.year, bu.month, bu.day + 7)]) {
+        final p = PlanMotoru(
+          sorular: const [],
+          denemeler: const [],
+          takip: takip,
+          hafta: h,
+        ).uret(haftaAnahtari(h), TakipDb.varsayilanMusaitlik);
+        await TakipDb.planKaydet(sid, widget.me, p);
+      }
+    } catch (_) {
+      // Plan sekmesinden elle hazırlanabilir.
+    }
+  }
+
   Future<void> _kaydet() async {
     final ad = _ad.text.trim();
     if (ad.isEmpty) {
@@ -332,7 +361,11 @@ class _OgrenciProfilOlusturEkraniState extends State<OgrenciProfilOlusturEkrani>
     final nav = Navigator.of(context);
     final ok = await runSafe(
       context,
-      () => Db.createOwnProfile(widget.me, name: ad, grade: _ayar.sinif, ayarlar: _ayar.toMap()),
+      () async {
+        final sid = await Db.createOwnProfile(widget.me,
+            name: ad, grade: _ayar.sinif, ayarlar: _ayar.toMap());
+        await _ilkPlanlar(sid);
+      },
       success: 'Profilin hazır.',
     );
     if (ok) {

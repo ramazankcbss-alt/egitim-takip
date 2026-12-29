@@ -109,7 +109,7 @@ class _OnerilerTabState extends State<OnerilerTab> {
     final dersRenk = {for (final d in r.dersler) d.ders.ad: d.ders};
     final kaynakMetni = switch (_profil) {
       'LGS' => 'son 3 LGS denemesi, ',
-      'YKS' || 'KPSS' || 'AGS' || 'ALES' || 'ALES_KPSS' =>
+      'YKS' || 'KPSS' || 'AGS' || 'ALES' || 'ALES_KPSS' || 'ALES_KPSS_ADL' =>
         'son ${hedefAdi(_profil)} sınav ve deneme sonuçları (konu eksikleriyle), ',
       _ => '',
     };
@@ -117,7 +117,7 @@ class _OnerilerTabState extends State<OnerilerTab> {
     final baslik = switch (profil) {
       'LGS' => 'LGS hazırlığı',
       'YKS' => 'YKS hazırlığı${s.alan.isEmpty ? '' : ' (${s.alan})'}',
-      'KPSS' || 'ALES' || 'ALES_KPSS' => '${hedefAdi(profil)} hazırlığı',
+      'KPSS' || 'ALES' || 'ALES_KPSS' || 'ALES_KPSS_ADL' => '${hedefAdi(profil)} hazırlığı',
       'AGS' => 'AGS / ÖABT hazırlığı',
       _ => '${s.grade} okul dersleri',
     };

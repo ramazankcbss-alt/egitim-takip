@@ -1,5 +1,7 @@
+import '../calisma_donemi.dart';
 import '../lgs.dart';
 import 'takip_db.dart';
+import 'takip_dersleri.dart';
 
 /// Bir dersin son verilere göre durumu.
 class DersDurumu {
@@ -23,7 +25,35 @@ class PlanMotoru {
     required this.sorular,
     required this.denemeler,
     DateTime? simdi,
-  }) : simdi = simdi ?? DateTime.now();
+    this.takip,
+    DateTime? hafta,
+  })  : simdi = simdi ?? DateTime.now(),
+        _hafta = hafta ?? simdi ?? DateTime.now();
+
+  /// Öğrencinin hedefine göre dersler; null ya da LGS ise LGS dersleri.
+  final TakipDersleri? takip;
+  final DateTime _hafta; // planlanan hafta (çalışma dönemi buna göre)
+
+  bool get _lgs => takip == null || takip!.profil == 'LGS';
+
+  /// Plan haftasının çalışma dönemi (ör. "ALES ağırlıklı").
+  CalismaDonemi? get donem => _lgs ? null : calismaDonemi(takip!.profil, _hafta);
+
+  /// Bu dönemde plana girecek dersler. Dönemin derslerinden hiçbiri profilde
+  /// yoksa bütün dersler planlanır.
+  List<LgsDers> get planDersleri => _dersler;
+  late final List<LgsDers> _dersler = () {
+    if (_lgs) return lgsDersler;
+    final d = donem;
+    final l = d == null
+        ? takip!.dersler
+        : takip!.dersler.where((x) => (d.agirliklar[x.ad] ?? 0) > 0).toList();
+    return l.isEmpty ? takip!.dersler : l;
+  }();
+
+  double _agirlik(LgsDers d) => _lgs
+      ? (d.katsayi == 4 ? 1.0 : 0.35)
+      : (donem?.agirliklar[d.ad] ?? 0.7);
 
   final List<SoruGirisi> sorular;
   final List<LgsDeneme> denemeler;
@@ -38,9 +68,9 @@ class PlanMotoru {
     for (final e in son) {
       e.dersBazli.forEach((k, v) => top[k] = (top[k] ?? Dyb.bos) + v);
     }
-    final son3 = denemeler.take(3).toList();
+    final son3 = _lgs ? denemeler.take(3).toList() : const <LgsDeneme>[];
 
-    return lgsDersler.map((d) {
+    return _dersler.map((d) {
       final oranlar = <double>[];
       final s = top[d.ad];
       if (s != null && s.toplam >= 5) oranlar.add(s.basari);
@@ -54,7 +84,7 @@ class PlanMotoru {
       }
       final basari =
           oranlar.isEmpty ? null : oranlar.reduce((a, b) => a + b) / oranlar.length;
-      final agirlik = d.katsayi == 4 ? 1.0 : 0.35;
+      final agirlik = _agirlik(d);
       var ihtiyac = agirlik * (1.15 - (basari ?? 0.55));
       if ((s?.toplam ?? 0) < 20) ihtiyac += 0.12 * agirlik; // az çalışılmış
       return DersDurumu(d, basari, s?.toplam ?? 0, ihtiyac);
@@ -75,13 +105,13 @@ class PlanMotoru {
       konu[e.ders]![e.konu] = (konu[e.ders]![e.konu] ?? Dyb.bos) + e.sonuc;
     }
     final out = <String, List<String>>{};
-    for (final d in lgsDersler) {
+    for (final d in _dersler) {
       final zayif = (konu[d.ad] ?? const <String, Dyb>{})
           .entries
           .where((e) => e.value.toplam >= 3 && e.value.basari < 0.75)
           .toList()
         ..sort((a, b) => a.value.basari.compareTo(b.value.basari));
-      final mufredat = List.of(lgsKonular[d.ad] ?? const <String>[])
+      final mufredat = List.of((_lgs ? lgsKonular : takip!.konular)[d.ad] ?? const <String>[])
         // Uzun süredir (ya da hiç) çalışılmayan konular öne
         ..sort((a, b) {
           final ta = sonCalisma['${d.ad}|$a'];
@@ -140,8 +170,8 @@ class PlanMotoru {
       dagitilan++;
     }
     // Yeterli blok varsa her ders haftada en az bir kez çalışılsın.
-    if (toplamBlok >= lgsDersler.length) {
-      for (final d in lgsDersler) {
+    if (toplamBlok >= _dersler.length) {
+      for (final d in _dersler) {
         if (kota[d.ad] == 0) {
           final enCok =
               kota.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
@@ -189,7 +219,11 @@ class KocDegerlendirmesi {
     required this.oncekiPlan,
     required this.sorular,
     required this.buHafta,
+    this.dersler = lgsDersler,
   });
+
+  /// Çalışılması beklenen dersler (geçen haftanın dönemine göre).
+  final List<LgsDers> dersler;
 
   final HaftalikPlan? oncekiPlan;
   final List<SoruGirisi> sorular;
@@ -254,11 +288,11 @@ class KocDegerlendirmesi {
             'En çok destek gereken: ${yeterli.first.key} '
             '(%${(yeterli.first.value.basari * 100).round()}).');
       }
-      final calisilmayan = lgsDersler
+      final calisilmayan = dersler
           .where((d) => (ders[d.ad]?.toplam ?? 0) == 0)
           .map((d) => d.ad)
           .toList();
-      if (calisilmayan.isNotEmpty && calisilmayan.length < lgsDersler.length) {
+      if (calisilmayan.isNotEmpty && calisilmayan.length < dersler.length) {
         out.add('Geçen hafta hiç soru girilmeyen dersler: ${calisilmayan.join(', ')}.');
       }
     }

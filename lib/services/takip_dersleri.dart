@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../calisma_donemi.dart';
 import '../lgs.dart';
 import '../models.dart';
 import '../osym.dart';
@@ -24,13 +25,19 @@ class TakipDersleri {
 
   factory TakipDersleri.ogrenci(Student s) {
     final profil = s.hedefSinav.isNotEmpty ? s.hedefSinav : hedefOnerisi(s.grade);
-    final anahtar = '$profil|${s.alan}|${s.grade}|${s.dersler.join(',')}';
-    return _onbellek[anahtar] ??= _olustur(profil, s);
+    return TakipDersleri.ayarlardan(profil, s.grade, s.alan, s.dersler);
   }
 
-  static TakipDersleri _olustur(String profil, Student s) {
+  factory TakipDersleri.ayarlardan(
+      String profil, String sinif, String alan, List<String> dersler) {
+    final anahtar = '$profil|$alan|$sinif|${dersler.join(',')}';
+    return _onbellek[anahtar] ??= _olustur(profil, sinif, alan, dersler);
+  }
+
+  static TakipDersleri _olustur(
+      String profil, String sinif, String alan, List<String> secili) {
     if (profil == 'LGS') return TakipDersleri._(profil, lgsDersler, lgsKonular);
-    final adlar = s.dersler.isNotEmpty ? s.dersler : dersOnerisi(s.grade, profil, s.alan);
+    final adlar = secili.isNotEmpty ? secili : dersOnerisi(sinif, profil, alan);
     if (adlar.isEmpty) return TakipDersleri._(profil, lgsDersler, lgsKonular);
 
     final konular = <String, List<String>>{for (final a in adlar) a: <String>[]};
@@ -57,12 +64,21 @@ class TakipDersleri {
       }
     }
 
+    for (final a in adlar) {
+      final u = aofKonulari(a);
+      if (u != null) konular[a] = [...u];
+    }
+
     var i = 0;
     final dersler = [
       for (final a in adlar) _ders(a, renk[a] ?? lgsDers(a)?.renk ?? _palet[i++ % _palet.length]),
     ];
     return TakipDersleri._(profil, dersler, konular);
   }
+
+  /// Plan çizelgesinde dersin rengi.
+  static Color renkOf(String ad) =>
+      lgsDers(ad)?.renk ?? _palet[ad.hashCode.abs() % _palet.length];
 
   /// Adı verilen ders; listede yoksa LGS derslerine, o da yoksa yeni bir tanıma bakılır.
   LgsDers ders(String ad) {

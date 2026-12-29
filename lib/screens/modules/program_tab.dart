@@ -363,6 +363,11 @@ class _ProgramTabState extends State<ProgramTab> {
               spacing: 8,
               runSpacing: 6,
               children: [
+                if (okulDisi(widget.student.grade))
+                  ActionChip(
+                      avatar: const Icon(Icons.work_outline, size: 18),
+                      label: const Text('İş (Pzt–Cum)'),
+                      onPressed: () => _etkinlikDuzenle(null, 'is')),
                 ActionChip(
                     avatar: const Icon(Icons.school, size: 18),
                     label: const Text('Okul (Pzt–Cum)'),
@@ -600,6 +605,12 @@ class _EtkinlikDialogState extends State<_EtkinlikDialog> {
         _gunler = {0, 1, 2, 3, 4};
         _bas = 8 * 60 + 20;
         _bit = 15 * 60 + 10;
+      case 'is':
+        _ad = TextEditingController(text: 'İş');
+        _tur = 'is';
+        _gunler = {0, 1, 2, 3, 4};
+        _bas = 8 * 60;
+        _bit = 18 * 60;
       case 'dershane':
         _ad = TextEditingController(text: 'Dershane');
         _tur = 'dershane';

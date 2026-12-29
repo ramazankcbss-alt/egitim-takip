@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../calisma_donemi.dart';
 import '../../lgs.dart';
 import '../../models.dart';
 import '../../services/plan_motoru.dart';
 import '../../services/takip_db.dart';
+import '../../services/takip_dersleri.dart';
 import '../../widgets/common.dart';
 import '../../widgets/grafik.dart';
 
@@ -24,6 +26,7 @@ class PlanTab extends StatefulWidget {
 
 class _PlanTabState extends State<PlanTab> {
   String get sid => widget.student.id;
+  TakipDersleri get _takip => TakipDersleri.ogrenci(widget.student);
 
   late DateTime _haftaBasi = haftaBasi(DateTime.now());
   late int _gun = DateTime.now().weekday - 1;
@@ -111,6 +114,8 @@ class _PlanTabState extends State<PlanTab> {
     final motor = PlanMotoru(
       sorular: _sorular.value ?? const [],
       denemeler: _denemeler.value ?? const [],
+      takip: _takip,
+      hafta: _haftaBasi,
     );
     final p = motor.uret(_hafta, _musait.value ?? TakipDb.varsayilanMusaitlik);
     if (p.toplamDakika == 0) {
@@ -140,7 +145,7 @@ class _PlanTabState extends State<PlanTab> {
     final eski = indeks == null ? null : p.gunler[gun][indeks];
     final yeni = await showDialog<PlanBlok>(
       context: context,
-      builder: (_) => _BlokDialog(blok: eski),
+      builder: (_) => _BlokDialog(blok: eski, takip: _takip),
     );
     if (yeni == null) return;
     final gunler = [for (final g in p.gunler) List.of(g)];
@@ -240,6 +245,12 @@ class _PlanTabState extends State<PlanTab> {
           ),
         ),
         _KocKarti(
+          dersler: PlanMotoru(
+            sorular: const [],
+            denemeler: const [],
+            takip: _takip,
+            hafta: _haftaBasi.subtract(const Duration(days: 7)),
+          ).planDersleri,
           oncekiPlan: _oncekiPlan,
           sorular: _sorular.value ?? const [],
           haftaBasi: _haftaBasi,
@@ -262,11 +273,18 @@ class _PlanTabState extends State<PlanTab> {
                 const Text(
                     'Müsait sürelerine, son 2 haftanın soru verilerine ve deneme '
                     'netlerine göre zayıf derslere daha çok yer veren bir plan hazırlanır.'),
+                if (calismaDonemi(_takip.profil, _haftaBasi) case final d?) ...[
+                  const SizedBox(height: 8),
+                  Text('Bu hafta: ${d.ad} (${fmtDate(d.son)} tarihine kadar)',
+                      style: const TextStyle(fontWeight: FontWeight.w700, color: _mor)),
+                ],
                 const SizedBox(height: 10),
                 _DersIhtiyaclari(
                   durum: PlanMotoru(
                     sorular: _sorular.value ?? const [],
                     denemeler: _denemeler.value ?? const [],
+                    takip: _takip,
+                    hafta: _haftaBasi,
                   ).dersDurumlari(),
                 ),
                 const SizedBox(height: 10),
@@ -437,7 +455,7 @@ class _PlanTabState extends State<PlanTab> {
                           width: double.infinity,
                           padding: const EdgeInsets.all(3),
                           decoration: BoxDecoration(
-                            color: (lgsDers(b.ders)?.renk ?? _mor)
+                            color: TakipDersleri.renkOf(b.ders)
                                 .withValues(alpha: b.tamam ? 0.35 : 0.9),
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -447,7 +465,7 @@ class _PlanTabState extends State<PlanTab> {
                               if (b.tamam)
                                 const Icon(Icons.check, size: 14, color: Colors.white),
                               FittedBox(
-                                child: Text(lgsDers(b.ders)?.kisa ?? b.ders,
+                                child: Text(lgsDers(b.ders)?.kisa ?? b.ders.split(' ').first,
                                     style: const TextStyle(
                                         color: Colors.white,
                                         fontWeight: FontWeight.w700)),
@@ -507,11 +525,13 @@ class _DersIhtiyaclari extends StatelessWidget {
 
 class _KocKarti extends StatelessWidget {
   const _KocKarti({
+    required this.dersler,
     required this.oncekiPlan,
     required this.sorular,
     required this.haftaBasi,
   });
 
+  final List<LgsDers> dersler;
   final Future<HaftalikPlan?>? oncekiPlan;
   final List<SoruGirisi> sorular;
   final DateTime haftaBasi;
@@ -527,6 +547,7 @@ class _KocKarti extends StatelessWidget {
             oncekiPlan: snap.data,
             sorular: sorular,
             buHafta: haftaBasi,
+            dersler: dersler,
           ).mesajlar();
           return ExpansionTile(
             initiallyExpanded: true,
@@ -582,7 +603,7 @@ class _BlokKarti extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final d = lgsDers(blok.ders);
-    final renk = d?.renk ?? _mor;
+    final renk = TakipDersleri.renkOf(blok.ders);
     return Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
@@ -633,7 +654,9 @@ class _BlokKarti extends StatelessWidget {
 }
 
 class _BlokDialog extends StatefulWidget {
-  const _BlokDialog({this.blok});
+  const _BlokDialog({this.blok, required this.takip});
+
+  final TakipDersleri takip;
 
   final PlanBlok? blok;
 
@@ -644,7 +667,7 @@ class _BlokDialog extends StatefulWidget {
 class _BlokDialogState extends State<_BlokDialog> {
   late String _ders = widget.blok?.ders.isNotEmpty == true
       ? widget.blok!.ders
-      : lgsDersler.first.ad;
+      : widget.takip.dersler.first.ad;
   late final _konu = TextEditingController(text: widget.blok?.konu ?? '');
   late double _dakika = (widget.blok?.dakika ?? 40).toDouble().clamp(10, 180).toDouble();
 
@@ -656,7 +679,7 @@ class _BlokDialogState extends State<_BlokDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final oneriler = lgsKonular[_ders] ?? const <String>[];
+    final oneriler = widget.takip.konular[_ders] ?? const <String>[];
     return AlertDialog(
       title: Text(widget.blok == null ? 'Çalışma bloğu ekle' : 'Bloğu düzenle'),
       content: SingleChildScrollView(
@@ -669,7 +692,7 @@ class _BlokDialogState extends State<_BlokDialog> {
               decoration: const InputDecoration(
                   labelText: 'Ders', border: OutlineInputBorder()),
               items: [
-                for (final d in lgsDersler)
+                for (final d in widget.takip.ileEk([_ders]))
                   DropdownMenuItem(value: d.ad, child: Text(d.ad)),
               ],
               onChanged: (v) => setState(() => _ders = v ?? _ders),

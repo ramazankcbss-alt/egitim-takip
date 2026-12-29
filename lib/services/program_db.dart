@@ -17,6 +17,7 @@ class EtkinlikTuru {
 }
 
 const etkinlikTurleri = <EtkinlikTuru>[
+  EtkinlikTuru('is', 'İş / Mesai', Icons.work_outline, Color(0xFF455A64)),
   EtkinlikTuru('okul', 'Okul', Icons.school, Color(0xFF283593)),
   EtkinlikTuru('dershane', 'Dershane / Kurs', Icons.apartment, Color(0xFF00897B)),
   EtkinlikTuru('etut', 'Etüt / Özel ders', Icons.co_present_outlined, Color(0xFF6D4C41)),

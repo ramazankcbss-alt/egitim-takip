@@ -279,11 +279,15 @@ const osymGruplari = ['YKS', 'KPSS', 'ALES', 'AGS'];
 /// Hedefin kapsadığı ÖSYM sınav grupları ('ALES_KPSS' ikisini birden kapsar);
 /// LGS ve okul için boş.
 Set<String> sinavGruplari(String hedef) => switch (hedef) {
-      'ALES_KPSS' => const {'ALES', 'KPSS'},
+      'ALES_KPSS' || 'ALES_KPSS_ADL' => const {'ALES', 'KPSS'},
       _ => osymGruplari.contains(hedef) ? {hedef} : const {},
     };
 
-String hedefAdi(String hedef) => hedef == 'ALES_KPSS' ? 'ALES + KPSS' : hedef;
+String hedefAdi(String hedef) => switch (hedef) {
+      'ALES_KPSS' => 'ALES + KPSS',
+      'ALES_KPSS_ADL' => 'ALES + KPSS + Adalet',
+      _ => hedef,
+    };
 
 /// ÖSYM 2027 sınav takvimi: grup, ad, sınav günü, başvuru başlangıcı ve bitişi.
 class SinavGunu {
@@ -301,6 +305,10 @@ final sinavTakvimi = <SinavGunu>[
   SinavGunu('ALES', 'ALES/1', DateTime(2027, 4, 18), DateTime(2027, 2, 24), DateTime(2027, 3, 4)),
   SinavGunu('ALES', 'ALES/2', DateTime(2027, 7, 11), DateTime(2027, 5, 25), DateTime(2027, 6, 2)),
   SinavGunu('ALES', 'ALES/3', DateTime(2027, 11, 28), DateTime(2027, 10, 12), DateTime(2027, 10, 20)),
+  SinavGunu('AOF', 'AÖF yaz okulu sınavı', DateTime(2027, 8, 21), DateTime(2027, 7, 5),
+      DateTime(2027, 7, 12),
+      aciklama: 'Tarihler değişebilir. Yaz okulu ya da ek sınav hakkınızı önce AÖF '
+          'bürosundan doğrulayın.'),
   SinavGunu('KPSS', 'KPSS Lisans GY-GK (A Grubu)', DateTime(2027, 9, 12), DateTime(2027, 7, 8),
       DateTime(2027, 7, 19),
       aciklama: '2027 sınavı yalnız A Grubu içindir. B Grubu (KPSSP3), ön lisans ve '
@@ -311,7 +319,7 @@ final sinavTakvimi = <SinavGunu>[
 List<SinavGunu> siradakiSinavlar(String hedef, DateTime simdi) {
   final bugun = DateTime(simdi.year, simdi.month, simdi.day);
   final out = <SinavGunu>[];
-  for (final g in sinavGruplari(hedef)) {
+  for (final g in {...sinavGruplari(hedef), if (hedef == 'ALES_KPSS_ADL') 'AOF'}) {
     for (final s in sinavTakvimi) {
       if (s.grup == g && !s.tarih.isBefore(bugun)) {
         out.add(s);

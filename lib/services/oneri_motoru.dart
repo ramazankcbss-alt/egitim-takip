@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../lgs.dart';
 import '../models.dart';
+import '../calisma_donemi.dart';
 import '../osym.dart';
 import 'okul_db.dart';
 import 'osym_db.dart';
@@ -255,7 +256,7 @@ class OneriMotoru {
         'LGS' => 60,
         'YKS' => 120,
         'ALES' => 80,
-        'KPSS' || 'AGS' || 'ALES_KPSS' => 100,
+        'KPSS' || 'AGS' || 'ALES_KPSS' || 'ALES_KPSS_ADL' => 100,
         // Okul profilinde küçük yaşlarda yük azaltılır.
         _ => switch (yas) {
             final int y when y <= 8 => 10,
@@ -269,7 +270,7 @@ class OneriMotoru {
         'LGS' => (10, 15),
         'YKS' => (25, 35),
         'ALES' => (12, 20),
-        'KPSS' || 'AGS' || 'ALES_KPSS' => (20, 30),
+        'KPSS' || 'AGS' || 'ALES_KPSS' || 'ALES_KPSS_ADL' => (20, 30),
         _ => switch (yas) {
             final int y when y <= 8 => (2, 4),
             final int y when y <= 10 => (4, 7),
@@ -755,7 +756,10 @@ class OneriMotoru {
       _genelNeden[ad] = neden;
       final basari = oranlar.isEmpty ? null : oranlar.reduce((a, b) => a + b) / oranlar.length;
       final soru = (soruSayisi[ad] ?? 0).round();
-      final agirlik = _osymMi
+      final donem = calismaDonemi(profil, simdi);
+      final agirlik = donem != null
+          ? (donem.agirliklar[ad] ?? 0.05)
+          : _osymMi
           ? (soru == 0 ? 0.3 : 0.3 + 0.7 * soru / enCokSoru)
           : dersAgirligi(ad) / 5;
       var ihtiyac = agirlik * (1.15 - (basari ?? 0.55));

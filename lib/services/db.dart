@@ -184,7 +184,7 @@ class Db {
   /// Öğrencinin kendi başına açtığı profil (YKS / KPSS / AGS hazırlığı).
   /// Öğrenci hem profilin sahibi hem de öğrencisidir; isterse davet koduyla
   /// koçunu, öğretmenini ya da velisini ekleyebilir.
-  static Future<void> createOwnProfile(
+  static Future<String> createOwnProfile(
     AppUser me, {
     required String name,
     required String grade,
@@ -211,6 +211,7 @@ class Db {
       'createdAt': _now(),
     });
     await _newParentCode(me, ref.id);
+    return ref.id;
   }
 
   /// Hedef sınav, alan, doğum yılı, dersler, gizli sekmeler.
