@@ -85,15 +85,16 @@ class OzelSinav {
   }
 }
 
-/// Sınav ekle ekranındaki hazır şablonlar. Tarihleri açıklanmadığı için boş
-/// gelir ve kullanıcı açana kadar plana girmez.
-const ozelSinavSablonlari = <OzelSinav>[
+/// Sınav ekle ekranındaki hazır şablonlar. Tarihi açıklanmayanlar boş
+/// gelir; hiçbiri kullanıcı açana kadar plana girmez.
+final ozelSinavSablonlari = <OzelSinav>[
   OzelSinav(
     ad: 'Bitki Koruma Ürünleri Bayi ve Toptancılık Sınavı (BKUBTS)',
+    tarih: DateTime(2027, 10, 17),
     planda: false,
-    aciklama: '50 soru, 75 dakika, geçme puanı 70. Yanlış doğruyu götürmez. '
+    aciklama: 'Başvuru 1-9 Eylül 2027, geç başvuru 16 Eylül. 50 soru, 75 dakika, geçme puanı 70. Yanlış doğruyu götürmez. '
         'Soru dağılımı 2026 kılavuzuna göredir.',
-    dersler: [
+    dersler: const [
       OzelDers('Mevzuat (Bitki Koruma)', [
         'Ruhsatlandırma ve Piyasaya Arz Yönetmeliği',
         'Toptan ve Perakende Satış ile Depolama Yönetmeliği',
@@ -120,7 +121,7 @@ const ozelSinavSablonlari = <OzelSinav>[
     planda: false,
     aciklama: '100 soru, geçme puanı 70. Konular önceki sınav duyurularına göredir; '
         'yeni duyuru çıkınca kontrol edin.',
-    dersler: [
+    dersler: const [
       OzelDers('İletişim ve Kişisel Gelişim', [
         'Beden dili', 'İletişim teknikleri', 'Motivasyon teknikleri', 'Sunuş teknikleri',
         'Gruplarla çalışma teknikleri',
@@ -141,7 +142,7 @@ const ozelSinavSablonlari = <OzelSinav>[
     planda: false,
     aciklama: 'SEGEM yapar. Konular resmî kılavuzdan değil, genel hazırlık '
         'başlıklarıdır; kılavuz çıkınca düzeltin.',
-    dersler: [
+    dersler: const [
       OzelDers('Tarım Sigortaları Mevzuatı', [
         '5363 sayılı Tarım Sigortaları Kanunu', 'Tarım Sigortaları Havuzu ve işleyişi',
         'Genel şartlar', 'Eksperin görev ve sorumlulukları',
