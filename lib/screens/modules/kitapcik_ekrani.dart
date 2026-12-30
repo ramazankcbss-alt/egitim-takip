@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../../models.dart';
 import '../../osym.dart';
+import '../../services/anahtar_okuyucu.dart';
 import '../../services/kitapcik.dart';
 import '../../services/osym_db.dart';
 import '../../widgets/common.dart';
@@ -294,6 +296,7 @@ class _KitapcikEkraniState extends State<KitapcikEkrani> with WidgetsBindingObse
   int _s = 0; // soru
   int _sayfaSayisi = 0;
   bool _anahtar = false; // cevap anahtarı giriliyor
+  bool _okunuyor = false; // anahtar sayfadan okunuyor
   String? _hata;
 
   List<int?> get _liste => _anahtar ? k.anahtar[_b] : k.cevap[_b];
@@ -391,6 +394,81 @@ class _KitapcikEkraniState extends State<KitapcikEkrani> with WidgetsBindingObse
     if (_sayfaSayisi == 0) return;
     final s = k.anahtarSayfa > 0 && k.anahtarSayfa <= _sayfaSayisi ? k.anahtarSayfa : _sayfaSayisi;
     _pdf?.setPage(s - 1);
+  }
+
+  /// Ekranda görünen anahtar sayfasını okur, okuyamadıklarını boş bırakır.
+  Future<void> _sayfadanOku() async {
+    final pdf = _pdf;
+    if (pdf == null || _okunuyor) return;
+    setState(() => _okunuyor = true);
+    List<OkunanBolum> l = const [];
+    var hata = false;
+    try {
+      final yol = '${(await getTemporaryDirectory()).path}/anahtar.png';
+      l = await anahtarOku(await pdf.getScreenshot(yol), k.bolumler.length);
+    } catch (_) {
+      hata = true;
+    }
+    if (!mounted) return;
+    setState(() => _okunuyor = false);
+    if (l.isEmpty) {
+      showInfo(
+          context,
+          hata
+              ? 'Sayfa okunamadı. Anahtarı elle girebilirsin.'
+              : 'Bu görüntüde anahtar bulunamadı. Anahtarın tamamı ekranda görünsün, sonra yeniden dene.');
+      return;
+    }
+    // Sayfada bütün testler varsa baştan, yoksa seçili testten başlayarak doldurulur.
+    final ilk = l.length == k.bolumler.length ? 0 : _b;
+    final bos = <String>[];
+    var okunan = 0, toplam = 0, tasan = false;
+    setState(() {
+      for (var i = 0; i < l.length && ilk + i < k.bolumler.length; i++) {
+        final b = ilk + i, n = k.bolumler[b].soru;
+        final eksik = <int>[];
+        for (var q = 0; q < n; q++) {
+          toplam++;
+          final h = l[i].harfler[q];
+          if (h != null) {
+            k.anahtar[b][q] = h;
+            okunan++;
+          } else if (l[i].iptaller.contains(q)) {
+            k.anahtar[b][q] = null;
+            okunan++;
+          } else {
+            k.anahtar[b][q] = null;
+            eksik.add(q + 1);
+          }
+        }
+        if (l[i].harfler.keys.any((q) => q >= n)) tasan = true;
+        if (eksik.isNotEmpty) bos.add('${k.bolumler[b].ad}: ${eksik.join(', ')}');
+      }
+      _ilkBos();
+    });
+    await _kaydet();
+    if (!mounted) return;
+    final bak = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('$toplam sorudan $okunan tanesi okundu'),
+        content: SingleChildScrollView(
+          child: Text([
+            if (bos.isNotEmpty) 'Okunamayanlar (elle gir):\n${bos.join('\n')}',
+            if (tasan)
+              'Anahtarda, ayarlı olandan çok soru var. Sağ üstteki menüden "Soru sayısını düzelt"i '
+                  'seç, sonra yeniden oku.',
+            'Yanlış okumuş olabilir. Listeyi sayfadakiyle bir kez karşılaştır; yanlış olana '
+                'dokunup doğrusunu seç.',
+          ].join('\n\n')),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Kapat')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Listeyi aç')),
+        ],
+      ),
+    );
+    if (bak == true && mounted) await _soruListesi();
   }
 
   Future<void> _soruListesi() async {
@@ -492,7 +570,7 @@ class _KitapcikEkraniState extends State<KitapcikEkrani> with WidgetsBindingObse
       if (await confirm(context,
           title: 'Cevap anahtarı gerekli',
           message: 'Netini hesaplamak için kitapçığın sonundaki cevap anahtarını gir. '
-              'Anahtar sayfası açılsın mı?',
+              'Anahtar sayfası açılınca "Sayfadan oku"ya basman yeter. Açılsın mı?',
           ok: 'Anahtarı gir')) {
         _anahtarModu(true);
       }
@@ -658,11 +736,24 @@ class _KitapcikEkraniState extends State<KitapcikEkrani> with WidgetsBindingObse
                           TextButton(onPressed: _bitir, child: const Text('Bitir')),
                       ],
                     ),
-                    if (_anahtar)
-                      TextButton.icon(
-                          onPressed: () => _anahtarModu(false),
-                          icon: const Icon(Icons.done),
-                          label: const Text('Anahtar tamam, cevaplarıma dön')),
+                    if (_anahtar) ...[
+                      const SizedBox(height: 4),
+                      Row(children: [
+                        Expanded(
+                          child: FilledButton.tonalIcon(
+                              onPressed: _okunuyor ? null : _sayfadanOku,
+                              icon: const Icon(Icons.document_scanner_outlined),
+                              label: Text(_okunuyor ? 'Okunuyor…' : 'Sayfadan oku')),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: TextButton.icon(
+                              onPressed: () => _anahtarModu(false),
+                              icon: const Icon(Icons.done),
+                              label: const Text('Anahtar tamam')),
+                        ),
+                      ]),
+                    ],
                   ],
                 ),
               ),

@@ -6,6 +6,7 @@ import 'package:egitim_takip/screens/ogrenci_profil.dart';
 import 'package:egitim_takip/services/oneri_motoru.dart' show osymKonuDersi;
 import 'package:egitim_takip/services/osym_ayristirici.dart';
 import 'package:egitim_takip/services/ags_icerik.dart';
+import 'package:egitim_takip/services/anahtar_okuyucu.dart';
 import 'package:egitim_takip/services/kitapcik.dart';
 import 'package:egitim_takip/services/plan_motoru.dart';
 import 'package:egitim_takip/services/program_db.dart';
@@ -381,6 +382,71 @@ void main() {
       expect(Kitapcik.fromMap({'id': 'x'}), isNull);
       expect(KitapcikDepo.pdfMi('%PDF-1.4'.codeUnits), isTrue);
       expect(KitapcikDepo.pdfMi('<html>'.codeUnits), isFalse);
+    });
+  });
+
+  group('Cevap anahtarını okuma', () {
+    // Testleri verilen yerlere, sütun başına [satir] soruyla dizer.
+    List<OkunanSozcuk> tablo(List<(double, double, int)> testler, int satir,
+        {bool bitisik = false, Set<(int, int)> silik = const {}, Set<(int, int)> iptal = const {}}) {
+      final l = <OkunanSozcuk>[
+        const OkunanSozcuk('2017-ALES', 100, 10, 200, 30),
+        const OkunanSozcuk('19-11-2017', 100, 40, 200, 60),
+        const OkunanSozcuk('A', 210, 10, 220, 30),
+      ];
+      for (var t = 0; t < testler.length; t++) {
+        final (x, y, n) = testler[t];
+        for (var q = 0; q < n; q++) {
+          final sx = x + (q ~/ satir) * 90, sy = y + (q % satir) * 24 + (q % 3);
+          final h = 'ABCDE'[(q * 3 + t) % 5];
+          final sol = q < 9 ? sx + 9 : sx;
+          if (bitisik) {
+            l.add(OkunanSozcuk('${q + 1}.$h', sol, sy, sx + 45, sy + 16));
+            continue;
+          }
+          l.add(OkunanSozcuk('${q + 1}.', sol, sy, sx + 24, sy + 16));
+          if (silik.contains((t, q))) continue;
+          l.add(iptal.contains((t, q))
+              ? OkunanSozcuk('İptal', sx + 32, sy, sx + 62, sy + 16)
+              : OkunanSozcuk(h, sx + 32, sy, sx + 44, sy + 16));
+        }
+      }
+      return l..shuffle();
+    }
+
+    void dene(List<(double, double, int)> testler, int satir, {bool bitisik = false}) {
+      final r = anahtarCoz(tablo(testler, satir, bitisik: bitisik), testler.length);
+      expect(r, hasLength(testler.length));
+      for (var t = 0; t < testler.length; t++) {
+        expect(r[t].harfler, {
+          for (var q = 0; q < testler[t].$3; q++) q: (q * 3 + t) % 5,
+        });
+      }
+    }
+
+    test('yan yana, alt alta ve ikişerli testler', () {
+      dene([(50, 100, 50), (350, 100, 50)], 25);
+      dene([(50, 100, 50), (50, 500, 50)], 10);
+      dene([(50, 100, 40), (300, 100, 40), (50, 800, 40), (300, 800, 40)], 25);
+      dene([(50, 100, 60), (400, 100, 60)], 30, bitisik: true);
+      dene([(50, 100, 50)], 25);
+    });
+
+    test('okunamayan boş kalır, iptal ayrılır, ilk soru eksikse yine bulur', () {
+      final r = anahtarCoz(
+          tablo([(50, 100, 50), (350, 100, 50)], 25,
+              silik: {(0, 7), (1, 0), (0, 0)}, iptal: {(1, 23)}),
+          2);
+      expect(r, hasLength(2));
+      expect(r[0].harfler.containsKey(7), isFalse);
+      expect(r[0].harfler, hasLength(48));
+      expect(r[1].iptaller, {23});
+      expect(r[1].harfler, hasLength(48));
+      expect(r[1].harfler[30], (30 * 3 + 1) % 5);
+    });
+
+    test('anahtar olmayan sayfa', () {
+      expect(anahtarCoz(const [OkunanSozcuk('12.', 0, 0, 20, 16)], 2), isEmpty);
     });
   });
 }
