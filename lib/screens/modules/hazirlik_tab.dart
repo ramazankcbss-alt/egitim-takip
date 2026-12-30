@@ -8,11 +8,13 @@ import '../../lgs.dart' show Dyb;
 import '../../models.dart';
 import '../../osym.dart';
 import '../../services/ags_icerik.dart';
+import '../../services/kitapcik.dart' show osymKitapciklari;
 import '../../services/osym_db.dart';
 import '../../services/takip_db.dart';
 import '../../widgets/common.dart';
 import 'ags_tab.dart' show CozumEkrani, YarimDeneme, WebSayfa, dersIkonlari;
 import 'ders_calis.dart';
+import 'kitapcik_ekrani.dart' show KitapcikListesi;
 
 const _kaynak = 'hazirlik';
 const _osym = 'https://www.osym.gov.tr';
@@ -324,20 +326,38 @@ class _HazirlikTabState extends State<HazirlikTab> {
                 onTap: () => _denemeAc(d, ic),
               ),
             ),
-          const SectionTitle('Çıkmış sorular (resmî sayfa)'),
+          const SectionTitle('Çıkmış sorular'),
           Card(
-            child: Column(children: [
-              for (final c in cikmisSorular[_sinav] ?? const <(String, String, String)>[])
-                ListTile(
-                  leading: const Icon(Icons.history_edu_outlined),
-                  title: Text(c.$1),
-                  subtitle: Text(c.$2),
-                  trailing: const Icon(Icons.open_in_new),
-                  onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => WebSayfa(baslik: c.$1, adres: c.$3),
-                  )),
-                ),
-            ]),
+            child: aof
+                ? Column(children: [
+                    for (final c in cikmisSorular[_sinav]!)
+                      ListTile(
+                        leading: const Icon(Icons.history_edu_outlined),
+                        title: Text(c.$1),
+                        subtitle: Text(c.$2),
+                        trailing: const Icon(Icons.open_in_new),
+                        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => WebSayfa(baslik: c.$1, adres: c.$3),
+                        )),
+                      ),
+                  ])
+                : ListTile(
+                    leading: const Icon(Icons.history_edu_outlined),
+                    title: Text('Çıkmış ${_sinavAdi[_sinav]} soruları',
+                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                    subtitle: Text(
+                        '${osymKitapciklari.where((k) => k.sinav == _sinav).length} tam kitapçık: '
+                        'indir, burada çöz, netini gör'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => KitapcikListesi(
+                        student: widget.student,
+                        me: widget.me,
+                        sinav: _sinav,
+                        sayfalar: cikmisSorular[_sinav] ?? const [],
+                      ),
+                    )),
+                  ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),

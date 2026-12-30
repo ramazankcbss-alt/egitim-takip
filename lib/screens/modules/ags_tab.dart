@@ -8,6 +8,7 @@ import '../../services/ags_icerik.dart';
 import '../../services/osym_db.dart';
 import '../../widgets/common.dart';
 import '../osym_screen.dart' show pencereJs;
+import 'kitapcik_ekrani.dart' show webdenKitapcik;
 
 const _yesil = Color(0xFF2E7D32);
 const _kaynak = 'gunluk-deneme';
@@ -153,7 +154,11 @@ class _AgsTabState extends State<AgsTab> {
 
   void _cikmisSorular() {
     Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => const WebSayfa(baslik: 'ÖSYM çıkmış sorular', adres: _osymCikmis),
+      builder: (_) => WebSayfa(
+        baslik: 'ÖSYM çıkmış sorular',
+        adres: _osymCikmis,
+        pdfAc: (c, adres) => webdenKitapcik(c, widget.student, widget.me, 'AGS', adres),
+      ),
     ));
   }
 
@@ -839,7 +844,10 @@ class _CozumEkraniState extends State<CozumEkrani> with WidgetsBindingObserver {
 
 /// Basit uygulama içi web sayfası (ÖSYM resmî sayfaları için).
 class WebSayfa extends StatefulWidget {
-  const WebSayfa({super.key, required this.baslik, required this.adres});
+  const WebSayfa({super.key, required this.baslik, required this.adres, this.pdfAc});
+
+  /// PDF bağlantısına dokununca çağrılır (WebView PDF gösteremez).
+  final Future<void> Function(BuildContext context, String adres)? pdfAc;
 
   final String baslik;
   final String adres;
@@ -858,6 +866,15 @@ class _WebSayfaState extends State<WebSayfa> {
     _c = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(NavigationDelegate(
+        onNavigationRequest: (r) {
+          final u = Uri.tryParse(r.url);
+          final ac = widget.pdfAc;
+          if (ac == null || u == null || !u.path.toLowerCase().endsWith('.pdf')) {
+            return NavigationDecision.navigate;
+          }
+          if (mounted) ac(context, r.url);
+          return NavigationDecision.prevent;
+        },
         onProgress: (p) => setState(() => _ilerleme = p),
         onPageFinished: (_) => _c.runJavaScript(pencereJs).catchError((_) {}),
       ))

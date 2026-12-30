@@ -6,6 +6,7 @@ import 'package:egitim_takip/screens/ogrenci_profil.dart';
 import 'package:egitim_takip/services/oneri_motoru.dart' show osymKonuDersi;
 import 'package:egitim_takip/services/osym_ayristirici.dart';
 import 'package:egitim_takip/services/ags_icerik.dart';
+import 'package:egitim_takip/services/kitapcik.dart';
 import 'package:egitim_takip/services/plan_motoru.dart';
 import 'package:egitim_takip/services/program_db.dart';
 import 'package:egitim_takip/services/seslendirme.dart' show okunus;
@@ -349,5 +350,37 @@ void main() {
     expect((o.cevaplar[3], o.cevaplar[4], o.sira, o.kalan), (2, null, 7, 600));
     expect(YarimDeneme.oku(y.toMap(), ic.denemeler.last.sorular), isNull);
     expect(YarimDeneme.oku(null, d.sorular), isNull);
+  });
+
+  group('Çıkmış soru kitapçığı', () {
+    test('liste', () {
+      expect({for (final k in osymKitapciklari) k.id}, hasLength(osymKitapciklari.length));
+      for (final k in osymKitapciklari) {
+        expect(k.adres, startsWith('https://dokuman.osym.gov.tr/'));
+        expect(k.adres, endsWith('.pdf'));
+        for (final b in k.bolumler) {
+          expect(osymTuru(k.sinav)!.test(b.test), isNotNull);
+        }
+      }
+    });
+
+    test('sonuç, kayıt ve soru sayısı', () {
+      final k = Kitapcik.kayittan(osymKitapciklari.firstWhere((k) => k.id == 'ales-2016-s'));
+      k.anahtar[0].setAll(0, [0, 1, 2, null]);
+      k.cevap[0].setAll(0, [0, 2, null, 3]);
+      k.anahtar[1][0] = 4;
+      k.cevap[1][0] = 4;
+      final s = k.testSonuclari();
+      expect(s.keys, ['sayisal']);
+      expect((s['sayisal']!.soru, s['sayisal']!.d, s['sayisal']!.y), (4, 2, 1));
+      k.soruSayisi(0, 42);
+      final y = Kitapcik.fromMap(jsonDecode(jsonEncode(k.toMap())))!;
+      expect(y.toMap(), k.toMap());
+      expect(y.cevap[0], hasLength(42));
+      expect(y.cevap[0].take(4), [0, 2, null, 3]);
+      expect(Kitapcik.fromMap({'id': 'x'}), isNull);
+      expect(KitapcikDepo.pdfMi('%PDF-1.4'.codeUnits), isTrue);
+      expect(KitapcikDepo.pdfMi('<html>'.codeUnits), isFalse);
+    });
   });
 }
