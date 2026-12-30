@@ -294,11 +294,12 @@ def yerlestir(r, d, cc):
     return [str(x) for x in k[:alt] + b[:4 - alt]]
 
 
-def uret(konu, adet=8):
+def uret(konu, adet=8, kaynak=None):
+    kaynak = kaynak or URETECLER
     r = random.Random(konu); out, gor = [], set()
     for _ in range(4000):
         if len(out) == adet: break
-        x = URETECLER[konu](r)
+        x = kaynak[konu](r)
         if not x or not x[2]: continue
         s, d, c, a = x
         cc = []

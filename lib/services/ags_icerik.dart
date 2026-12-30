@@ -130,6 +130,13 @@ class HazirDeneme {
   final String sinav; // ALES | KPSS | AOF
   final String ad;
   final List<AgsSoru> sorular;
+
+  /// Gerçek sınavın soru başına düşen süresiyle (dakika); AÖF testleri süresizdir.
+  int get dakika => switch (sinav) {
+        'ALES' => (sorular.length * 150 / 100).round(),
+        'KPSS' => (sorular.length * 130 / 120).round(),
+        _ => 0,
+      };
 }
 
 class AgsIcerik {

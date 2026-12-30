@@ -10,6 +10,7 @@ import 'package:egitim_takip/services/plan_motoru.dart';
 import 'package:egitim_takip/services/program_db.dart';
 import 'package:egitim_takip/services/seslendirme.dart' show okunus;
 import 'package:egitim_takip/calisma_durumu.dart';
+import 'package:egitim_takip/screens/modules/ags_tab.dart' show YarimDeneme;
 import 'package:egitim_takip/widgets/common.dart' show DersAyari;
 import 'package:egitim_takip/widgets/kitap_bulucu.dart' show hazirListeKapsami;
 import 'package:egitim_takip/services/takip_dersleri.dart';
@@ -334,5 +335,19 @@ void main() {
       expect(okunus('1/2 + 1/3'), '1 bölü 2 artı 1 bölü 3');
       expect(okunus('23 Temmuz - 7 Ağustos'), '23 Temmuz - 7 Ağustos');
     });
+  });
+
+  test('Yarım kalan deneme', () {
+    final ic = AgsIcerik.oku(
+        jsonDecode(File('assets/hazirlik_icerik.json').readAsStringSync()) as Map);
+    final d = ic.denemeler.firstWhere((d) => d.sinav == 'ALES');
+    expect(d.sorular, hasLength(100));
+    expect(d.dakika, 150);
+    final c = List<int?>.filled(100, null)..[3] = 2;
+    final y = YarimDeneme(c, 7, 600, YarimDeneme.anahtarOf(d.sorular));
+    final o = YarimDeneme.oku(y.toMap(), d.sorular)!;
+    expect((o.cevaplar[3], o.cevaplar[4], o.sira, o.kalan), (2, null, 7, 600));
+    expect(YarimDeneme.oku(y.toMap(), ic.denemeler.last.sorular), isNull);
+    expect(YarimDeneme.oku(null, d.sorular), isNull);
   });
 }

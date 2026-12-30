@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -414,10 +416,20 @@ class CozumEkrani extends StatefulWidget {
     required this.pratik,
     this.kaydet,
     this.bolen = 4,
+    this.dakika = 0,
+    this.yarim,
+    this.araVer,
     this.kayitMesaji = 'Sonuç ÖSYM Sınavları sekmesine kaydedildi',
   });
 
   final int bolen;
+
+  /// Deneme süresi (0: süresiz).
+  final int dakika;
+
+  /// Yarım bırakılmış denemenin kaydı ve ara verince yazan işlev.
+  final YarimDeneme? yarim;
+  final Future<void> Function(YarimDeneme y)? araVer;
   final String kayitMesaji;
   final String baslik;
   final List<AgsSoru> sorular;
@@ -429,8 +441,131 @@ class CozumEkrani extends StatefulWidget {
   State<CozumEkrani> createState() => _CozumEkraniState();
 }
 
-class _CozumEkraniState extends State<CozumEkrani> {
-  late final List<int?> _cevap = List.filled(widget.sorular.length, null);
+/// Yarım kalan denemenin durumu.
+class YarimDeneme {
+  const YarimDeneme(this.cevaplar, this.sira, this.kalan, this.anahtar);
+  final List<int?> cevaplar;
+  final int sira;
+  final int kalan; // saniye
+  final String anahtar;
+
+  /// Güncellemede sorular değişmişse eski kayıt kullanılmaz.
+  static String anahtarOf(List<AgsSoru> s) =>
+      '${s.length}|${s.first.id}|${s[s.length ~/ 2].id}|${s.last.id}';
+
+  Map<String, dynamic> toMap() =>
+      {'c': [for (final c in cevaplar) c ?? -1], 'i': sira, 's': kalan, 'k': anahtar};
+
+  static YarimDeneme? oku(Object? m, List<AgsSoru> sorular) {
+    if (m is! Map || sorular.isEmpty || m['k'] != anahtarOf(sorular)) return null;
+    final c = m['c'];
+    if (c is! List || c.length != sorular.length) return null;
+    return YarimDeneme(
+      [for (final x in c) x is num && x >= 0 && x < 5 ? x.toInt() : null],
+      m['i'] is num ? (m['i'] as num).toInt().clamp(0, sorular.length - 1) : 0,
+      m['s'] is num ? (m['s'] as num).toInt() : 0,
+      m['k'] as String,
+    );
+  }
+}
+
+class _CozumEkraniState extends State<CozumEkrani> with WidgetsBindingObserver {
+  late final List<int?> _cevap = widget.yarim == null
+      ? List.filled(widget.sorular.length, null)
+      : [...widget.yarim!.cevaplar];
+  late final ValueNotifier<int> _kalan =
+      ValueNotifier(widget.yarim?.kalan ?? widget.dakika * 60);
+  Timer? _sayac;
+
+  @override
+  void initState() {
+    super.initState();
+    _i = widget.yarim?.sira ?? 0;
+    WidgetsBinding.instance.addObserver(this);
+    _sayacBasla();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _sayac?.cancel();
+    _kalan.dispose();
+    super.dispose();
+  }
+
+  void _sayacBasla() {
+    _sayac?.cancel();
+    if (widget.dakika == 0 || _bitti || _kalan.value <= 0) return;
+    _sayac = Timer.periodic(const Duration(seconds: 1), (t) {
+      _kalan.value--;
+      if (_kalan.value <= 0) {
+        t.cancel();
+        _sureDoldu();
+      }
+    });
+  }
+
+  Future<void> _sureDoldu() async {
+    if (!mounted) return;
+    final ok = await confirm(context,
+        title: 'Süre doldu',
+        message: 'Deneme şimdi bitirilsin mi? Vazgeçersen süresiz sürdürebilirsin.',
+        ok: 'Bitir');
+    if (ok && mounted) await _bitir(sor: false);
+  }
+
+  /// Uygulama arka plana geçince süre durur, cevaplar kaydedilir.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      _sayac?.cancel();
+      if (!_bitti && _cevap.any((c) => c != null)) {
+        _araVer().catchError((_) {});
+      }
+    } else if (state == AppLifecycleState.resumed) {
+      _sayacBasla();
+    }
+  }
+
+  Future<void> _araVer() async => widget.araVer?.call(YarimDeneme(
+      [..._cevap], _i, _kalan.value, YarimDeneme.anahtarOf(widget.sorular)));
+
+  Future<void> _soruListesi() async {
+    final cs = Theme.of(context).colorScheme;
+    final s = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: SizedBox(
+          height: MediaQuery.sizeOf(ctx).height * 0.6,
+          child: GridView.count(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            crossAxisCount: 6,
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            children: [
+              for (var k = 0; k < widget.sorular.length; k++)
+                InkWell(
+                  onTap: () => Navigator.pop(ctx, k),
+                  child: Container(
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: _cevap[k] == null ? null : cs.primaryContainer,
+                      border: Border.all(color: k == _i ? cs.primary : cs.outlineVariant, width: k == _i ? 2 : 1),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text('${k + 1}'),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (s != null && mounted) setState(() => _i = s);
+  }
+
   late final List<bool> _kontrol = List.filled(widget.sorular.length, false);
   int _i = 0;
   bool _bitti = false;
@@ -439,12 +574,13 @@ class _CozumEkraniState extends State<CozumEkrani> {
   AgsSoru get _s => widget.sorular[_i];
   bool get _goster => widget.pratik && _kontrol[_i];
 
-  Future<void> _bitir() async {
+  Future<void> _bitir({bool sor = true}) async {
     final bos = _cevap.where((c) => c == null).length;
-    if (!widget.pratik && bos > 0) {
+    if (sor && !widget.pratik && bos > 0) {
       final ok = await confirm(context, title: 'Denemeyi bitir', message: '$bos soru boş. Denemeyi bitirmek istiyor musun?', ok: 'Bitir');
-      if (!ok) return;
+      if (!ok || !mounted) return;
     }
+    _sayac?.cancel();
     if (widget.kaydet != null) {
       setState(() => _kaydediliyor = true);
       await runSafe(context, () => widget.kaydet!(_cevap), success: widget.kayitMesaji);
@@ -465,6 +601,17 @@ class _CozumEkraniState extends State<CozumEkrani> {
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
         final nav = Navigator.of(context);
+        if (widget.araVer != null) {
+          if (await confirm(context,
+                  title: 'Ara ver',
+                  message: 'Cevapların ve kalan süren kaydedilir, sonra kaldığın yerden sürdürürsün.',
+                  ok: 'Kaydet ve çık') &&
+              context.mounted &&
+              await runSafe(context, _araVer)) {
+            nav.pop();
+          }
+          return;
+        }
         if (await confirm(context, title: 'Denemeden çık', message: 'Çıkarsan işaretlediğin cevaplar kaydedilmez. Çıkılsın mı?', ok: 'Çık', destructive: true)) {
           nav.pop();
         }
@@ -472,6 +619,24 @@ class _CozumEkraniState extends State<CozumEkrani> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(widget.baslik, overflow: TextOverflow.ellipsis),
+          actions: [
+            if (widget.dakika > 0)
+              Center(
+                child: ValueListenableBuilder<int>(
+                  valueListenable: _kalan,
+                  builder: (_, sn, __) => Text(
+                    sn <= 0 ? 'Süre doldu' : '${sn ~/ 60}:${(sn % 60).toString().padLeft(2, '0')}',
+                    style: TextStyle(
+                        fontWeight: FontWeight.w700, color: sn < 600 ? cs.error : null),
+                  ),
+                ),
+              ),
+            if (widget.sorular.length > 10)
+              IconButton(
+                  tooltip: 'Soru listesi',
+                  icon: const Icon(Icons.grid_view),
+                  onPressed: _soruListesi),
+          ],
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(4),
             child: LinearProgressIndicator(value: (_i + 1) / widget.sorular.length),

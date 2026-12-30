@@ -11,7 +11,7 @@ import '../../services/ags_icerik.dart';
 import '../../services/osym_db.dart';
 import '../../services/takip_db.dart';
 import '../../widgets/common.dart';
-import 'ags_tab.dart' show CozumEkrani, WebSayfa, dersIkonlari;
+import 'ags_tab.dart' show CozumEkrani, YarimDeneme, WebSayfa, dersIkonlari;
 import 'ders_calis.dart';
 
 const _kaynak = 'hazirlik';
@@ -66,6 +66,7 @@ class _HazirlikTabState extends State<HazirlikTab> {
     for (final p in hedefParcalari(widget.hedef)) p == 'ADL' ? 'AOF' : p,
   ];
   late final _durum = LiveValue(TakipDb.calisma(sid));
+  late final _yarimlar = LiveValue(TakipDb.yarimDenemeler(sid));
   late String _sinav = _ilkSinav();
   AgsIcerik? _icerik;
   String? _hata;
@@ -94,6 +95,7 @@ class _HazirlikTabState extends State<HazirlikTab> {
     _sonuclar.dispose();
     _girisler.dispose();
     _durum.dispose();
+    _yarimlar.dispose();
     super.dispose();
   }
 
@@ -217,8 +219,17 @@ class _HazirlikTabState extends State<HazirlikTab> {
         ),
       ));
 
-  void _denemeAc(HazirDeneme d, AgsIcerik ic) {
+  YarimDeneme? _yarim(HazirDeneme d) =>
+      YarimDeneme.oku(_yarimlar.value?[d.id], d.sorular);
+
+  Future<void> _yarimYaz(HazirDeneme d, YarimDeneme? y) => TakipDb.yarimDenemeKaydet(
+      sid, widget.me, {...?_yarimlar.value}..[d.id] = y?.toMap()
+        ..removeWhere((_, v) => v == null));
+
+  Future<void> _denemeAc(HazirDeneme d, AgsIcerik ic) async {
     final aof = d.sinav == 'AOF';
+    final yarim = _yarim(d);
+    if (!mounted) return;
     Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => CozumEkrani(
         baslik: d.ad,
@@ -226,6 +237,9 @@ class _HazirlikTabState extends State<HazirlikTab> {
         icerik: ic,
         pratik: false,
         bolen: aof ? 0 : 4,
+        dakika: d.dakika,
+        yarim: yarim,
+        araVer: (y) => _yarimYaz(d, y),
         kayitMesaji: aof
             ? 'Sonuç Soru Takibi\'ne kaydedildi'
             : 'Sonuç ÖSYM Sınavları sekmesine kaydedildi',
@@ -233,6 +247,7 @@ class _HazirlikTabState extends State<HazirlikTab> {
           await _kaydet(d, c, ic);
           await cozumKaydet(
               sid, widget.me, _durum.value ?? const CalismaDurumu(), d.sorular, c);
+          if (_yarimlar.value?.containsKey(d.id) ?? false) await _yarimYaz(d, null);
         },
       ),
     ));
@@ -246,7 +261,7 @@ class _HazirlikTabState extends State<HazirlikTab> {
     final aof = _sinav == 'AOF';
     final dersler = ic.dersler.where((d) => d.sinav == _sinav).toList();
     return ListenableBuilder(
-      listenable: Listenable.merge([_sonuclar, _girisler, _durum]),
+      listenable: Listenable.merge([_sonuclar, _girisler, _durum, _yarimlar]),
       builder: (context, _) {
         final durum = _durum.value ?? const CalismaDurumu();
         final siradaki = _siradaki(ic, dersler, durum.okunan);
@@ -302,6 +317,8 @@ class _HazirlikTabState extends State<HazirlikTab> {
                     color: _sonuc(d) == null ? null : Colors.green),
                 title: Text(d.ad, style: const TextStyle(fontWeight: FontWeight.w700)),
                 subtitle: Text('${d.sorular.length} soru'
+                    '${d.dakika > 0 ? ' • ${d.dakika} dk' : ''}'
+                    '${_yarim(d) == null ? '' : ' • yarım kaldı, sürdür'}'
                     '${_sonuc(d) == null ? '' : ' • ${_sonuc(d)}'}'),
                 trailing: const Icon(Icons.play_arrow),
                 onTap: () => _denemeAc(d, ic),
@@ -330,7 +347,7 @@ class _HazirlikTabState extends State<HazirlikTab> {
                       'geçmedi. Sınavda eKampüs\'teki güncel ders kitabından sorumlusun; sınavdan '
                       'önce oradaki ünite özetleri ve çıkmış sorularla karşılaştır.'
                   : 'Anlatım ve sorular özgündür, ÖSYM\'ye ait değildir ve bir uzman denetiminden '
-                      'geçmedi. Denemeler gerçek sınavdan kısadır. '
+                      'geçmedi. KPSS denemesinde güncel bilgi sorusu yoktur. '
                       'ÖSYM son yıllarda soruların yalnız bir bölümünü yayımlıyor. '
                       'Hatalı gördüğün soruyu bildir.',
               style: Theme.of(context).textTheme.bodySmall,

@@ -1,0 +1,149 @@
+@ ales-sozel,kpss-turkce ; Türkçe: Sözcükte Anlam
++
+## ALES'te nasıl gelir?
+Doğrudan "gerçek anlam" sorulmaz; bir sözün cümleye kattığı anlam ya da altı çizili sözle anlatılmak istenen sorulur.
+## Sözle anlatılmak istenen
+Benzetmeyi düz dile çevir. "Kalemini kimseye kiralamadı" sözünde kalem yazarlık, kiralamak çıkar için yazmaktır; anlatılan, bağımsız kalmaktır.
+Seçeneklerde iki doğru görünürse benzetmenin her parçasını karşılayanı seç.
+## İkili boşluklarda sözcük seçimi
+Sözcüklerin yanına gelebildiği sözleri düşün: umut beslenir, karar alınır, ilgi uyandırılır, önlem alınır, ortam hazırlanır. Uymayan eşleşme seçeneği eler.
+## Yakın sözcük tuzağı
+"Etkin" işleyen, "etken" etkileyen, "etkili" sonuç verendir. "Öğretim" bilgi verme, "öğrenim" bilgi alma, "eğitim" bütün gelişmedir. "Yakın" ile "yatkın", "ayrım" ile "ayrıntı", "olanak" ile "olasılık" karıştırılır.
+? "Usta yönetmen bu filmde sesini yükseltmeden konuşuyor." cümlesindeki "sesini yükseltmeden konuşmak" sözüyle anlatılmak istenen hangisidir? | Anlatacaklarını abartıya kaçmadan sunmak | Filmi sessiz çekmek | Oyuncuları serbest bırakmak | Eleştirilere yanıt vermemek | Kısa film yapmak | Yüksek ses abartıyı, yükseltmemek ölçülülüğü karşılar.
+? "Bu kararın alınmasında kuraklık ---- oldu; yeni sulama yöntemi ise verimi artırmada ---- bulundu." cümlesindeki boşluklara sırasıyla hangileri getirilmelidir? | etken - etkili | etkili - etken | etkin - etken | olanak - olasılık | ayrım - etkin | Sonuca yol açan şey etkendir, sonuç veren yöntem etkilidir.
+? "Yazar, gençlik kitaplarında kalemini sivriltmiş, son romanında ise ustalığını göstermiş." cümlesindeki "kalemini sivriltmek" sözüyle anlatılmak istenen hangisidir? | Yazarlık becerisini geliştirmek | Sert eleştiriler yazmak | Yazmaya ara vermek | Konu değiştirmek | Çok kitap satmak | Karşısında "ustalığını göstermiş" sözü var; öncesi hazırlanma, gelişme dönemidir.
+
+@ ales-sozel,kpss-turkce ; Türkçe: Cümlede Anlam
++
+## Kesin yargı sorusunda üç eleme
+- Cümlede olmayan bir kişi, zaman ya da neden ekleyen seçeneği ele.
+- "Yalnız, hepsi, hiçbir, en" sözlerini cümlede ara; yoksa ele.
+- Kalanı olumsuz yapıp cümleyle çelişiyor mu diye sına. Çelişiyorsa kesin yargıdır.
+> "Bu yılki ürün, geçen yılkinin yarısı bile değil." Buradan geçen yıl daha çok ürün alındığı kesin çıkar. Kuraklık olduğu çıkmaz.
+## Sayı ve ilk-son sözleri
+"İkinci kitabı da ilgi gördü" cümlesi, ilkinin de ilgi gördüğünü söyler. "İlk kez denendi" daha önce denenmediğini kesinleştirir.
+## Cümle birleştirme
+İki cümle verilip tek cümlede birleşmiş hâli sorulursa her iki cümledeki bütün bilgileri say. Birleşik cümlede bir bilgi eksik ya da neden-sonuç eklenmişse yanlıştır.
+## Anlamca çelişen iki cümle
+Aynı konuda biri olumlu öteki olumsuz yargı veren çifti ara. Konusu farklı iki cümle çelişmez.
+? "Yarışmaya bu yıl da en çok Konya'dan katılım oldu." cümlesinden kesin olarak çıkarılabilecek yargı hangisidir? | Önceki yıl ya da yıllarda da en çok katılım Konya'dan olmuştur. | Yarışmayı Konyalı biri kazanmıştır. | Yarışma Konya'da yapılmıştır. | Yarışmaya yalnız Konya'dan katılım olmuştur. | Gelecek yıl katılım artacaktır. | "Da" bağlacı, aynı durumun daha önce de yaşandığını gösterir.
+? (I) Köprü iki yılda tamamlandı. (II) Yapımında yerel taş kullanıldı.\nBu iki cümlenin anlam değişmeden birleştirilmiş biçimi hangisidir? | Yerel taş kullanılarak yapılan köprü iki yılda tamamlandı. | Yerel taş kullanıldığı için köprü iki yılda tamamlandı. | Köprü iki yılda tamamlanmasa da yerel taş kullanıldı. | Köprünün yapımında iki yıl yalnız yerel taş arandı. | İki yılda tamamlansın diye yerel taş kullanıldı. | Öteki seçenekler neden, amaç ya da karşıtlık ekler; asıl cümlelerde bunlar yoktur.
+? "Yeni baskıda kitabın dili de sadeleştirilmiş." cümlesiyle ilgili hangisi kesin olarak söylenebilir? | Yeni baskıda dilden başka değişiklik de yapılmıştır. | Kitabın önceki dili anlaşılmazdı. | Kitap ilk kez basılmıştır. | Yazar değişikliğe karşı çıkmıştır. | Kitabın satışı artmıştır. | "Dili de" sözü, başka bir şeyin de değiştirildiğini bildirir.
+
+@ ales-sozel ; Türkçe: Cümle Tamamlama
++
+## Uzun cümlede boşluk
+Cümleyi yüklemden geriye oku. Boşluk yüklemden önceyse çoğunlukla neden, amaç ya da koşul ister.
+## Noktalı virgülün iki yanı
+Noktalı virgülden sonrası ya öncekini açıklar ya karşıtını söyler. Arada bağlaç yoksa açıklama beklenir.
+## Örnekle pekiştirme
+> "Buluş çoğu zaman rastlantı gibi görünür; oysa ----." "Oysa" karşıtlık ister: "o rastlantıyı fark edecek göz, yılların emeğiyle oluşur" uygun olur. "Birçok buluş rastlantıyla yapılmıştır" ise aynı yönde olduğundan uymaz.
+## Kişi ve zaman uyumu
+Boşluktaki söz, cümlenin öznesiyle ve zamanıyla uyuşmalıdır. Geçmişten söz eden cümleye gelecek zamanlı tümce uymaz.
+## Son denetim
+Doğru sandığını yerine koy, cümleyi içinden yüksek sesle okuyormuş gibi geçir. Takıldığın yer, uyumsuzluğun yeridir.
+? "Gözlem, bilimin ilk adımıdır; ancak ----." cümlesi hangisiyle tamamlanmalıdır? | gözlemi anlamlı kılan, doğru sorulan sorudur | her bilim gözlemle başlar | gözlem yapmadan bilim olmaz | bilim insanı iyi bir gözlemcidir | gözlem çok eski bir yöntemdir | "Ancak" bir sınırlama ister; ötekiler ilk yargıyı yineler.
+? "Kentler büyüdükçe insanlar birbirine yaklaşıyor gibi görünse de ----." cümlesi hangisiyle tamamlanmalıdır? | aslında aralarındaki uzaklık artıyor | binalar daha sık yapılıyor | nüfus her yıl çoğalıyor | herkes birbirini tanıyor | komşuluk giderek güçleniyor | "Görünse de" kalıbı, görünenin tersini bekletir.
+? "Araştırmacılar önce ---- topluyor, sonra bunlardan ---- çıkarıyor." cümlesindeki boşluklara sırasıyla hangileri getirilmelidir? | veri - sonuç | sonuç - veri | kuram - gözlem | yorum - veri | yanıt - soru | Toplanan veridir, veriden çıkarılan sonuçtur.
+? "---- bir yapıtın değerini belirleyen satış sayısı değildir; nice çok satan kitap birkaç yılda unutulmuştur." cümlesinin başına hangisi getirilmelidir? | Kuşkusuz | Oysa | Bu yüzden | Üstelik | Örneğin | Kesinlik bildiren bir giriş gerekir; öteki sözler önceki bir cümleye bağlanır.
+? "Dağ köylerinde kış uzun sürdüğü için ----, bu da kilim ve oymacılık gibi el sanatlarının gelişmesine yol açmıştır." cümlesindeki boşluğa hangisi getirilmelidir? | halk uzun süre evde kalmış | yollar her yıl onarılmış | tarım alanları genişlemiş | yaz aylarında göç artmış | turizm önem kazanmış | Evde geçen boş zaman, el sanatlarının nedeni olarak gösteriliyor.
+
+@ ales-sozel ; Türkçe: Anlatım Akışı ve Cümle Sıralama
++
+## Yer değiştirme sorusu
+"Anlam bütünlüğünün sağlanması için hangi iki cümle yer değiştirmelidir?" denince önce giriş cümlesine bak. Birinci cümle "bu, böyle, ama" ile başlıyorsa yeri yanlıştır.
+## Cümle ekleme sorusu
+Verilen cümlede bir işaret sözü varsa onun gösterdiği şeyi parçada bul; cümle hemen onun arkasına gelir.
+> "Bu sabır, sonunda karşılığını bulur." cümlesi, sabırlı bir bekleyişi anlatan cümleden sonra gelmelidir.
+## Genelden özele akış
+- Tanıtma: konu ortaya konur.
+- Açma: neden, nasıl anlatılır.
+- Örnek: somut durum verilir.
+- Bağlama: sonuç ya da değerlendirme.
+Cümlelere bu dört etiketi verince sıra kendiliğinden çıkar.
+## Zaman kazandıran yol
+Beş cümleyi baştan dizmeye çalışma. Kesin bildiğin bir ikiliyi (ad ve onun zamiri) bul, seçeneklerde bu ikiliyi yan yana vermeyenleri ele.
+? I. Oysa bu lekeler, taşın içindeki demirin havayla birleşmesinden oluşur.\nII. Ülkenin doğusundaki kayalıklarda kızıl lekeler görülür.\nIII. Bugün bölgeye gelenlere rehberler iki açıklamayı da anlatır.\nIV. Yöre halkı bunları eski bir savaşın izi sayar.\nNumaralı cümleler anlamlı bir bütün oluşturacak biçimde nasıl sıralanmalıdır? | II - IV - I - III | II - I - IV - III | IV - II - I - III | III - II - IV - I | I - II - III - IV | II lekeleri tanıtır, IV "bunları" der, I halkın görüşüne karşı çıkar, III ikisini bağlar.
+? (I) Seramik, insanın en eski uğraşlarındandır. (II) Önce çamur yoğrulur, içindeki hava alınır. (III) Biçim verilen parça gölgede kurutulur. (IV) Fırında pişince suya dayanıklı olur. (V) Müzelerdeki en eski kaplar on bin yıldan yaşlıdır.\nBu parçadaki cümlelerden hangisi anlatım akışına göre birinci cümleden hemen sonra gelmelidir? | V | II | III | IV | Hiçbiri | V. cümle "en eski" yargısını destekler; II, III, IV yapım aşamalarıdır. !sira
+? "Bu alışkanlık, zamanla bir geleneğe dönüştü." cümlesi aşağıdaki cümlelerden hangisinin ardına getirilirse anlam bütünlüğü sağlanır? | Köyün gençleri her baharda çeşmenin başına bir ağaç dikmeye başladı. | Köyün çeşmesi yüz yıl önce yapılmıştır. | Köyde en çok ceviz ağacı vardır. | Baharda yağmurlar artar. | Gençlerin çoğu kentte çalışır. | "Bu alışkanlık" sözü, yinelenen bir davranışı gösterir.
+? (I) Ama yalnız hızlı koşmak yetmez. (II) Maraton, dayanıklılık isteyen bir yarıştır. (III) Koşucu, gücünü kırk iki kilometreye bölmeyi bilmelidir. (IV) Bunu başaramayanlar son kilometrelerde durur.\nBu parçanın anlamlı olması için hangi iki cümle yer değiştirmelidir? | I ve II | I ve III | II ve III | II ve IV | III ve IV | "Ama" ile başlayan cümle girişte olamaz; konuyu II. cümle tanıtır. !sira
+
+@ ales-sozel ; Türkçe: Paragrafta Ana Düşünce
++
+## Parçayı üç sözcüğe indir
+Okuduktan sonra parçayı üç sözcükle özetle: "sabır, ustalık, zaman" gibi. Ana düşünce bu üçünü birden içeren seçenektir. Birini dışarıda bırakan, yardımcı düşüncedir.
+## Karşıtlıkla kurulan paragraf
+"Kimileri ... der. Oysa ..." kalıbında yazarın görüşü "oysa"dan sonradır. İlk görüşü yazarın sanmak sık yapılan hatadır.
+## Sorulu paragraf
+Yazar bir soru sorup yanıtlıyorsa ana düşünce yanıttır.
+## Örnekli paragraf
+Örnek ne kadar ilginç olursa olsun ana düşünce değildir. Örneğin niçin verildiğini sor.
+## Başlık ve konu
+Konu iki üç sözcüktür: "kitap okumanın süresi". Ana düşünce yargı bildiren bir cümledir: "Az ama düzenli okumak, uzun aralıklı okumaktan yararlıdır."
+> "Büyük ağaçlar gölge verir ama altında ot bitmez. Güçlü ustaların yanında yetişenler de çoğu kez onların gölgesinde kalır." Örnek ağaç, anlatılmak istenen ise güçlü bir ustanın çırağın özgünleşmesini zorlaştırmasıdır.
+? "Haritalar yalnız yolu göstermez. Hangi köyün adının yazıldığı, hangisinin atlandığı, çizenin neyi önemsediğini de söyler. Eski bir haritaya bakmak, biraz da onu yapanın gözünden bakmaktır."\nBu parçanın ana düşüncesi hangisidir? | Haritalar, hazırlayanların bakış açısını da yansıtır. | Eski haritalar yanlışlarla doludur. | Harita çizmek zor bir iştir. | Köylerin adları zamanla değişir. | Yol bulmak için harita gerekir. | Son cümle ve "çizenin neyi önemsediğini" sözü bunu verir.
+? "Kimileri çocuğun sıkılmasından korkar, her boş anını bir etkinlikle doldurur. Oysa sıkılan çocuk, oyuncağını kendi yapar; bir değneği at, bir kutuyu ev eder."\nBu parçada savunulan düşünce hangisidir? | Boş zaman, çocuğun yaratıcılığını besler. | Çocukların her anı planlanmalıdır. | Oyuncaklar çocuk için zararlıdır. | Çocuklar değnekle oynamamalıdır. | Sıkılmak çocuğun gelişimini durdurur. | Yazarın görüşü "oysa"dan sonradır.
+? "Bir roman kahramanını inandırıcı kılan, kusursuzluğu değildir. Duraksaması, yanılması, bazen kendinden utanmasıdır. Kusursuz kahramana hayran oluruz, ama onunla dertleşmeyiz."\nBu parçaya göre roman kahramanı nasıl inandırıcı olur? | İnsanca zayıflıklarıyla | Olağanüstü gücüyle | Okurun hayranlığıyla | Yazarın kendisine benzemesiyle | Az konuşmasıyla | Duraksama, yanılma ve utanma insanın kusurlarıdır.
+? "Çiftçi babam yağmura bakıp ekin zamanını söylerdi. Takvime bakmazdı, toprağı avcunda sıkardı. Ben üniversitede toprak bilimini okudum; hâlâ önce avucuma alır, sıkarım."\nBu parçada anlatılmak istenen hangisidir? | Deneyimle kazanılan bilgi, okulda öğrenilenle birlikte değerini korur. | Üniversite eğitimi gereksizdir. | Takvimler çiftçiyi yanıltır. | Toprak bilimi yeni bir alandır. | Yağmur tarımın tek koşuludur. | Son cümle, eğitimden sonra da deneyim bilgisinin sürdüğünü gösterir.
+? "Çeviri, bir evi taşıyıp başka bir kente kurmaya benzer. Duvarlar aynı kalsa da pencereden görünen değişir."\nBu parçada çeviriyle ilgili anlatılmak istenen hangisidir? | Yapıt korunsa da yeni dilde başka çağrışımlar kazanır. | Çeviri olanaksız bir iştir. | Çevirmen yapıtı baştan yazmalıdır. | Her yapıt yalnız bir kez çevrilmelidir. | Çeviri kitaplar daha az okunur. | Duvarlar yapıtın kendisi, pencereden görünen ise yeni dilin ve kültürün etkisidir.
+
+@ ales-sozel ; Türkçe: Paragrafta Yardımcı Düşünce
++
+## "Hangisi çıkarılamaz?" için düzen
+Seçenekleri A'dan E'ye değil, kolaydan zora sına. Parçada açıkça geçenleri hemen ele. Çoğunlukla iki seçenek kalır; o ikisi için parçaya dön.
+## Neden-sonucu ters çevirme
+Parça "Işık azaldığı için bitki boy atar" diyorsa "Bitki boy attığı için ışık azalır" yanlıştır. Seçenekte yönü denetle.
+## Genelleme tuzağı
+Parça "Bu bölgedeki köylerde" diyorsa "Bütün köylerde" diyen seçenek çıkarılamaz.
+## Yazarın tutumu
+Tutum sözcükleri: eleştirel, alaycı, özlemli, nesnel, kaygılı, öğütleyici. Tutumu eylemlerden değil, seçtiği sıfatlardan anla.
+> "O güzelim çeşmeler bir bir kurudu, yerlerine kimsenin durup bakmadığı beton duvarlar dikildi." "Güzelim" ve "kimsenin bakmadığı" sözleri özlem ve yakınmayı gösterir.
+? "Kent içindeki bostanlar hem taze sebze sağlar hem yazın çevresini serinletir. Komşuları bir araya getirir. Ne var ki arsa değeri arttıkça ilk gözden çıkarılan yer de bostanlar olur."\nBu parçadan kent bostanlarıyla ilgili aşağıdakilerin hangisi çıkarılamaz? | Kentteki sebze gereksiniminin tümünü karşıladıkları | Toplumsal bir işlev gördükleri | Isıyı düşürmeye katkı verdikleri | Yapılaşma baskısı altında oldukları | Besin ürettikleri | "Taze sebze sağlar" denmiştir, gereksinimin tümünü karşıladığı söylenmemiştir.
+? "Müzik öğretmenim nota öğretmeden önce bize bir ay boyunca yalnız dinlemeyi öğretti. Kuşu, yağmuru, uzaktaki kamyonu. 'Duymayan çalamaz' derdi."\nBu öğretmenin tutumunu en iyi hangisi anlatır? | Temel beceriyi öne alan | Kuralcı ve sert | Aceleci | İlgisiz | Ezbere dayalı öğreten | Çalmanın temeli olarak dinlemeyi öncelemiştir.
+? "Porselen, Çin'de yüzyıllarca gizli tutulan bir yöntemle üretildi. Avrupalılar onu uzun süre taklit etmeye çalıştı, ancak on sekizinci yüzyılın başında Meissen'de başardı. Bugün porselenin tıpta ve elektrikte de kullanıldığı görülüyor."\nBu parçada porselenle ilgili hangisine yer verilmemiştir? | Üretiminde kullanılan maddelere | İlk üretildiği ülkeye | Avrupa'da ne zaman üretilebildiğine | Yönteminin saklandığına | Günümüzdeki kullanım alanlarına | Hangi maddelerden yapıldığı söylenmemiştir.
+? "O eski sinema salonlarında film bitince ışıklar ağır ağır yanar, kimse hemen kalkmazdı. Şimdi jenerik akmadan salon boşalıyor."\nBu parçada yazarın tutumu hangisidir? | Özlemli | Alaycı | Umutlu | Tarafsız | Coşkulu | Eski ile yeni karşılaştırılmış, eskiye duyulan özlem sezdirilmiştir.
+
+@ ales-sozel ; Türkçe: Uzun Paragraf Soruları
++
+## Örnek üzerinde çalışma
+Şu metni düşün: "Kervansaraylar bir günlük yol aralığıyla yapılırdı. Yolcu, dinine ve zenginliğine bakılmadan üç gün ücretsiz ağırlanırdı. Hasta olan iyileşene dek kalırdı. Ticaret böylece güven kazandı; güven kazanan yol, kentleri büyüttü."
+- Ana düşünce: Kervansaraylar, sağladığı güvenle ticareti ve kentleri geliştirdi.
+- Ayrıntı: Süre üç gündür, hastalar için uzar.
+- Çıkarım: Yolcular arasında ayrım yapılmazdı.
+- Çıkarılamayan: Kervansarayların gelir kaynağı.
+Aynı metinden dört ayrı soru çıktı. Okurken her cümleye "bu hangi soruya yanıt olur" diye bakmak seni hazırlar.
+## Sözel mantıkla karışan metinler
+Bazen metinde bir sınıflama verilir: "A türü yalnız gece, B türü hem gece hem gündüz avlanır." Böyle yerde küçük bir tablo çiz.
+## Yorulmayı yönetme
+Uzun metinleri sınavın sonuna bırakma; dikkat azalır. İlk yarıda, on kısa soru çözdükten sonra bir uzun metin al.
+? "Kervansaraylar bir günlük yol aralığıyla yapılırdı. Yolcu, dinine ve zenginliğine bakılmadan üç gün ücretsiz ağırlanırdı. Ticaret böylece güven kazandı; güven kazanan yol, kentleri büyüttü."\nBu parçaya göre kentlerin büyümesindeki temel etken hangisidir? | Yollarda sağlanan güvenin ticareti canlandırması | Kervansarayların pahalı olması | Yolcuların kentlere yerleşmesi | Yolların kısalması | Nüfusun kendiliğinden artması | Metinde neden zinciri: konaklama, güven, ticaret, kentlerin büyümesi.
+? "Kervansaraylar bir günlük yol aralığıyla yapılırdı. Yolcu, dinine ve zenginliğine bakılmadan üç gün ücretsiz ağırlanırdı."\nBu parçadan aşağıdakilerin hangisi çıkarılamaz? | Kervansarayların giderlerinin nasıl karşılandığı | Konaklama için ücret alınmadığı | Yolcular arasında ayrım yapılmadığı | Konaklama süresinin sınırlı olduğu | Aralarındaki uzaklığın bir ölçüsü olduğu | Giderlerden söz edilmemiştir.
+? "Yapay ışık, gece uçan böcekleri şaşırtır. Aya göre yön bulan güve, lambanın çevresinde dönüp durur, sonunda yorgun düşer. Güve azalınca onunla beslenen yarasa, onun tozlaştırdığı çiçek de azalır. Bir lamba, görünmeyen bir zinciri koparabilir."\nBu parçadaki "görünmeyen zincir" sözüyle anlatılan hangisidir? | Canlılar arasındaki beslenme ve tozlaşma bağı | Lambaların elektrik bağlantısı | Güvelerin uçuş yolu | Ayın çekim gücü | Yarasaların sürüleri | Güve, yarasa ve çiçek birbirine bağlıdır; biri azalınca ötekiler etkilenir.
+? "Yapay ışık, gece uçan böcekleri şaşırtır. Aya göre yön bulan güve, lambanın çevresinde dönüp durur, sonunda yorgun düşer. Güve azalınca onunla beslenen yarasa, onun tozlaştırdığı çiçek de azalır."\nBu parçada düşünceyi geliştirmek için hangi yola başvurulmuştur? | Örnekleme | Tanık gösterme | Tanımlama | Sayısal verilerden yararlanma | Karşılaştırma | Yapay ışığın etkisi güve örneği üzerinden anlatılmıştır.
+
+@ ales-sozel,kpss-turkce ; Türkçe: Sözel Mantık
++
+## Baştan sona bir çözüm
+Beş kişi pazartesiden cumaya birer gün nöbet tutuyor: Ali, Berk, Can, Defne, Ece. Can çarşamba. Ali, Berk'ten hemen önceki gün. Ece cuma değil.
+- Çarşambayı Can'a yaz.
+- Ali-Berk bitişik: ya pazartesi-salı ya perşembe-cuma. İki tablo çiz.
+- Birinci tabloda Defne ile Ece'ye perşembe-cuma kalır; Ece cuma olamaz: Ece perşembe, Defne cuma.
+- İkinci tabloda pazartesi-salı kalır; Ece ile Defne iki biçimde yerleşir.
+Toplam üç olası dizilim vardır. "Kesinlikle doğru" sorularında üçüne birden, "olabilir" sorularında birine bakarsın.
+## Eşleştirme soruları
+Satırlara kişileri, sütunlara özellikleri yaz. Olanı artı, olmayanı eksi ile göster. Bir satırda tek boş hücre kalınca artı koy, sütununun geri kalanına eksi yaz.
+## Karşılaştırma soruları
+"A, B'den uzun; C, A'dan kısa" gibi bilgileri çizgi üzerinde sırala. C ile B arasındaki ilişki verilmemişse iki olasılık bırak.
+## Önermeler
+"Her P, Q'dur" doğruysa "Q olmayan P değildir" de doğrudur. "Her Q, P'dir" çıkarılamaz.
+## Süre
+İlk tabloyu kurmak iki dakika alabilir; buna değer. Ona bağlı üç dört soru yarımşar dakikada çözülür.
+? Beş kişi (K, L, M, N, P) bir sırada yan yana oturmaktadır.\n• K, soldan ikinci sıradadır.\n• M ile N yan yanadır.\n• P en sağda değildir.\nL en solda oturuyorsa en sağda kim olabilir? | M veya N | Yalnız M | Yalnız N | P | K | 3, 4, 5. yerler M, N, P'nindir. P sonda olamaz; ortada olursa M-N ayrılır. P üçüncü, M-N son iki yerdedir.
+? Aylin, Burak, Cenk ve Didem'in boylarıyla ilgili bilinenler:\n• Burak, Cenk'ten uzundur.\n• Didem, Aylin'den kısadır.\n• Cenk, Aylin'den uzundur.\nEn kısa kişi kimdir? | Didem | Aylin | Burak | Cenk | Belirlenemez | Burak > Cenk > Aylin > Didem.
+? Üç kutudan birinde altın vardır. Kutuların üzerinde şunlar yazılıdır:\n1. kutu: "Altın bu kutudadır."\n2. kutu: "Altın bu kutuda değildir."\n3. kutu: "Altın 1. kutuda değildir."\nYazılardan yalnız biri doğru olduğuna göre altın nerededir? | 2. kutuda | 1. kutuda | 3. kutuda | 1. veya 3. kutuda | Belirlenemez | Altın 1'de olsa 1 ve 2 doğru olur; 3'te olsa 2 ve 3 doğru olur. 2'de ise yalnız 3. yazı doğrudur.
+? "Bazı öğretmenler şairdir. Bütün şairler gözlemcidir." önermelerinden hangisi kesinlikle çıkar? | Bazı öğretmenler gözlemcidir. | Bütün öğretmenler gözlemcidir. | Bütün gözlemciler şairdir. | Hiçbir öğretmen gözlemci değildir. | Bütün şairler öğretmendir. | Şair olan öğretmenler gözlemcidir; hepsi için bir şey söylenemez.
+? Altı kişi (A, B, C, D, E, F) iki kişilik üç arabaya binecektir.\n• A ile B aynı arabadadır.\n• C ile D aynı arabada değildir.\n• E birinci arabadadır.\nC birinci arabada değilse E ile aynı arabada kim vardır? | D | A | B | C | F | A-B bir arabayı doldurur. C, D, E, F iki arabaya bölünür; C ile D ayrı. C, E'nin yanında olmadığına göre D, E ile; C, F ile biner.
+? Bir çiftçi dört tarlasına (1, 2, 3, 4) birer ürün ekecektir: buğday, arpa, mısır, nohut.\n• Mısır yalnız 1. ya da 2. tarlaya ekilebilir.\n• Arpa ile buğday yan yana tarlalarda olacaktır.\n• Nohut 4. tarlaya ekilecektir.\nTarlalar numara sırasıyla yan yana olduğuna göre mısır hangi tarlaya ekilmelidir? | 1 | 2 | 3 | 4 | 1 veya 2 | Nohut 4'te. Mısır 2'de olsa arpa ile buğday 1 ve 3'te kalır, yan yana olmaz. Mısır 1'dedir.
+? Üç kardeşin yaşları birbirinden farklı tam sayılardır. Yaşlarının çarpımı 24, toplamı 12'dir.\nEn büyük kardeş kaç yaşındadır? | 8 | 4 | 6 | 9 | 12 | Çarpımı 24 olan farklı üçlüler 1-2-12, 1-3-8, 1-4-6 ve 2-3-4. Toplamı 12 olan yalnız 1-3-8.
+? "Bahçeyi sulamadıysam çiçekler solmuştur. Çiçekler solmamıştır." önermelerinden hangisi çıkar? | Bahçeyi suladım. | Bahçeyi sulamadım. | Yağmur yağdı. | Çiçekler yarın solacak. | Hiçbir sonuç çıkmaz. | Sulamasaydım solardı; solmadığına göre sulamışım.
+? Altı katlı bir binada A, B, C, D, E ve F şirketleri birer kattadır.\n• A, B'nin iki kat üstündedir.\n• C en üst kattadır.\n• D, A'nın hemen üstündedir.\nB birinci katta ise E ve F hangi katlardadır? | 2 ve 5 | 2 ve 4 | 3 ve 5 | 4 ve 5 | 2 ve 3 | B 1, A 3, D 4, C 6. Boş katlar 2 ve 5'tir.

@@ -16,6 +16,7 @@ import adalet2  # noqa: E402
 import sayisal  # noqa: E402
 import sozel  # noqa: E402
 import uretec  # noqa: E402
+import uretec2  # noqa: E402
 
 ags = json.load(open(os.path.join(KOK, "assets/ags_icerik.json"), encoding="utf-8"))
 
@@ -126,7 +127,14 @@ def anlatim_oku():
         def bitir():
             if not hedefler:
                 return
-            if govde:
+            ek = govde[:1] == ["+"]  # var olan anlatıma eklenen ileri bölüm
+            if ek:
+                no = konu_anlatim[hedefler[0][0]][hedefler[0][1]]
+                assert hedefler[0][1] in no, hedefler
+                no = hedefler[0][1]
+                a = next(a for a in anlatimlar if a["id"] == no)
+                a["metin"] += "\n" + "\n".join(govde[1:]).strip()
+            elif govde:
                 no = hedefler[0][1]  # kalıcı kimlik: konunun adı
                 assert no not in [a["id"] for a in anlatimlar], no
                 ad = hedefler[0][1].split(": ")[-1]
@@ -147,9 +155,11 @@ def anlatim_oku():
                 for d, k in hedefler:
                     soru(d, k, m, sec, i, p[6])
                     sorular[-1]["anlatim"] = no
-            uretilen = govde and uretec.URETECLER.get(hedefler[0][1])
+            uretilen = govde and not ek and uretec.URETECLER.get(hedefler[0][1])
             if uretilen:
-                for m, dogru, diger, acik in uretec.uret(hedefler[0][1]):
+                kk = hedefler[0][1]
+                for m, dogru, diger, acik in uretec.uret(kk) + uretec.uret(
+                        kk, uretec2.ADET2.get(kk, 8), uretec2.URETECLER2):
                     sec, i = secenek(dogru, diger, m)
                     for d, k in hedefler:
                         soru(d, k, m, sec, i, acik)
@@ -212,7 +222,7 @@ def deneme_uret(sinav, ad, adet, dagilim):
                           "sinav": sinav, "ad": f"{ad} {n + 1}" if adet > 1 else ad, "sorular": ids})
 
 
-deneme_uret("ALES", "ALES denemesi", 2, {"ales-sayisal": 50, "ales-sozel": 30})
+deneme_uret("ALES", "ALES denemesi", 2, {"ales-sayisal": 50, "ales-sozel": 50})
 deneme_uret("KPSS", "KPSS GY-GK denemesi", 2, {
     "kpss-turkce": 30, "kpss-matematik": 30, "kpss-tarih": 26, "kpss-cografya": 18, "kpss-vatandaslik": 9})
 for d in dersler:

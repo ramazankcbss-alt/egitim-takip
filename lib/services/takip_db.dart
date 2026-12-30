@@ -327,6 +327,17 @@ class TakipDb {
   static Future<void> calismaKaydet(String sid, AppUser me, CalismaDurumu d) =>
       _ayarYaz(_ayar(sid, 'dersCalis'), me, d.toMap());
 
+  // ---- Yarım kalan denemeler: deneme kimliği -> {c: cevaplar, i: soru, s: kalan sn, k: anahtar}
+  static Stream<Map<String, dynamic>> yarimDenemeler(String sid) =>
+      _ayar(sid, 'yarimDenemeler').snapshots().map((d) {
+        final m = d.data()?['denemeler'];
+        return m is Map ? Map<String, dynamic>.from(m) : <String, dynamic>{};
+      });
+
+  static Future<void> yarimDenemeKaydet(
+          String sid, AppUser me, Map<String, dynamic> hepsi) =>
+      _ayarYaz(_ayar(sid, 'yarimDenemeler'), me, {'denemeler': hepsi});
+
   // ---- SMS aktarımı: işlenen mesajlar ----
   static Future<Set<String>> smsIslenenler(String sid) async {
     final d = await _ayar(sid, 'smsAktarim').get();

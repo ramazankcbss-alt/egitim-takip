@@ -1,0 +1,421 @@
+@ ales-sayisal,kpss-matematik ; Matematik: Temel Kavramlar
++
+## Soru tipi: çarpımları verilen sayılar
+x · y = 24 ve y · z = 30 verilip toplamın en küçüğü sorulursa ortak harfe bak. y, hem 24'ü hem 30'u bölmelidir: 1, 2, 3, 6. y büyüdükçe ötekiler küçülür.
+> y = 6 alınırsa x = 4, z = 5, toplam 15 olur. y = 1 alınırsa 24 + 1 + 30 = 55 en büyük toplamdır.
+## Soru tipi: tek mi, çift mi?
+Harflere küçük sayılar ver. "a tek, b çift" ise a = 1, b = 2 koy, seçenekleri hesapla. İki farklı deneme yeterlidir. a × b + a ifadesinde a = 1, b = 2 için 3 çıkar; tektir.
+## Soru tipi: ardışık sayılar
+İlk terim yerine ortancayı bilinmeyen seç. Üç ardışık tam sayıya n - 1, n, n + 1 dersen toplam 3n olur, hesap yarıya iner.
+## Sık yapılan hata
+"Pozitif tam sayı" ile "doğal sayı" farklıdır; doğal sayılara 0 da girer. "Farklı" denmemişse sayılar eşit olabilir.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Sayı Basamakları
++
+## Soru tipi: rakamlardan sayı yapma
+Verilen rakamlarla en büyük sayı büyükten küçüğe, en küçük sayı küçükten büyüğe dizilerek yazılır. Rakamlardan biri 0 ise en küçük sayının başına 0 konmaz, ikinci en küçük rakam konur.
+> 0, 3, 7 ile en küçük üç basamaklı sayı 307, en büyüğü 730'dur.
+## Soru tipi: araya rakam yazma
+AB sayısının sağına 5 yazılırsa yeni sayı 10 × AB + 5 olur. Soluna 5 yazılırsa 500 + AB olur.
+> Sağına 5 yazılınca 275 artan iki basamaklı sayı: 10x + 5 = x + 275, 9x = 270, x = 30.
+## Soru tipi: yanlış çarpma
+Çarpanlardan birinin onlar basamağındaki 7, 4 sanılmışsa çarpan 30 eksik alınmıştır. Sonuç, 30 ile öteki çarpanın çarpımı kadar eksik çıkar.
+> Eksiklik 720 ise öteki çarpan 720 / 30 = 24'tür.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Bölme ve Bölünebilme
++
+## Soru tipi: iki koşulu birden sağlama
+5A2B gibi sayılarda önce son rakama bağlı kuralı uygula: 5, 10, 2, 4. Böylece B belli olur. Sonra 3 ya da 9 kuralıyla A'yı bul.
+> 4A3B sayısı 45 ile bölünsün. B, 0 veya 5'tir. B = 0 iken 7 + A, 9'un katı: A = 2. B = 5 iken 12 + A, 9'un katı: A = 6. A değerlerinin toplamı 8'dir.
+## Soru tipi: bölmede en büyük, en küçük
+Kalan en çok bölenin bir eksiğidir. A sayısı 12'ye bölününce bölüm 7 ise A en az 84, en çok 84 + 11 = 95 olur.
+Kalan verilmişse bölen kalandan büyük olmalıdır. Kalan 8 ise bölen en az 9'dur.
+## Soru tipi: iç içe bölme
+A, B'ye bölününce bölüm 3, kalan 2 ise A = 3B + 2 yaz. B yerine de kendi ifadesini koy. İki satırlık yerine koyma çoğu soruyu bitirir.
+## Hızlı kontrol
+Büyük bir sayının 9'a bölümünden kalanı bulurken toplamı 9 eden rakamları at. 7281'de 7 + 2 ve 8 + 1 atılır, kalan 0'dır.
+
+@ ales-sayisal,kpss-matematik ; Matematik: EBOB-EKOK
++
+## Soru tipi: hep aynı kalan
+4, 6 ve 9 ile bölününce 2 kalanını veren sayı, EKOK'un katının 2 fazlasıdır. EKOK 36; sayılar 38, 74, 110 diye gider.
+## Soru tipi: kalanlar farklı ama eksik aynı
+5'e bölününce 3, 7'ye bölününce 5 kalan sayıya 2 eklenirse ikisine de bölünür. EKOK 35; sayı 35 - 2 = 33'tür.
+## Soru tipi: iki sayının çarpımı ve EBOB'u
+EBOB 6 ise sayılar 6a ve 6b'dir, a ile b aralarında asaldır.
+> Toplamları 48 ise a + b = 8. Aralarında asal çiftler (1, 7) ve (3, 5). Sayılar 6 ile 42 ya da 18 ile 30'dur.
+## Soru tipi: karolar ve kutular
+Dikdörtgen zemin, eş kare fayansla kesmeden kaplanacaksa kenar EBOB'dur, fayans sayısı alanların bölümüdür. Dikdörtgen fayanslardan kare yapılacaksa kenar EKOK'tur.
+> 6 × 9 cm fayanslardan en küçük kare 18 × 18 olur; 3 × 2 = 6 fayans gerekir.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Rasyonel Sayılar
++
+## Soru tipi: merdiven kesir
+En alttan başla, her adımda ters çevir. 2 + 1 / (1 + 1/3) için önce 1 + 1/3 = 4/3, tersi 3/4, sonuç 2 + 3/4 = 11/4.
+## Soru tipi: uzun çarpımlar
+(1 - 1/2) × (1 - 1/3) × (1 - 1/4) çarpımında parantezleri aç: 1/2 × 2/3 × 3/4. Çapraz sadeleşir, 1/4 kalır. Bu tipte hep ilk pay ve son payda kalır.
+## Soru tipi: art arda farklar
+1 / (2 × 3) = 1/2 - 1/3 olarak yazılabilir. 1/(1×2) + 1/(2×3) + 1/(3×4) toplamında ortadakiler gider, 1 - 1/4 = 3/4 kalır.
+## Soru tipi: arada kesir bulma
+1/3 ile 1/2 arasında kesir için paydaları büyüt: 8/24 ile 12/24 arası 9/24, 10/24, 11/24.
+## Hız
+Ondalık çarpmada virgülü unut, sonra basamak say. 0,4 × 0,03 için 4 × 3 = 12, üç basamak: 0,012.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Basit Eşitsizlikler
++
+## Soru tipi: tam sayılarda en büyük fark
+-3 < x < 5 ve -2 < y < 4 tam sayılar ise 2x - y'nin en büyüğü için x en büyük 4, y en küçük -1 alınır: 8 + 1 = 9. Tam sayılarda uçları değil, uca en yakın tam sayıları kullan.
+## Soru tipi: gerçek sayılarda en büyük tam sayı değeri
+Aynı koşullar gerçek sayı için verilirse 2x en çok 10'a, -y en çok 2'ye yaklaşır; 2x - y < 12. En büyük tam sayı değeri 11 olur.
+## Soru tipi: işaret bulma
+x × y < 0 ise zıt işaretlidirler. x² × y > 0 ise y pozitiftir, x için yalnız 0 olmadığı bilinir. x³ < 0 ise x negatiftir.
+> a × b > 0, b × c < 0, a > c ise a ile b aynı, c zıt işaretlidir. a, c'den büyük olduğundan a ve b pozitif, c negatiftir.
+## Soru tipi: 0 ile 1 arası
+0 < x < 1 ise x² < x < √x < 1/x. x = 1/4 koyarak denetle: 1/16, 1/4, 1/2, 4.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Mutlak Değer
++
+## Soru tipi: aralığı bilinen sadeleştirme
+2 < x < 5 için |x - 2| + |x - 5| ifadesinde birincinin içi pozitif, ikincinin içi negatiftir: x - 2 + 5 - x = 3.
+## Soru tipi: içinde bilinmeyen eşitlik
+|x - 3| = 2x ise iki durum: x - 3 = 2x, x = -3; ya da x - 3 = -2x, x = 1. Bulunanı denetle: x = -3 için sağ taraf -6 olur, mutlak değer negatif olamaz. Tek kök 1'dir.
+## Soru tipi: iki mutlak değer eşit
+|x - 1| = |x - 7| demek, x iki noktaya eşit uzaklıkta demektir; ortası 4'tür.
+## Soru tipi: tam sayı sayma
+3 < |x| ≤ 6 için pozitifler 4, 5, 6; negatifler -4, -5, -6. Toplam 6 tam sayı.
+## Kareköklü bağ
+√((x - 4)²) = |x - 4|. Kökten çıkınca mutlak değer koymayı unutmak, ALES'te en çok yanlış yaptıran noktadır.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Üslü Sayılar
++
+## Soru tipi: taban eşitleme
+8ˣ · 4^(x + 2) = 2⁹ için hepsini 2 tabanına çevir: 3x + 2x + 4 = 9, x = 1.
+## Soru tipi: harfle ifade etme
+2ˣ = a ise 8ˣ = (2ˣ)³ = a³, 2^(x + 3) = 8a, 4ˣ = a² olur.
+> 3ˣ = 5 ise 27ˣ + 3^(x + 1) = 125 + 15 = 140.
+## Soru tipi: ortak paranteze alma
+(3¹² - 3¹⁰) / (3¹¹ + 3¹⁰) için en küçük üssü dışarı al: 3¹⁰ × 8 / (3¹⁰ × 4) = 2.
+## Soru tipi: basamak sayısı
+2 ile 5'i eşleştir, 10 yap. 2⁷ × 5⁵ = 2² × 10⁵ = 400 000; 6 basamaklıdır.
+## Soru tipi: 1 yapan üsler
+aˣ = 1 için üç olasılık vardır: üs 0 (taban 0 değilken), taban 1, taban -1 ve üs çift. Üçünü de denemeden yanıtı işaretleme.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Köklü Sayılar
++
+## Soru tipi: toplamı ve farkı verilenler
+x = √5 + 2, y = √5 - 2 ise x × y = 5 - 4 = 1, x + y = 2√5. Kareler toplamı (2√5)² - 2 = 18. Tek tek kare almaktan hızlıdır.
+## Soru tipi: iç içe kök
+√(7 + 2√10) için çarpımı 10, toplamı 7 olan iki sayı ara: 5 ve 2. Sonuç √5 + √2'dir. Eksi olursa büyükten küçüğü çıkar.
+## Soru tipi: ondalık kök
+√0,09 = 0,3. √0,49 + √1,44 = 0,7 + 1,2 = 1,9. Basamak sayısı çift değilse sonuna 0 ekle: √0,4 = √0,40, bu 0,6'dan biraz büyüktür.
+## Soru tipi: tanım aralığı
+√(x - 3) + √(8 - x) bir gerçek sayı ise x, 3 ile 8 arasındadır (uçlar içinde). Tam sayı değerleri 6 tanedir.
+## Üsse çevirme
+√a = a^(1/2), küp kök a = a^(1/3). Çok katlı köklerde üsse çevirmek en güvenli yoldur.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Çarpanlara Ayırma
++
+## Soru tipi: x + 1/x ailesi
+x - 1/x = 3 ise kare al: x² - 2 + 1/x² = 9, toplam 11. İşaret eksiyse 2 eklenir, artıysa 2 çıkarılır.
+## Soru tipi: iki kare farkından değer
+a² - b² = 24 ve a - b = 4 ise a + b = 6. Toplanır: a = 5, b = 1.
+## Soru tipi: tam sayı çözümü
+x² - y² = 15 ve pozitif tam sayılar ise (x - y)(x + y) = 15. Çarpanlar 1 × 15 ya da 3 × 5. Birincisi x = 8, y = 7; ikincisi x = 4, y = 1.
+## Soru tipi: gruplama
+xy + 2x + 3y + 6 = x(y + 2) + 3(y + 2) = (x + 3)(y + 2).
+> xy + 2x + 3y = 9 verilirse iki yana 6 ekle: (x + 3)(y + 2) = 15. x ve y pozitifse 5 × 3; x = 2, y = 1.
+## Soru tipi: en küçük değer
+x² - 6x + 14 = (x - 3)² + 5. Kare en az 0 olduğundan ifadenin en küçüğü 5'tir.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Oran-Orantı
++
+## Soru tipi: üçlü oranı birleştirme
+a/b = 2/3 ve b/c = 4/5 ise ortak olan b'yi eşitle: 3 ile 4'ün katı 12. a = 8, b = 12, c = 15 olur.
+## Soru tipi: hem doğru hem ters
+"x, y ile doğru, z ile ters orantılıdır" ise x × z / y sabittir.
+> y = 6, z = 2 iken x = 9 ise sabit 3'tür. y = 8, z = 4 iken x × 4 / 8 = 3, x = 6.
+## Soru tipi: çarklar
+Birbirine değen çarklarda diş sayısı × tur sayısı eşittir. 24 dişli çark 5 tur atınca 40 dişli çark 3 tur atar.
+## Soru tipi: ortalamanın değişmesi
+Ortalaması 20 olan 8 sayıdan biri çıkınca ortalama 18 oluyorsa çıkan sayı 160 - 126 = 34'tür.
+## Soru tipi: işi büyüten bileşik orantı
+Kişi, gün, saat ve iş varsa: işler oranını kişi × gün × saat oranına eşitle. İş paya, emek paydaya yazılır ve iki durum eşitlenir.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Denklem Çözme
++
+## Soru tipi: toplayınca biten sistem
+3x + 2y = 19 ve 2x + 3y = 16 ise toplamak 5(x + y) = 35, çıkarmak x - y = 3 verir. İstenene hangisi daha yakınsa onu yap.
+## Soru tipi: üç bilinmeyen, iki denklem
+x + 2y + 3z = 14 ve 3x + 2y + z = 10 ise toplam 4(x + y + z) = 24. Tek tek bulunamaz ama toplam 6'dır.
+## Soru tipi: tam sayı çözümü
+3x + 5y = 31, x ve y pozitif tam sayı: y'ye 1, 2, 3 ver; 31 - 5y, 3'ün katı olmalı. y = 2 için x = 7, y = 5 için x = 2.
+## Soru tipi: köklerden denklem
+Kökleri 3 ve -5 olan denklem: toplam -2, çarpım -15; x² + 2x - 15 = 0.
+## Soru tipi: kök verilip katsayı istenmesi
+x² + mx - 12 = 0 denkleminin bir kökü 3 ise yerine yaz: 9 + 3m - 12 = 0, m = 1. Öteki kök, çarpımdan -4'tür.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Sayı-Kesir Problemleri
++
+## Soru tipi: "şu kadarından fazlası"
+Paranın 1/3'ünden 20 lira fazlası harcanıp 180 lira kalıyorsa 2/3x - 20 = 180, x = 300.
+## Soru tipi: alınan verilen
+Ali, Can'a 10 bilye verirse eşitleniyorlar: başlangıç farkı 20'dir, çünkü biri azalırken öteki artar. Fark her zaman verilenin 2 katıdır.
+## Soru tipi: tersten gitme
+Her durakta yarısı iniyor, sonra 3 kişi biniyor. Son durumda 13 kişi varsa tersten: (13 - 3) × 2 = 20. Bir önceki durak için (20 - 3) × 2 = 34.
+## Soru tipi: eksik bilgiyle en çok, en az
+Birbirinden farklı 4 pozitif tam sayının toplamı 30 ise en büyüğü en çok 30 - (1 + 2 + 3) = 24'tür. En küçüğün en büyüğü için sayıları yaklaştır: 6, 7, 8, 9.
+## Soru tipi: kademeli ücret
+İlk 10 birim 5 lira, sonrası 8 lira ise 130 lira ödeyen: 50 lira ilk 10 birim, kalan 80 / 8 = 10 birim; toplam 20 birim.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Yaş Problemleri
++
+## Soru tipi: anne ve çocuklar
+Kaç yıl sonra annenin yaşı çocuklarınki toplamına eşit olur? Anne 1'er, üç çocuk toplamı 3'er artar. Fark her yıl 2 kapanır.
+> Anne 38, çocuklar 4, 7, 9: fark 18, 18 / 2 = 9 yıl.
+## Soru tipi: geçmişteki oran
+"4 yıl önce yaşları oranı 1/3'tü" denince geçmişteki yaşlara k ve 3k de. Bugün k + 4 ve 3k + 4 olur.
+> 6 yıl sonra oran 1/2 oluyorsa (k + 10) / (3k + 10) = 1/2, k = 10. Bugün 14 ve 34 yaşındalar.
+## Soru tipi: doğum yılı
+Yaş = bulunulan yıl - doğum yılı. 2027'de yaşı, doğum yılının rakamları toplamına eşit olan kişi için 19AB yaz: 2027 - 1900 - 10A - B = 10 + A + B; 117 = 11A + 2B. A = 9 için B = 9, yani 1999. Yaşı 28, rakamlar toplamı 28'dir.
+## Kontrol
+Bulduğun yaşları başa koyup cümleyi baştan oku. Bu, beş saniyede hatayı yakalar.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Yüzde-Kâr-Zarar
++
+## Soru tipi: iki satış fiyatı
+%20 kârla 480 liraya satılan malı %10 zararla satmak için önce alışa dön: 480 / 1,2 = 400. Sonra 400 × 0,9 = 360.
+## Soru tipi: zamdan sonra indirim
+%25 zamdan sonra eski fiyata dönmek için %20 indirim gerekir. 100, 125 olur; 125'ten 25 düşmek beşte birdir.
+## Soru tipi: tane hesabı
+12 tanesinin alışına 10 tanesini satan: 10 tanenin satışı 12 tanenin alışına eşit. Kâr 2 / 10 = %20.
+## Soru tipi: fire
+100 kilo yaş üzüm kuruyunca 25 kilo kalıyorsa kilosu 20 liraya alınan üzümün kurusu 80 liraya mal olur. %50 kâr için 120 liraya satılır.
+## Soru tipi: iki malda toplam durum
+Biri %20 kârla, öteki %20 zararla aynı fiyata satılırsa toplamda zarar edilir. Satış 240 ise alışlar 200 ve 300; toplam 500'e alınan 480'e satılmıştır, zarar %4'tür.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Hareket Problemleri
++
+## Soru tipi: geç kalma
+Bir araç 60 km hızla giderse 1 saat geç, 80 km hızla giderse 1 saat erken varıyor. Yol x olsun: x/60 - x/80 = 2, x = 480 km.
+## Soru tipi: durup yeniden çıkma
+İkinci araç 2 saat sonra çıkıyorsa birinci 2 saatlik yolu önden almıştır. O yolu hız farkına böl.
+> Birinci 60, ikinci 90 km hızla: ön yol 120, yetişme süresi 120 / 30 = 4 saat.
+## Soru tipi: gidip dönerek karşılaşma
+A'dan B'ye çıkan hızlı araç B'ye varıp geri dönerken yavaşla karşılaşırsa ikisinin toplam yolu 2 × AB'dir. Süre = 2 × yol / hızlar toplamı.
+## Soru tipi: dairesel pist
+Zıt yönde ilk karşılaşma: çevre / hızlar toplamı. Aynı yönde: çevre / hız farkı.
+## Soru tipi: birim çevirme
+Saniyede 1 metre, saatte 3,6 kilometredir. Saatte 72 km = saniyede 20 metre.
+
+@ ales-sayisal,kpss-matematik ; Matematik: İşçi-Havuz Problemleri
++
+## Soru tipi: ikili ikili çalışanlar
+A ile B 12, B ile C 15, A ile C 20 günde bitiriyor. Üçünü topla: 2(A + B + C) = 1/12 + 1/15 + 1/20 = 1/5. Üçü birlikte günde 1/10 yapar, işi 10 günde bitirir. C'nin hızı 1/10 - 1/12 = 1/60'tır.
+## Soru tipi: hız değişimi
+İşçi hızını %50 artırırsa süre 3/2'ye bölünür: 12 günlük iş 8 günde biter. Hız ile süre ters orantılıdır.
+## Soru tipi: seviyeli gider
+Gider havuzun yarısındaysa alt yarı yalnız muslukla, üst yarı musluk ve giderle dolar. İki kısmı ayrı hesapla.
+> Musluk 8 saatte doldurur, ortadaki gider üst yarıyı 8 saatte boşaltır. Alt yarı 4 saat. Üst yarıda musluk saatte havuzun 1/8'ini doldurur, gider 1/16'sını boşaltır; net 1/16. Yarım havuz 8 saatte dolar. Toplam 12 saat.
+## Soru tipi: işçi sayısı değişmesi
+Kalan işi "işçi × gün" olarak say. 10 işçi 12 günde bitirecekken 4 gün sonra 2 işçi ayrılırsa kalan 80 işçi-günü 8 kişi 10 günde bitirir.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Karışım Problemleri
++
+## Soru tipi: su ekleme
+Saf madde değişmediği için miktar ile yüzde ters orantılıdır. 60 litre %40'lık karışım %30'a düşecekse toplam 60 × 40 / 30 = 80 litre olmalı; 20 litre su eklenir.
+## Soru tipi: döküp yerine su koyma
+Karışımın 1/4'ü dökülüp yerine su konursa saf maddenin 3/4'ü kalır. %40, %30 olur. Aynı iş ikinci kez yapılırsa yüzde yine 3/4 ile çarpılır: %22,5.
+## Soru tipi: makas kuralı
+%20'lik ile %50'lik karışıp %30 olmuşsa uzaklıklar 10 ve 20'dir. Miktarlar bunun tersiyle orantılıdır: %20'likten 2, %50'likten 1 birim.
+> Toplam 90 litre ise 60 ve 30 litredir.
+## Soru tipi: alaşım ve fiyat
+Kilosu 60 ve 90 liralık iki çaydan 70 liralık harman: uzaklıklar 10 ve 20; ucuzdan 2, pahalıdan 1 birim. Yüzde yerine fiyat gelse de yöntem aynıdır.
+
+@ ales-sayisal ; Matematik: Kümeler
++
+## Soru tipi: belirli elemanlı alt kümeler
+{a, b, c, d, e} kümesinde a bulunan, b bulunmayan alt kümeler: a kesin, b yok; kalan 3 eleman serbest, 2³ = 8.
+"a veya b bulunan" için tümünden ikisinin de olmadığını çıkar: 32 - 8 = 24.
+## Soru tipi: r elemanlı alt küme
+6 elemanlı kümenin 3 elemanlı alt kümesi C(6, 3) = 20. İçinde belirli bir eleman bulunanlar C(5, 2) = 10'dur.
+## Soru tipi: üç küme
+Birleşim = tekler toplamı - ikili kesişimler + üçlü kesişim. Şemayı ortadan dışa doğru doldurmak formülden güvenlidir.
+> 50 kişiden 30'u çay, 25'i kahve, 10'u ikisini de içiyor. Çay ya da kahve içen 45, hiçbirini içmeyen 5 kişidir. Yalnız çay içen 20'dir.
+## Soru tipi: en az kesişim
+40 kişilik sınıfta 28 kişi matematikten, 25 kişi Türkçeden geçmişse ikisinden de geçen en az 28 + 25 - 40 = 13, en çok 25 kişidir.
+
+@ ales-sayisal ; Matematik: Fonksiyonlar
++
+## Soru tipi: iki değeri verilen doğrusal fonksiyon
+f(2) = 7, f(5) = 16 ise girdi 3 artınca çıktı 9 artmış, eğim 3. f(x) = 3x + 1.
+## Soru tipi: f(ax + b) biçimi
+f(2x + 1) = 6x + 5 ise 6x + 5 = 3 × (2x + 1) + 2 yaz; f(x) = 3x + 2.
+## Soru tipi: ardışık bağıntı
+f(x + 1) = f(x) + 4 ve f(1) = 3 ise her adımda 4 eklenir. f(10) = 3 + 9 × 4 = 39.
+f(x + 1) = 2f(x) ise her adımda 2 ile çarpılır.
+## Soru tipi: parçalı fonksiyon
+Önce sayının hangi aralığa girdiğine bak, yalnız o satırı kullan.
+> f(x) = x² (x < 2), f(x) = x + 3 (x ≥ 2) ise f(1) + f(4) = 1 + 7 = 8. f(f(1)) = f(1) = 1.
+## Soru tipi: kendisinin tersi
+(ax + b) / (cx - a) biçimindeki fonksiyon kendi tersidir. f(f(x)) = x çıkar; uzun işlem gerekmez.
+
+@ ales-sayisal ; Matematik: Permütasyon-Kombinasyon
++
+## Soru tipi: rakamlarla sayı yazma
+0, 1, 2, 3, 4 ile rakamları farklı üç basamaklı kaç sayı yazılır? Yüzler 4 (0 olmaz), onlar 4, birler 3: 48.
+Çift sayı istenirse birler basamağından başla ve 0 olan durumu ayır: birler 0 ise 4 × 3 = 12; birler 2 ya da 4 ise 3 × 3 × 2 = 18. Toplam 30.
+## Soru tipi: tekrarlı sıralama
+KARAR sözcüğünün harfleri 5! / (2! × 2!) = 30 biçimde sıralanır; A ve R ikişer kezdir.
+## Soru tipi: yan yana olmama
+Tüm sıralamadan yan yana olanları çıkar. 5 kişide belirli iki kişi yan yana gelmesin: 120 - 48 = 72.
+## Soru tipi: yuvarlak masa
+n kişi (n - 1)! biçimde oturur. 5 kişi 24 biçimde.
+## Soru tipi: doğrular ve üçgenler
+Hiçbir üçü doğrusal olmayan 7 noktadan C(7, 2) = 21 doğru, C(7, 3) = 35 üçgen geçer.
+## Karar sorusu
+"Yerlerini değiştirsem yeni bir durum olur mu?" Evet ise permütasyon, hayır ise kombinasyon.
+
+@ ales-sayisal ; Matematik: Olasılık
++
+## Soru tipi: koşullu olasılık
+"Tek geldiği bilindiğine göre" denince örnek uzay küçülür. Zar tek gelmişse durumlar 1, 3, 5; 3 olma olasılığı 1/3'tür.
+## Soru tipi: hedefi vuranlar
+İki atıcının vurma olasılıkları 1/2 ve 2/3. Hedefin vurulması = 1 - ikisinin de kaçırması = 1 - 1/2 × 1/3 = 5/6.
+Yalnız birinin vurması: 1/2 × 1/3 + 1/2 × 2/3 = 1/2.
+## Soru tipi: farklı renk
+4 kırmızı 6 mavi toptan aynı anda çekilen ikisi farklı renk: 4 × 6 / C(10, 2) = 24/45 = 8/15.
+## Soru tipi: iki torba
+Önce torba seçilir, sonra top. Her torbanın olasılığı 1/2 ile çarpılıp toplanır.
+> Birincide 2 kırmızı 3 mavi, ikincide 1 kırmızı 4 mavi. Kırmızı: 1/2 × 2/5 + 1/2 × 1/5 = 3/10.
+## Denetim
+Olasılık 1'den büyük çıkıyorsa bir durum iki kez sayılmıştır.
+
+@ ales-sayisal ; Matematik: Veri-İstatistik
++
+## Soru tipi: ağırlıklı ortalama
+20 kişinin ortalaması 60, 30 kişinin ortalaması 70 ise genel ortalama (1200 + 2100) / 50 = 66. İkisinin ortası olan 65 değildir; kalabalık gruba yaklaşır.
+## Soru tipi: yanlış yazılan not
+10 kişinin ortalaması 70 hesaplanmış, 85 olan not 58 yazılmış. Toplam 27 eksik; doğru ortalama 72,7'dir.
+## Soru tipi: ortancayı koruyan değişim
+En büyük veriyi büyütmek ortalamayı artırır, ortancayı ve modu değiştirmez.
+## Soru tipi: eksik veri
+3, 7, x, 12 verilerinin ortancası 8 ise ortadaki iki sayı 7 ve x'tir; (7 + x) / 2 = 8, x = 9.
+## Soru tipi: standart sapma karşılaştırma
+4, 5, 6 ile 1, 5, 9 dizilerinin ortalaması aynıdır. Birincide sapma küçüktür, çünkü veriler ortalamaya yakındır. Hesap istemeden karşılaştırılır.
+
+@ ales-sayisal ; Matematik: İşlem ve Modüler Aritmetik
++
+## Soru tipi: tanımlı işlemde bilinmeyen
+a ★ b = 2a + 3b ise 4 ★ x = 20 için 8 + 3x = 20, x = 4.
+## Soru tipi: çift tanımlı işlem
+x + y ★ x - y gibi yazımda parantezlere dikkat et. (x + y) ★ (x - y) = x² + 2y verilip 5 ★ 1 sorulursa x + y = 5, x - y = 1; x = 3, y = 2; sonuç 9 + 4 = 13.
+## Soru tipi: nöbet çizelgesi
+4 günde bir nöbet tutan kişi 10. nöbetini, ilkinden 9 × 4 = 36 gün sonra tutar. 36 = 5 × 7 + 1; ilk nöbet pazartesiyse 10. nöbet salıdır.
+Aralık sayısı, nöbet sayısının 1 eksiğidir.
+## Soru tipi: denklik
+x ≡ 3 (mod 7) sayıları 3, 10, 17, 24 diye gider. Hem mod 7'de 3 hem mod 5'te 2 olan en küçük pozitif sayı 17'dir; listeden denenir.
+## Soru tipi: yinelenen örüntü
+Kırmızı, mavi, mavi, yeşil diye dizilen boncukların 90.'sı: 90 = 4 × 22 + 2, ikinci renk mavi.
+
+@ ales-sayisal ; Matematik: Tablo-Grafik Yorumlama
+@ kpss-matematik ; Matematik: Grafik Problemleri
++
+## Soru tipi: iki grafik birlikte
+Birinci grafik toplamı, ikincisi yüzdeyi verir. Önce toplamı bul, sonra yüzdeyi uygula. 2025'te 800 ton, bunun %35'i pancar ise 280 tondur.
+## Soru tipi: daireyi derece ile bölme
+Yüzde ile derece arasında 3,6 vardır: %25 = 90, %10 = 36, %5 = 18 derece.
+## Soru tipi: en çok artan yıl
+"Miktarca en çok artış" ile "oranca en çok artış" farklıdır. 20'den 30'a 10 birim, %50; 100'den 120'ye 20 birim, %20.
+## Soru tipi: sütunlardan ortalama
+Sütunların tepesini tek tek toplamak yerine bir taban seç. 72, 75, 78, 75 için 75 taban alınırsa farklar -3, 0, 3, 0; ortalama 75.
+## ALES'te çalışma düzeni
+Bağlı sorularda önce en kolay görüneni çöz. Tabloyu tanımış olursun, ötekiler hızlanır. Bir soruda bulduğun toplamı kenara yaz; sonraki soruda büyük olasılıkla gerekecek.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Sayısal Mantık
++
+## Soru tipi: şekilli denklem
+▲ + ■ = 13, ■ + ● = 9, ▲ + ● = 8 ise üçünü topla: iki kat toplam 30, toplam 15. ■ = 15 - 8 = 7.
+## Soru tipi: tartı
+İki kefe dengedeyse iki yandan eşit nesne çıkarılabilir. 3 elma + 1 armut = 1 elma + 4 armut ise 2 elma = 3 armuttur.
+## Soru tipi: sihirli kare
+Her satır, sütun ve köşegenin toplamı eşittir. 3 × 3 karede ortadaki sayı, satır toplamının üçte biridir. 1'den 9'a sayılarla toplam 15, orta 5'tir.
+## Soru tipi: şifre
+Her harf bir rakamsa birler basamağından başla. A + A'nın birler basamağı A ise A = 0'dır. Elde 1 en çok 1 olur; iki sayının toplamında baştaki yeni basamak 1'dir.
+## Soru tipi: kibrit ve şekil örüntüsü
+İlk kare 4, sonraki her kare 3 çöp ister. n kare için 3n + 1 çöp; 20 kare 61 çöp.
+## Soru tipi: maç puanı
+n takım birbiriyle birer maç yaparsa n(n - 1) / 2 maç olur. 6 takım 15 maç. Elemeli turnuvada n takımdan 1'i kalır: n - 1 maç.
+
+@ ales-sayisal ; Geometri: Açılar ve Üçgenler
++
+## Soru tipi: paralelle bölünen üçgen
+DE, BC'ye paralel ve AD / DB = 2/3 ise AD / AB = 2/5. DE / BC = 2/5, alanların oranı 4/25'tir. Üçgenin alanı 50 ise üstteki parça 8, alttaki yamuk 42'dir.
+## Soru tipi: gölge boyu
+1,5 metrelik çubuğun gölgesi 2 metre iken 12 metrelik gölgesi olan ağaç 9 metredir. Güneş ışınları paralel olduğundan üçgenler benzerdir.
+## Soru tipi: merdiven
+5 metrelik merdivenin ayağı duvardan 3 metre uzaksa tepesi 4 metre yüksektedir. Ayak 1 metre daha kayarsa 4 metre olur, tepe 3 metreye iner.
+## Kenarortay ve açıortay
+Kenarortay alanı ikiye böler. Dik üçgende hipotenüse çizilen kenarortay, hipotenüsün yarısıdır. İç açıortay karşı kenarı, yan kenarlar oranında böler.
+## Eşkenar üçgen
+Kenarı a olanın yüksekliği a√3 / 2, alanı a²√3 / 4'tür. Kenar 6 ise yükseklik 3√3, alan 9√3.
+
+@ ales-sayisal ; Geometri: Dörtgenler ve Çokgenler
++
+## Soru tipi: çevresine yol yapma
+Bahçenin dışına y genişliğinde yol yapılırsa her kenar 2y artar. Dış alandan iç alan çıkarılır.
+> 10 × 15 bahçeye 2 metre yol: 14 × 19 - 150 = 116 metrekare.
+## Soru tipi: katlanan kâğıt
+Katlanan parça ile yeri eştir; aynı uzunluğu iki yere yaz, dik üçgen kur.
+## Soru tipi: parçalardan alan
+Karmaşık şekli tanıdık parçalara böl ya da büyük dikdörtgenden boşlukları çıkar. L biçimli tarla iki dikdörtgendir.
+## Soru tipi: çevre sabit, alan en büyük
+Aynı çevreli dikdörtgenler içinde en büyük alan karededir. 40 metre telle en çok 10 × 10 = 100 metrekare çevrilir.
+Bir kenarı duvar olan yerde 40 metre tel ile en büyük alan 10 × 20 = 200 metrekaredir.
+## Dönüm hesabı
+1 dekar (dönüm) 1000 metrekare, 1 hektar 10 dekardır. 200 × 150 metrelik tarla 30 dekardır.
+
+@ ales-sayisal ; Geometri: Çember ve Daire
++
+## Soru tipi: halka
+Yarıçapı 3 ve 5 olan aynı merkezli dairelerin arasındaki alan 25π - 9π = 16π'dir. Farkın karesi (4π) alınmaz.
+## Soru tipi: taranmış alan
+Kare içine çizilen dairede yarıçap, kenarın yarısıdır. Kenarı 10 olan karede kalan alan 100 - 25π'dir.
+Çeyrek dairelerden bir bütün daire oluştuğunu görmek çoğu soruyu tek satıra indirir.
+## Soru tipi: tekerlek
+Yarıçapı 35 santimetre olan tekerlek (π = 22/7) bir turda 220 santimetre yol alır. 1100 metre için 500 tur gerekir.
+## Soru tipi: kayış ve ip
+Yarıçapları eşit iki makaraya sarılan gergin kayış = 2 × merkezler arası + bir makaranın çevresi.
+## Soru tipi: saat
+Yelkovan dakikada 6, akrep yarım derece döner. Saat 3.30'da akrep 105, yelkovan 180 derecededir; aralarındaki açı 75 derecedir.
+
+@ ales-sayisal ; Geometri: Katı Cisimler
++
+## Soru tipi: batırılan cisim
+Tabanı 10 × 6 santimetre olan kapta su 4 santimetre yükselirse taşın hacmi 240 santimetreküptür.
+## Soru tipi: sudaki yüzdeler
+Yarısı dolu 80 litrelik depoya 10 litre eklenince 50 / 80 = %62,5'i dolar.
+## Soru tipi: boyanan küp
+Ayrıtı n parçaya bölünen boyalı küpte: 3 yüzü boyalı 8, 2 yüzü boyalı 12(n - 2), 1 yüzü boyalı 6(n - 2)², boyasız (n - 2)³ küp vardır.
+> n = 4 için 8, 24, 24, 8; toplam 64.
+## Soru tipi: en kısa yol
+Prizma yüzeyinde iki köşe arasındaki en kısa yol için yüzeyi aç, düz çizgi çek; dik üçgenin hipotenüsüdür.
+## Soru tipi: dönel cisim
+Dikdörtgen bir kenarı çevresinde dönerse silindir, dik üçgen dik kenarı çevresinde dönerse koni oluşur. Dönme ekseni yükseklik, öteki kenar yarıçap olur.
+## Oran
+Ayrıtlar k katına çıkarsa yüzey k², hacim k³ katına çıkar.
+
+@ ales-sayisal ; Geometri: Analitik
++
+## Soru tipi: eksenlerle oluşan üçgen
+3x + 4y = 24 doğrusu eksenleri 8 ve 6'da keser. Alan 24, eksenler arasındaki parça 10 birimdir.
+## Soru tipi: doğrusal noktalar
+Üç nokta aynı doğrudaysa ikişer ikişer eğimleri eşittir. (1, 2), (3, 6), (5, k) için eğim 2; k = 10.
+## Soru tipi: kesişme noktası
+y = 2x + 1 ile y = -x + 7 kesişimi: 2x + 1 = -x + 7, x = 2, y = 5.
+## Soru tipi: bölge
+Birinci bölgede x ve y pozitif; ikincide x negatif, y pozitif; üçüncüde ikisi negatif; dördüncüde x pozitif, y negatiftir.
+> a < 0 < b ise (a, b) ikinci, (-a, -b) dördüncü bölgededir.
+## Soru tipi: simetri
+(3, 5) noktasının x eksenine göre simetriği (3, -5), y eksenine göre (-3, 5), başlangıç noktasına göre (-3, -5), y = x doğrusuna göre (5, 3)'tür.
+## Uzaklık
+Noktanın eksene uzaklığı koordinatının mutlak değeridir. (-4, 3), x eksenine 3, y eksenine 4 birim uzaktadır.
