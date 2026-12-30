@@ -107,6 +107,13 @@ class _BooksTabState extends State<BooksTab> {
                     'bitti' => 'Henüz bitirilen kitap yok.',
                     _ => 'Şu an okunan kitap yok.\n"Kitap Ekle" ile yeni kitap ekleyin.',
                   },
+                ),
+              if (secili.isEmpty && _durum != 'bitti')
+                OnerilenKitapDugmesi(
+                  secildi: (k) => openSheet<void>(
+                      context,
+                      _AddBookSheet(
+                          student: widget.student, me: widget.me, ilk: k)),
                 )
               else
                 ...secili.map((b) => _BookCard(
@@ -392,7 +399,10 @@ class _BookLogsSheetState extends State<_BookLogsSheet> {
 }
 
 class _AddBookSheet extends StatefulWidget {
-  const _AddBookSheet({required this.student, required this.me});
+  const _AddBookSheet({required this.student, required this.me, this.ilk});
+
+  /// Hazır listeden seçilip gelen kitap.
+  final KatalogKitap? ilk;
 
   final Student student;
   final AppUser me;
@@ -409,6 +419,17 @@ class _AddBookSheetState extends State<_AddBookSheet> {
   String _isbn = '';
   String _publisher = '';
   bool _istek = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final k = widget.ilk;
+    if (k != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _kitapSecildi(k);
+      });
+    }
+  }
 
   @override
   void dispose() {

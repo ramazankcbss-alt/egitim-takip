@@ -18,6 +18,7 @@ class EtkinlikTuru {
 
 const etkinlikTurleri = <EtkinlikTuru>[
   EtkinlikTuru('is', 'İş / Mesai', Icons.work_outline, Color(0xFF455A64)),
+  EtkinlikTuru('tarla', 'Tarla / Bahçe', Icons.agriculture_outlined, Color(0xFF827717)),
   EtkinlikTuru('okul', 'Okul', Icons.school, Color(0xFF283593)),
   EtkinlikTuru('dershane', 'Dershane / Kurs', Icons.apartment, Color(0xFF00897B)),
   EtkinlikTuru('etut', 'Etüt / Özel ders', Icons.co_present_outlined, Color(0xFF6D4C41)),
@@ -87,7 +88,25 @@ class GunDuzeni {
     this.hedefHaftaSonu = 300,
     this.telefonHaftaIci = 60,
     this.telefonHaftaSonu = 120,
+    this.calismaZamani = '',
   });
+
+  /// Okula gitmeyen, çalışan kişi için başlangıç değerleri.
+  static const yetiskin = GunDuzeni(
+    haftaIciKalkis: 6 * 60 + 30,
+    haftaIciYatma: 23 * 60,
+    haftaSonuKalkis: 8 * 60,
+    haftaSonuYatma: 23 * 60 + 30,
+    hedefHaftaIci: 90,
+    hedefHaftaSonu: 180,
+    telefonHaftaIci: 0,
+    telefonHaftaSonu: 0,
+    calismaZamani: 'aksam',
+  );
+
+  /// Çalışma saatlerinin tercihi: '' (öğrenci düzeni: önce akşam, yetmezse
+  /// sabah), 'aksam' (yalnız iş çıkışı), 'sabah' (önce işten önce), 'ikisi'.
+  final String calismaZamani;
 
   final int haftaIciKalkis, haftaIciYatma, haftaSonuKalkis, haftaSonuYatma;
   final int yemekBas, yemekDk;
@@ -115,10 +134,10 @@ class GunDuzeni {
         'hedefHaftaSonu': hedefHaftaSonu,
         'telefonHaftaIci': telefonHaftaIci,
         'telefonHaftaSonu': telefonHaftaSonu,
+        'calismaZamani': calismaZamani,
       };
 
-  factory GunDuzeni.fromMap(Map<String, dynamic>? m) {
-    const v = GunDuzeni();
+  factory GunDuzeni.fromMap(Map<String, dynamic>? m, [GunDuzeni v = const GunDuzeni()]) {
     if (m == null) return v;
     return GunDuzeni(
       haftaIciKalkis: _int(m['haftaIciKalkis'], v.haftaIciKalkis),
@@ -133,10 +152,11 @@ class GunDuzeni {
       hedefHaftaSonu: _int(m['hedefHaftaSonu'], v.hedefHaftaSonu),
       telefonHaftaIci: _int(m['telefonHaftaIci'], v.telefonHaftaIci),
       telefonHaftaSonu: _int(m['telefonHaftaSonu'], v.telefonHaftaSonu),
+      calismaZamani: m['calismaZamani'] is String ? _str(m['calismaZamani']) : v.calismaZamani,
     );
   }
 
-  GunDuzeni kopya(Map<String, int> d) => GunDuzeni.fromMap({...toMap(), ...d});
+  GunDuzeni kopya(Map<String, Object> d) => GunDuzeni.fromMap({...toMap(), ...d});
 }
 
 // ---------------------------------------------------------------------------
@@ -226,7 +246,7 @@ class ZamanMotoru {
     final mesgul = <List<int>>[
       [kalkis, kalkis + sabahHazirlik],
       for (final a in dolu)
-        a.tur == 'yemek'
+        a.tur == 'yemek' || (duzen.calismaZamani.isNotEmpty && a.tur == 'aile')
             ? [a.bas, a.bit]
             : [a.bas - duzen.yolDk, a.bit + duzen.yolDk + duzen.dinlenmeDk],
     ]..sort((a, b) => a[0].compareTo(b[0]));
@@ -250,16 +270,31 @@ class ZamanMotoru {
     final calisma = <Aralik>[];
     var p = 0;
     // Akşamüstü/akşam pencereleri önce (okul öncesi sabah en sona).
-    final sirali = List.of(bos)
-      ..sort((a, b) {
-        final sa = a.bas < 10 * 60 ? 1 : 0, sb = b.bas < 10 * 60 ? 1 : 0;
+    // Çalışan kişide sabah penceresi: günün ilk işinden / etkinliğinden önce.
+    final zaman = duzen.calismaZamani;
+    final ilkIs = dolu.where((a) => a.tur != 'yemek').fold<int>(
+        1440, (en, a) => a.bas < en ? a.bas : en);
+    bool sabahMi(Aralik a) =>
+        zaman.isEmpty ? a.bas < 10 * 60 : (ilkIs <= 13 * 60 && a.bas < ilkIs);
+    final sirali = [
+      for (final a in bos)
+        if (zaman != 'aksam' || !sabahMi(a)) a,
+    ]..sort((a, b) {
+        final once = zaman == 'sabah' || zaman == 'ikisi' ? 0 : 1;
+        final sa = sabahMi(a) ? once : 1 - once, sb = sabahMi(b) ? once : 1 - once;
         if (sa != sb) return sa.compareTo(sb);
         return a.bas.compareTo(b.bas);
       });
+    var sabahKalan = zaman == 'ikisi' ? (kalan / 2).ceil() : 1440;
     for (final b in sirali) {
       var s = b.bas;
       while (kalan >= 25 && b.bit - s >= 25) {
-        final dk = [blok, kalan, b.bit - s].reduce((x, y) => x < y ? x : y);
+        if (sabahMi(b) && sabahKalan < 25) break;
+        var dk = [blok, kalan, b.bit - s].reduce((x, y) => x < y ? x : y);
+        if (sabahMi(b)) {
+          if (dk > sabahKalan) dk = sabahKalan;
+          sabahKalan -= dk;
+        }
         if (dk < 25) break;
         final pb = p < gunPlani.length ? gunPlani[p] : null;
         p++;
@@ -359,8 +394,13 @@ class ProgramDb {
   static DocumentReference<Map<String, dynamic>> _duzenRef(String sid) =>
       _sub(sid, 'ayarlar').doc('gunDuzeni');
 
-  static Stream<GunDuzeni> duzen(String sid) =>
-      _duzenRef(sid).snapshots().map((d) => GunDuzeni.fromMap(d.data()));
+  /// [yetiskin]: kayıtlı düzen yoksa çalışan kişi değerleriyle başlar.
+  static Stream<GunDuzeni> duzen(String sid, {bool yetiskin = false}) {
+    final v = yetiskin ? GunDuzeni.yetiskin : const GunDuzeni();
+    return _duzenRef(sid)
+        .snapshots()
+        .map((d) => d.exists ? GunDuzeni.fromMap(d.data(), v) : v);
+  }
 
   static Future<void> duzenKaydet(String sid, AppUser me, GunDuzeni d) async {
     final ref = _duzenRef(sid);

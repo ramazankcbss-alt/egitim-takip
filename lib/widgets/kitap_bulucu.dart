@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
+import '../osym.dart';
 import '../services/kapak_okuyucu.dart';
 import '../services/kitap_katalog.dart';
 import 'common.dart' show DersAyari;
@@ -214,6 +215,9 @@ class _KitapBulucuState extends State<KitapBulucu> {
 
   String _hazirEtiket() {
     final k = hazirListeKapsami();
+    if (!k.kaynaklar.contains('MEB') && k.sinif == null && !k.kaynaklar.contains('AGS')) {
+      return 'Önerilen kitaplardan seç (${k.kaynaklar.join(', ')})';
+    }
     if (k.kaynaklar.contains('AGS') && k.kaynaklar.length == 1) return 'Hazır listeden seç (AGS / ÖABT kitapları)';
     if (k.sinif != null && k.kaynaklar.length < 3) {
       return 'Hazır listeden seç (${k.sinif == 12 && !k.kaynaklar.contains('MEB') ? 'YKS' : '${k.sinif}. sınıf'} kitapları)';
@@ -223,13 +227,7 @@ class _KitapBulucuState extends State<KitapBulucu> {
 
   Future<void> _mebAc() async {
     FocusScope.of(context).unfocus();
-    final k = await showModalBottomSheet<KatalogKitap>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      useSafeArea: true,
-      builder: (_) => const MebKitapSecici(),
-    );
+    final k = await hazirKitapSec(context);
     if (k != null && mounted) _sec(k);
   }
 
@@ -532,14 +530,55 @@ Future<void> kayitsizKitapUyarisi(BuildContext context, String isbn,
   final g = DersAyari.sinif;
   final h = DersAyari.hedef;
   if (g.isEmpty && h.isEmpty) {
-    return (kaynaklar: KitapKatalog.hazirListeler.keys.toList(), sinif: null);
+    return (kaynaklar: const ['MEB', 'Tonguç', 'AGS'], sinif: null);
   }
-  if (h == 'AGS') return (kaynaklar: const ['AGS'], sinif: null);
+  final p = hedefParcalari(h);
+  final sinav = [
+    if (h == 'AGS') 'AGS',
+    if (p.contains('ALES')) 'ALES',
+    if (p.contains('KPSS')) 'KPSS',
+    if (p.contains('KPSS') && DersAyari.kpssGrup.contains('A')) 'KPSS A',
+    if (p.contains('ADL')) 'Adalet',
+    if (DersAyari.ozelSinavlar.any((s) => s.contains('Bitki Koruma'))) 'Zirai ilaç',
+  ];
+  if (sinav.isNotEmpty) return (kaynaklar: sinav, sinif: null);
   final m = RegExp(r'^(\d+)\. Sınıf$').firstMatch(g);
   final n = m == null ? null : int.parse(m.group(1)!);
   if (n != null && n >= 6 && n <= 12) return (kaynaklar: const ['MEB', 'Tonguç'], sinif: n);
   if (h == 'YKS') return (kaynaklar: const ['Tonguç'], sinif: 12);
   return (kaynaklar: const <String>[], sinif: null);
+}
+
+/// Hazır kitap listesini açar; seçilen kitabı döndürür.
+Future<KatalogKitap?> hazirKitapSec(BuildContext context) => showModalBottomSheet<KatalogKitap>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (_) => const MebKitapSecici(),
+    );
+
+/// Boş kitap listesinin altında: hedef sınavın kitaplarını gösterir.
+class OnerilenKitapDugmesi extends StatelessWidget {
+  const OnerilenKitapDugmesi({super.key, required this.secildi});
+
+  final ValueChanged<KatalogKitap> secildi;
+
+  @override
+  Widget build(BuildContext context) {
+    final k = hazirListeKapsami().kaynaklar;
+    if (k.isEmpty) return const SizedBox.shrink();
+    return Center(
+      child: FilledButton.tonalIcon(
+        icon: const Icon(Icons.auto_stories_outlined),
+        label: Text('Hazır kitap listesi (${k.join(', ')})'),
+        onPressed: () async {
+          final s = await hazirKitapSec(context);
+          if (s != null) secildi(s);
+        },
+      ),
+    );
+  }
 }
 
 /// Hazır kitap listeleri (MEB ders kitapları, Tonguç ...): kaynak ve sınıf
@@ -571,13 +610,31 @@ class _MebKitapSeciciState extends State<MebKitapSecici> {
   late String _kaynak = _kapsam.kaynaklar.contains(MebKitapSecici.sonKaynak)
       ? MebKitapSecici.sonKaynak!
       : (_kapsam.kaynaklar.isEmpty ? 'MEB' : _kapsam.kaynaklar.first);
-  String _ders = MebKitapSecici.sonDers;
+  late String _ders = _kaynak == 'AGS' || _kaynak == MebKitapSecici.sonKaynak
+      ? MebKitapSecici.sonDers
+      : 'Tümü';
 
   static const _agsDersleri = [
     'Tümü', 'Sözel Yetenek', 'Sayısal Yetenek', 'Tarih', 'Türkiye Coğrafyası',
     'Eğitim Bilimleri', 'Mevzuat', 'Alan Bilgisi (ÖABT)', 'Genel / Karma',
   ];
-  bool get _ags => _kaynak == 'AGS';
+
+  /// Sınıfa değil sınava göre listelenen kaynaklar (AGS, ALES, KPSS ...).
+  bool get _ags => _kaynak != 'MEB' && _kaynak != 'Tonguç';
+
+  /// Süzgeçteki dersler: kaynağın kendi kitaplarından çıkarılır.
+  List<String> _dersSecenekleri(List<HazirKitap> hepsi) {
+    if (_kaynak == 'AGS') return _agsDersleri;
+    final d = {for (final m in hepsi) if (m.kaynak == _kaynak) m.kitap.subject};
+    if (d.length < 2) return const [];
+    return ['Tümü', 'Genel / Karma', ...d.where((x) => x != 'Genel / Karma')];
+  }
+
+  static String _dersEtiketi(String d) => switch (d) {
+        'Alan Bilgisi (ÖABT)' => 'PDR ÖABT',
+        'Genel / Karma' => 'Setler',
+        _ => d.replaceAll(' (KPSS A)', '').replaceAll(' (AÖF)', ''),
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -589,33 +646,42 @@ class _MebKitapSeciciState extends State<MebKitapSecici> {
           if (_kapsam.kaynaklar.length > 1)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: SegmentedButton<String>(
-              segments: [
+            child: Wrap(
+              spacing: 6,
+              children: [
                 for (final k in _kapsam.kaynaklar)
-                  ButtonSegment(
-                      value: k,
-                      label: Text(k == 'MEB' ? 'MEB' : (k == 'AGS' ? 'AGS / ÖABT' : k))),
+                  ChoiceChip(
+                    label: Text(k == 'AGS' ? 'AGS / ÖABT' : k,
+                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                    selected: _kaynak == k,
+                    onSelected: (_) => setState(() {
+                      _kaynak = k;
+                      _ders = 'Tümü';
+                      MebKitapSecici.sonKaynak = k;
+                      MebKitapSecici.sonDers = 'Tümü';
+                    }),
+                  ),
               ],
-              selected: {_kaynak},
-              onSelectionChanged: (v) => setState(() {
-                _kaynak = v.first;
-                MebKitapSecici.sonKaynak = _kaynak;
-              }),
             ),
           ),
           if (_ags || _kapsam.sinif == null)
-          SizedBox(
+          FutureBuilder<List<HazirKitap>>(
+            future: _liste,
+            builder: (context, snap) {
+              final dersler = _ags ? _dersSecenekleri(snap.data ?? const []) : const <String>[];
+              if (_ags && dersler.isEmpty) return const SizedBox.shrink();
+              return SizedBox(
             height: 46,
             child: ListView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               children: [
                 if (_ags)
-                  for (final d in _agsDersleri)
+                  for (final d in dersler)
                     Padding(
                       padding: const EdgeInsets.only(right: 6),
                       child: ChoiceChip(
-                        label: Text(d == 'Alan Bilgisi (ÖABT)' ? 'PDR ÖABT' : (d == 'Genel / Karma' ? 'Setler' : d)),
+                        label: Text(_dersEtiketi(d)),
                         selected: _ders == d,
                         onSelected: (_) => setState(() {
                           _ders = d;
@@ -638,6 +704,8 @@ class _MebKitapSeciciState extends State<MebKitapSecici> {
                   ),
               ],
             ),
+              );
+            },
           ),
           Expanded(
             child: FutureBuilder<List<HazirKitap>>(
@@ -686,6 +754,15 @@ class _MebKitapSeciciState extends State<MebKitapSecici> {
                 return ListView(
                   padding: const EdgeInsets.only(bottom: 24),
                   children: [
+                    if (_ags)
+                      const Padding(
+                        padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
+                        child: Text(
+                          'Yayınevi ve kitapçı listelerinde öne çıkan kitaplar; sıralama başarı '
+                          'sıralaması değildir. Almadan önce birkaç sayfasına göz at.',
+                          style: TextStyle(fontSize: 12),
+                        ),
+                      ),
                     if (l.isEmpty)
                       const Padding(
                         padding: EdgeInsets.all(24),

@@ -14,7 +14,11 @@ const _osymCikmis =
 
 String _n(double v) => v.toStringAsFixed(v == v.roundToDouble() ? 0 : 2).replaceAll('.', ',');
 
-const _dersIkon = <String, IconData>{
+/// Konu adının başındaki ders adını kaldırır.
+String kisaKonu(String k) =>
+    k.replaceFirst(RegExp(r'^(Tarih|Coğrafya|Türkçe|Matematik|Vatandaşlık): '), '');
+
+const dersIkonlari = <String, IconData>{
   'sozel': Icons.menu_book_outlined,
   'sayisal': Icons.calculate_outlined,
   'tarih': Icons.account_balance_outlined,
@@ -22,6 +26,17 @@ const _dersIkon = <String, IconData>{
   'egitim': Icons.school_outlined,
   'mevzuat': Icons.gavel_outlined,
   'pdr': Icons.psychology_outlined,
+  'ales-sayisal': Icons.calculate_outlined,
+  'ales-sozel': Icons.menu_book_outlined,
+  'kpss-turkce': Icons.menu_book_outlined,
+  'kpss-matematik': Icons.calculate_outlined,
+  'kpss-tarih': Icons.account_balance_outlined,
+  'kpss-cografya': Icons.public,
+  'kpss-vatandaslik': Icons.how_to_vote_outlined,
+  'aof-anayasa': Icons.gavel_outlined,
+  'aof-ceza': Icons.balance_outlined,
+  'aof-inkilap': Icons.flag_outlined,
+  'aof-turkdili': Icons.translate,
 };
 
 /// AGS HAZIRLIK: her gün yeni deneme, ders ders konu özetleri ve soru bankası,
@@ -190,7 +205,7 @@ class _AgsTabState extends State<AgsTab> {
               for (final d in ic.dersler)
                 Card(
                   child: ListTile(
-                    leading: CircleAvatar(child: Icon(_dersIkon[d.id] ?? Icons.book_outlined)),
+                    leading: CircleAvatar(child: Icon(dersIkonlari[d.id] ?? Icons.book_outlined)),
                     title: Text(d.ad),
                     subtitle: Text('${d.konular.length} konu · ${ic.dersSorulari(d.id).length} soru'
                         '${d.sinav == 'OABT' ? ' · ÖABT' : ''}'),
@@ -296,7 +311,10 @@ class _GununKarti extends StatelessWidget {
 
 /// Bir dersin konu özetleri ve soru bankası.
 class DersEkrani extends StatelessWidget {
-  const DersEkrani({super.key, required this.ders, required this.icerik});
+  const DersEkrani({super.key, required this.ders, required this.icerik, this.bolen = 4});
+
+  /// Kaç yanlış bir doğruyu götürür (0: net hesaplanmaz).
+  final int bolen;
 
   final AgsDers ders;
   final AgsIcerik icerik;
@@ -309,7 +327,7 @@ class DersEkrani extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(ders.ad),
-          bottom: const TabBar(tabs: [Tab(text: 'Konu özeti'), Tab(text: 'Soru bankası')]),
+          bottom: const TabBar(tabs: [Tab(text: 'Konular'), Tab(text: 'Soru bankası')]),
         ),
         body: TabBarView(children: [
           ListView(
@@ -318,12 +336,14 @@ class DersEkrani extends StatelessWidget {
               for (final k in ders.konular)
                 Card(
                   child: ExpansionTile(
-                    title: Text(k.ad.replaceFirst(RegExp(r'^(Tarih|Coğrafya): '), '')),
+                    title: Text(kisaKonu(k.ad)),
                     childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                     expandedCrossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(k.ozet, style: const TextStyle(height: 1.45)),
-                      const SizedBox(height: 8),
+                      if (k.ozet.isNotEmpty) ...[
+                        Text(k.ozet, style: const TextStyle(height: 1.45)),
+                        const SizedBox(height: 8),
+                      ],
                       if (sorular.any((s) => s.konu == k.ad))
                         Align(
                           alignment: Alignment.centerRight,
@@ -332,7 +352,8 @@ class DersEkrani extends StatelessWidget {
                             label: Text('Bu konudan ${sorular.where((s) => s.konu == k.ad).length} soru çöz'),
                             onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                               builder: (_) => CozumEkrani(
-                                baslik: k.ad,
+                                baslik: kisaKonu(k.ad),
+                                bolen: bolen,
                                 sorular: sorular.where((s) => s.konu == k.ad).toList(),
                                 icerik: icerik,
                                 pratik: true,
@@ -356,7 +377,8 @@ class DersEkrani extends StatelessWidget {
                       icon: const Icon(Icons.play_arrow),
                       label: const Text('Tüm soruları çöz'),
                       onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => CozumEkrani(baslik: ders.ad, sorular: sorular, icerik: icerik, pratik: true),
+                        builder: (_) => CozumEkrani(
+                            baslik: ders.ad, sorular: sorular, icerik: icerik, pratik: true, bolen: bolen),
                       )),
                     ),
                     const SizedBox(height: 8),
@@ -366,6 +388,7 @@ class DersEkrani extends StatelessWidget {
                       onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                         builder: (_) => CozumEkrani(
                           baslik: '${ders.ad} · karışık',
+                          bolen: bolen,
                           sorular: ([...sorular]..shuffle()).take(10).toList(),
                           icerik: icerik,
                           pratik: true,
@@ -390,8 +413,12 @@ class CozumEkrani extends StatefulWidget {
     required this.icerik,
     required this.pratik,
     this.kaydet,
+    this.bolen = 4,
+    this.kayitMesaji = 'Sonuç ÖSYM Sınavları sekmesine kaydedildi',
   });
 
+  final int bolen;
+  final String kayitMesaji;
   final String baslik;
   final List<AgsSoru> sorular;
   final AgsIcerik icerik;
@@ -420,7 +447,7 @@ class _CozumEkraniState extends State<CozumEkrani> {
     }
     if (widget.kaydet != null) {
       setState(() => _kaydediliyor = true);
-      await runSafe(context, () => widget.kaydet!(_cevap), success: 'Sonuç ÖSYM Sınavları sekmesine kaydedildi');
+      await runSafe(context, () => widget.kaydet!(_cevap), success: widget.kayitMesaji);
       _kaydediliyor = false;
     }
     if (mounted) setState(() => _bitti = true);
@@ -455,7 +482,7 @@ class _CozumEkraniState extends State<CozumEkrani> {
           children: [
             Text('Soru ${_i + 1} / ${widget.sorular.length} · ${ders?.ad ?? s.ders}',
                 style: TextStyle(color: cs.primary, fontWeight: FontWeight.w600)),
-            Text(s.konu.replaceFirst(RegExp(r'^(Tarih|Coğrafya): '), ''),
+            Text(kisaKonu(s.konu),
                 style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 12),
             Text(s.soru, style: Theme.of(context).textTheme.titleMedium?.copyWith(height: 1.4)),
@@ -578,7 +605,8 @@ class _CozumEkraniState extends State<CozumEkrani> {
         yanlislar.add(i);
       }
     }
-    final net = d - y / 4;
+    final bolen = widget.bolen;
+    final net = bolen == 0 ? d.toDouble() : d - y / bolen;
     return Scaffold(
       appBar: AppBar(title: const Text('Sonuç')),
       body: ListView(
@@ -593,7 +621,10 @@ class _CozumEkraniState extends State<CozumEkrani> {
           ]),
           const SizedBox(height: 8),
           Center(
-            child: Text('Net: ${_n(net)} / ${ss.length}  (4 yanlış 1 doğruyu götürür)',
+            child: Text(
+                bolen == 0
+                    ? '${ss.length} soruda $d doğru · 100 üzerinden ${(100 * d / ss.length).round()}'
+                    : 'Net: ${_n(net)} / ${ss.length}  ($bolen yanlış 1 doğruyu götürür)',
                 style: Theme.of(context).textTheme.titleMedium),
           ),
           const SectionTitle('Derslere göre'),
@@ -602,7 +633,7 @@ class _CozumEkraniState extends State<CozumEkrani> {
               for (final e in dersler.entries)
                 ListTile(
                   dense: true,
-                  leading: Icon(_dersIkon[e.key] ?? Icons.book_outlined),
+                  leading: Icon(dersIkonlari[e.key] ?? Icons.book_outlined),
                   title: Text(widget.icerik.ders(e.key)?.ad ?? e.key),
                   trailing: Text('${e.value[1]} D · ${e.value[2]} Y · ${e.value[0] - e.value[1] - e.value[2]} B'),
                 ),
@@ -615,7 +646,7 @@ class _CozumEkraniState extends State<CozumEkrani> {
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('${i + 1}. ${ss[i].konu.replaceFirst(RegExp(r'^(Tarih|Coğrafya): '), '')}',
+                    Text('${i + 1}. ${kisaKonu(ss[i].konu)}',
                         style: Theme.of(context).textTheme.labelLarge),
                     const SizedBox(height: 4),
                     Text(ss[i].soru),

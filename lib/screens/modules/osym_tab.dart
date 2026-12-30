@@ -41,7 +41,20 @@ class _OsymTabState extends State<OsymTab> {
 
   Future<void> _ekle([OsymSonuc? s]) async {
     await Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => OsymGirisEkrani(sid: sid, me: widget.me, sonuc: s)));
+        builder: (_) => OsymGirisEkrani(
+            sid: sid, me: widget.me, sonuc: s, gruplar: s == null ? _gruplar : null)));
+  }
+
+  String get _kpssGrup => kpssGrubu(widget.student.alan, widget.student.kpssGrup);
+
+  /// Yalnız seçilen hedefin sınavları (hedef belirtilmemişse hepsi).
+  List<String> get _gruplar {
+    final h = sinavGruplari(widget.hedef);
+    if (h.isEmpty && !birlesikMi(widget.hedef)) return osymGruplari;
+    return [
+      ...osymGruplari.where(h.contains),
+      if (h.contains('KPSS') && _kpssGrup.contains('A')) kpssAGrubu,
+    ];
   }
 
   Future<void> _osymdenAktar(List<OsymSonuc> mevcut) async {
@@ -105,6 +118,13 @@ class _OsymTabState extends State<OsymTab> {
   }
 
   Widget _govde(List<OsymSonuc> hepsi) {
+    // Eskiden girilmiş başka sınav sonuçları varsa onların süzgeci de kalır.
+    final cipler = <String>{
+      ..._gruplar,
+      for (final s in hepsi)
+        if (s.tanim != null) s.tanim!.grup,
+    };
+    if (_grup != 'Tümü' && !cipler.contains(_grup)) _grup = 'Tümü';
     final liste = _grup == 'Tümü'
         ? hepsi
         : hepsi.where((s) => s.tanim?.grup == _grup).toList();
@@ -127,7 +147,8 @@ class _OsymTabState extends State<OsymTab> {
     final konuSirali = konu.entries.where((e) => e.value > 0).toList()
       ..sort((a, b) => b.value.compareTo(a.value));
 
-    final sinavlar = siradakiSinavlar(widget.hedef, DateTime.now());
+    final sinavlar = siradakiSinavlar(widget.hedef, DateTime.now(), kpssGrup: _kpssGrup);
+    final bGrubu = sinavGruplari(widget.hedef).contains('KPSS') && _kpssGrup.contains('B');
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
@@ -142,7 +163,7 @@ class _OsymTabState extends State<OsymTab> {
               const SizedBox(height: 4),
               Text(
                 son == null
-                    ? 'YKS, KPSS, ALES ve AGS sonuçlarını ekleyin ya da ÖSYM\'den aktarın.'
+                    ? '${_gruplar.isEmpty ? 'Sınav' : _gruplar.join(', ')} sonuçlarını ekleyin ya da ÖSYM\'den aktarın.'
                     : 'Son: ${son.ad} • ${_n(son.toplamNet)} net'
                         '${son.puanlar.isEmpty ? '' : ' • ${son.puanlar.entries.map((e) => '${e.key} ${_p(e.value)}').join(', ')}'}',
                 style: const TextStyle(fontSize: 13.5),
@@ -175,7 +196,7 @@ class _OsymTabState extends State<OsymTab> {
             ],
           ),
         ),
-        if (sinavlar.isNotEmpty)
+        if (sinavlar.isNotEmpty || bGrubu)
           Card(
             child: Column(children: [
               for (final s in sinavlar)
@@ -188,15 +209,23 @@ class _OsymTabState extends State<OsymTab> {
                       '${DateTime.utc(s.tarih.year, s.tarih.month, s.tarih.day).difference(DateTime.utc(today().year, today().month, today().day)).inDays} gün',
                       style: const TextStyle(fontWeight: FontWeight.w800)),
                 ),
+              if (bGrubu)
+                const ListTile(
+                  leading: Icon(Icons.event_busy_outlined, color: _mavi),
+                  title: Text('KPSS B Grubu'),
+                  subtitle: Text('2027 takviminde yok, 2028\'de bekleniyor. '
+                      'Tarih ÖSYM takvimiyle kesinleşir.'),
+                ),
             ]),
           ),
         SinavlarimKarti(student: widget.student, me: widget.me),
-        SizedBox(
+        if (cipler.length > 1)
+          SizedBox(
           height: 44,
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: [
-              for (final g in ['Tümü', ...osymGruplari])
+              for (final g in ['Tümü', ...cipler])
                 Padding(
                   padding: const EdgeInsets.only(right: 6),
                   child: ChoiceChip(
@@ -373,7 +402,11 @@ Widget _rozet(String m, Color r) => Container(
 // Elle giriş / düzenleme
 // ---------------------------------------------------------------------------
 class OsymGirisEkrani extends StatefulWidget {
-  const OsymGirisEkrani({super.key, required this.sid, required this.me, this.sonuc});
+  const OsymGirisEkrani(
+      {super.key, required this.sid, required this.me, this.sonuc, this.gruplar});
+
+  /// Yeni girişte seçilebilecek sınav grupları (null: hepsi).
+  final List<String>? gruplar;
   final String sid;
   final AppUser me;
   final OsymSonuc? sonuc;
@@ -383,7 +416,14 @@ class OsymGirisEkrani extends StatefulWidget {
 }
 
 class _OsymGirisEkraniState extends State<OsymGirisEkrani> {
-  late String _tur = widget.sonuc?.tur ?? 'TYT';
+  late final List<OsymSinavTuru> _turler = () {
+    final g = widget.gruplar;
+    final l = g == null || widget.sonuc != null
+        ? osymSinavlari
+        : osymSinavlari.where((s) => g.contains(s.grup)).toList();
+    return l.isEmpty ? osymSinavlari : l;
+  }();
+  late String _tur = widget.sonuc?.tur ?? _turler.first.id;
   late bool _resmi = widget.sonuc?.resmi ?? true;
   late DateTime _tarih = widget.sonuc?.tarih ?? today();
   late final _ad = TextEditingController(text: widget.sonuc?.ad ?? '');
@@ -504,7 +544,7 @@ class _OsymGirisEkraniState extends State<OsymGirisEkrani> {
             isExpanded: true,
             decoration: const InputDecoration(labelText: 'Sınav', border: OutlineInputBorder()),
             items: [
-              for (final s in osymSinavlari)
+              for (final s in _turler)
                 DropdownMenuItem(value: s.id, child: Text('${s.ad} — ${s.aciklama}')),
             ],
             onChanged: widget.sonuc != null

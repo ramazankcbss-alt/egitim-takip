@@ -260,7 +260,9 @@ class OneriMotoru {
         'LGS' => 60,
         'YKS' => 120,
         'ALES' => 80,
-        'KPSS' || 'AGS' || 'ALES_KPSS' || 'ALES_KPSS_ADL' => 100,
+        'AGS' => 100,
+        _ when sinavGruplari(profil).contains('KPSS') => 100,
+        _ when birlesikMi(profil) => 80,
         // Okul profilinde küçük yaşlarda yük azaltılır.
         _ => switch (yas) {
             final int y when y <= 8 => 10,
@@ -274,7 +276,9 @@ class OneriMotoru {
         'LGS' => (10, 15),
         'YKS' => (25, 35),
         'ALES' => (12, 20),
-        'KPSS' || 'AGS' || 'ALES_KPSS' || 'ALES_KPSS_ADL' => (20, 30),
+        'AGS' => (20, 30),
+        _ when sinavGruplari(profil).contains('KPSS') => (20, 30),
+        _ when birlesikMi(profil) => (10, 18),
         _ => switch (yas) {
             final int y when y <= 8 => (2, 4),
             final int y when y <= 10 => (4, 7),

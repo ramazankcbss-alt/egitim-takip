@@ -1,8 +1,15 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:egitim_takip/osym.dart';
 import 'package:egitim_takip/screens/ogrenci_profil.dart';
 import 'package:egitim_takip/services/oneri_motoru.dart' show osymKonuDersi;
 import 'package:egitim_takip/services/osym_ayristirici.dart';
+import 'package:egitim_takip/services/ags_icerik.dart';
 import 'package:egitim_takip/services/plan_motoru.dart';
+import 'package:egitim_takip/services/program_db.dart';
+import 'package:egitim_takip/widgets/common.dart' show DersAyari;
+import 'package:egitim_takip/widgets/kitap_bulucu.dart' show hazirListeKapsami;
 import 'package:egitim_takip/services/takip_dersleri.dart';
 import 'package:egitim_takip/calisma_donemi.dart';
 import 'package:egitim_takip/ozel_sinav.dart';
@@ -112,6 +119,8 @@ void main() {
     }
     expect(ben, containsAll(['plan', 'program', 'soru', 'oneriler']));
     expect(ids('AGS', 'Üniversite Mezunu'), contains('ags'));
+    expect(ben, contains('hazirlik'));
+    expect(ids('YKS', 'Mezun'), isNot(contains('hazirlik')));
     expect(ids('LGS', '8. Sınıf'), containsAll(['hiz', 'okul']));
   });
 
@@ -172,6 +181,99 @@ void main() {
       final yakin = plan([tarihli(DateTime(2027, 1, 20))])['Özel Ders']!;
       expect(yakin, greaterThan(uzak));
       expect(plan([tarihli(DateTime(2027, 1, 3))]).containsKey('Özel Ders'), isFalse);
+    });
+  });
+
+  test('Birleşik hedefler', () {
+    expect(hedefKodu({'KPSS', 'ADL', 'ALES'}), 'ALES_KPSS_ADL');
+    expect(hedefAdi('ALES_KPSS_ADL'), 'ALES + KPSS + Adalet');
+    expect(hedefAdi('YKS'), 'YKS');
+    expect(sinavGruplari('ADL'), isEmpty);
+    expect(birlesikMi('okul') || birlesikMi('') || birlesikMi('AGS'), isFalse);
+    expect(dersOnerisi('Mezun', 'ADL', ''), aofAdaletDersleri);
+    expect(calismaDonemi('KPSS', DateTime(2027)), isNull);
+    expect(calismaDonemi('KPSS_ADL', DateTime(2027))!.ad, contains('Adalet'));
+  });
+
+  test('KPSS A ve B grubu', () {
+    List<String> g(String grup) =>
+        [for (final s in siradakiSinavlar('KPSS', DateTime(2027), kpssGrup: grup)) s.grup];
+    expect(g(''), ['KPSS']);
+    expect(g('A'), ['KPSS', kpssAGrubu]);
+    expect(g('AB'), ['KPSS', kpssAGrubu]);
+    expect(g('B'), isEmpty);
+    expect(kpssGrubu('Önlisans', 'A'), 'B');
+    final a = OgrenciAyarlari(
+        sinif: 'Mezun', hedef: 'ALES', alan: '', dersler: const [], kpssGrup: 'A');
+    expect(a.toMap()['kpssGrup'], '');
+    expect(osymTuru('KPSSA')!.testler, hasLength(10));
+    final t = TakipDersleri.ayarlardan('KPSS', 'Mezun', 'Lisans',
+        [...dersOnerisi('Mezun', 'KPSS', 'Lisans'), 'Hukuk (KPSS A)']);
+    expect(t.konular['Hukuk (KPSS A)'], contains('İdare Hukuku'));
+  });
+
+  test('Kitap listesi seçilen sınavlara göre', () {
+    DersAyari.sinif = 'Üniversite Mezunu';
+    DersAyari.hedef = 'ALES_KPSS_ADL';
+    expect(hazirListeKapsami().kaynaklar, ['ALES', 'KPSS', 'Adalet']);
+    DersAyari.kpssGrup = 'A';
+    DersAyari.ozelSinavlar = [ozelSinavSablonlari.first.ad];
+    expect(hazirListeKapsami().kaynaklar, containsAll(['KPSS A', 'Zirai ilaç']));
+    DersAyari.kpssGrup = '';
+    DersAyari.ozelSinavlar = const [];
+    DersAyari.hedef = 'LGS';
+    DersAyari.sinif = '8. Sınıf';
+    expect(hazirListeKapsami().kaynaklar, ['MEB', 'Tonguç']);
+    DersAyari.hedef = '';
+    DersAyari.sinif = '';
+    final l = jsonDecode(File('assets/sinav_kitaplari.json').readAsStringSync()) as List;
+    expect({for (final k in l) k['kaynak']}, {'ALES', 'KPSS', 'KPSS A', 'Adalet', 'Zirai ilaç'});
+  });
+
+  test('Hazırlık içeriği: ders, test ve konu adları tanımlarla uyumlu', () {
+    final ic = AgsIcerik.oku(
+        jsonDecode(File('assets/hazirlik_icerik.json').readAsStringSync()) as Map);
+    expect(ic.sorular.length, greaterThan(250));
+    for (final s in ic.sorular) {
+      final d = ic.ders(s.ders)!;
+      if (d.sinav == 'AOF') {
+        expect(aofAdaletDersleri, contains(d.takip));
+      } else {
+        expect(osymTuru(d.sinav)!.test(d.test)!.konular, contains(s.konu), reason: s.id);
+      }
+    }
+    for (final x in ['ALES', 'KPSS', 'AOF']) {
+      final d = ic.denemeler.where((d) => d.sinav == x).toList();
+      expect(d.length, greaterThanOrEqualTo(2));
+      final ids = [for (final y in d) ...y.sorular.map((s) => s.id)];
+      expect(ids.toSet().length, ids.length);
+      expect(d.every((y) => y.sorular.length >= 20), isTrue);
+    }
+  });
+
+  group('Çalışan programı', () {
+    ProgramEtkinligi is_() => ProgramEtkinligi(
+        id: 'is', ad: 'İş', tur: 'is', gunler: [0, 1, 2, 3, 4], bas: 480, bit: 1080, createdBy: '');
+    GunAnalizi gun(String zaman, int g, {int kalkis = 330}) => ZamanMotoru(
+            [is_()], GunDuzeni.yetiskin.kopya({'calismaZamani': zaman, 'haftaIciKalkis': kalkis}))
+        .analiz(g);
+
+    test('tercih edilen saate yerleşir', () {
+      expect(gun('aksam', 0).calisma, isNotEmpty);
+      expect(gun('aksam', 0).calisma.every((c) => c.bas >= 1080), isTrue);
+      expect(gun('sabah', 0).calisma.first.bas, lessThan(480));
+      final iki = gun('ikisi', 0).calisma;
+      expect(iki.first.bas, lessThan(480));
+      expect(iki.last.bas, greaterThan(1080));
+      expect(gun('aksam', 0).telefon, isEmpty);
+      expect(gun('aksam', 5).calismaDk, 180);
+    });
+
+    test('kayıt gidiş dönüş ve öğrenci varsayılanı', () {
+      final d = GunDuzeni.fromMap(GunDuzeni.yetiskin.toMap());
+      expect(d.toMap(), GunDuzeni.yetiskin.toMap());
+      expect(GunDuzeni.fromMap(null).toMap(), const GunDuzeni().toMap());
+      expect(const GunDuzeni().calismaZamani, '');
     });
   });
 }

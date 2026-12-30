@@ -1,3 +1,5 @@
+import 'osym.dart';
+
 /// Birden çok hedefi (ALES, KPSS, AÖF dersleri) birlikte yürüten profiller için
 /// AÖF dersleri ve sınav takvimine göre ders ağırlıkları.
 
@@ -16,6 +18,9 @@ const _uniteler = [
 
 /// AÖF dersi ise konu (ünite) listesi, değilse null.
 List<String>? aofKonulari(String ders) => ders.endsWith('(AÖF)') ? _uniteler : null;
+
+/// Konuları sabit olan dersler: AÖF üniteleri ve KPSS A Grubu alan dersleri.
+List<String>? sabitKonular(String ders) => aofKonulari(ders) ?? kpssAKonulari[ders];
 
 class CalismaDonemi {
   const CalismaDonemi(this.ad, this.son, this.agirliklar);
@@ -71,11 +76,13 @@ final _kpss = CalismaDonemi('KPSS ağırlıklı', DateTime(2027, 9, 12), const {
 /// takvim bittiğinde null (dersler eşit ağırlıkla planlanır).
 CalismaDonemi? calismaDonemi(String hedef, DateTime gun) {
   final g = DateTime(gun.year, gun.month, gun.day);
-  final donemler = switch (hedef) {
-    'ALES_KPSS_ADL' => [_ales, _aof, _kpss],
-    'ALES_KPSS' => [_ales, _kpss],
-    _ => const <CalismaDonemi>[],
-  };
+  final p = hedefParcalari(hedef);
+  final cok = birlesikMi(hedef) && p.length > 1;
+  final donemler = [
+    if (cok && p.contains('ALES')) _ales,
+    if (p.contains('ADL')) _aof,
+    if (cok && p.contains('KPSS')) _kpss,
+  ];
   for (final d in donemler) {
     if (!g.isAfter(d.son)) return d;
   }

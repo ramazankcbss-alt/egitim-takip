@@ -101,6 +101,8 @@ class KitapKatalog {
     'MEB': 'assets/meb_kitaplari.json',
     'Tonguç': 'assets/tonguc_kitaplari.json',
     'AGS': 'assets/ags_kitaplari.json',
+    // Kaynağı kitabın kendi satırında: ALES, KPSS, KPSS A, Adalet, Zirai ilaç
+    'Sınav': 'assets/sinav_kitaplari.json',
   };
 
   static List<HazirKitap>? _hazir;
@@ -114,7 +116,7 @@ class KitapKatalog {
         final liste = jsonDecode(await rootBundle.loadString(e.value));
         for (final m in (liste as List).whereType<Map<String, dynamic>>()) {
           l.add(HazirKitap(
-            kaynak: e.key,
+            kaynak: (m['kaynak'] ?? e.key).toString(),
             sinif: m['sinif'] is num ? (m['sinif'] as num).toInt() : 0,
             secmeli: m['secmeli'] == true,
             tur: (m['tur'] ?? '').toString(),

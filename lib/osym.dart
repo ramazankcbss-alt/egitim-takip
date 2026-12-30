@@ -152,6 +152,23 @@ const _alesSozel = [
   'Türkçe: Sözel Mantık',
 ];
 
+/// KPSS A Grubu alan bilgisi dersleri ve ana konuları.
+const kpssADersleri = [
+  'Hukuk (KPSS A)', 'İktisat (KPSS A)', 'Maliye (KPSS A)', 'Muhasebe (KPSS A)',
+  'İşletme (KPSS A)', 'Çalışma Ekonomisi (KPSS A)', 'Ekonometri (KPSS A)',
+  'İstatistik (KPSS A)', 'Kamu Yönetimi (KPSS A)', 'Uluslararası İlişkiler (KPSS A)',
+];
+const kpssAKonulari = <String, List<String>>{
+  'Hukuk (KPSS A)': ['Anayasa Hukuku', 'İdare Hukuku', 'Ceza Hukuku', 'Medeni Hukuk',
+    'Borçlar Hukuku', 'Ticaret Hukuku', 'İcra ve İflas Hukuku'],
+  'İktisat (KPSS A)': ['Mikro İktisat', 'Makro İktisat', 'Para, Banka ve Kredi',
+    'Uluslararası İktisat', 'Büyüme ve Kalkınma', 'Türkiye Ekonomisi', 'İktisadi Doktrinler'],
+  'Maliye (KPSS A)': ['Maliye Teorisi', 'Kamu Harcamaları', 'Kamu Gelirleri', 'Devlet Borçları',
+    'Bütçe', 'Maliye Politikası', 'Vergi Hukuku'],
+  'Muhasebe (KPSS A)': ['Genel Muhasebe', 'Dönem Sonu İşlemleri', 'Mali Tablolar Analizi',
+    'Maliyet Muhasebesi'],
+};
+
 final osymSinavlari = <OsymSinavTuru>[
   OsymSinavTuru(
     id: 'TYT',
@@ -265,6 +282,18 @@ final osymSinavlari = <OsymSinavTuru>[
           renk: Color(0xFF3949AB), takmaAdlar: ['Öğretmenlik Alan Bilgisi', 'ÖABT']),
     ],
   ),
+  OsymSinavTuru(
+    id: 'KPSSA',
+    ad: 'KPSS A - Alan Bilgisi',
+    grup: kpssAGrubu,
+    aciklama: 'Yalnız girdiğin testleri doldur',
+    puanlar: ['KPSS A'],
+    testler: [
+      for (final (i, d) in kpssADersleri.indexed)
+        OsymTest('a$i', d.substring(0, d.indexOf(' (')), 40, kpssAKonulari[d] ?? const [],
+            renk: Colors.primaries[i % Colors.primaries.length]),
+    ],
+  ),
 ];
 
 OsymSinavTuru? osymTuru(String id) {
@@ -276,18 +305,39 @@ OsymSinavTuru? osymTuru(String id) {
 
 const osymGruplari = ['YKS', 'KPSS', 'ALES', 'AGS'];
 
+/// Birlikte seçilebilen hedefler. Hedef kodu bunların '_' ile birleşimidir
+/// (ör. 'ALES_KPSS_ADL'); ADL = Açıköğretim Adalet dersleri.
+const birlesikHedefler = <(String, String)>[
+  ('ALES', 'ALES'),
+  ('KPSS', 'KPSS'),
+  ('ADL', 'Adalet (AÖF)'),
+];
+
+Set<String> hedefParcalari(String hedef) => hedef.split('_').toSet();
+
+bool birlesikMi(String hedef) =>
+    hedefParcalari(hedef).every((p) => birlesikHedefler.any((b) => b.$1 == p));
+
+/// Seçilen parçalardan hedef kodu (sıra sabittir).
+String hedefKodu(Set<String> parcalar) =>
+    [for (final b in birlesikHedefler) if (parcalar.contains(b.$1)) b.$1].join('_');
+
 /// Hedefin kapsadığı ÖSYM sınav grupları ('ALES_KPSS' ikisini birden kapsar);
 /// LGS ve okul için boş.
-Set<String> sinavGruplari(String hedef) => switch (hedef) {
-      'ALES_KPSS' || 'ALES_KPSS_ADL' => const {'ALES', 'KPSS'},
-      _ => osymGruplari.contains(hedef) ? {hedef} : const {},
-    };
+Set<String> sinavGruplari(String hedef) =>
+    hedefParcalari(hedef).where(osymGruplari.contains).toSet();
 
-String hedefAdi(String hedef) => switch (hedef) {
-      'ALES_KPSS' => 'ALES + KPSS',
-      'ALES_KPSS_ADL' => 'ALES + KPSS + Adalet',
-      _ => hedef,
-    };
+String hedefAdi(String hedef) => birlesikMi(hedef)
+    ? [for (final p in hedefParcalari(hedef)) p == 'ADL' ? 'Adalet' : p].join(' + ')
+    : hedef;
+
+/// KPSS'de A Grubu alan bilgisi testleri ayrı bir sınav grubudur.
+const kpssAGrubu = 'KPSS A';
+
+/// Geçerli KPSS grubu: '' (seçilmedi), 'A', 'B' ya da 'AB'. Ön lisans ve
+/// ortaöğretim düzeyinde yalnız B Grubu vardır.
+String kpssGrubu(String alan, String secilen) =>
+    alan == 'Önlisans' || alan == 'Ortaöğretim' ? 'B' : secilen;
 
 /// ÖSYM 2027 sınav takvimi: grup, ad, sınav günü, başvuru başlangıcı ve bitişi.
 class SinavGunu {
@@ -309,6 +359,8 @@ final sinavTakvimi = <SinavGunu>[
       DateTime(2027, 7, 12),
       aciklama: 'Tarihler değişebilir. Yaz okulu ya da ek sınav hakkınızı önce AÖF '
           'bürosundan doğrulayın.'),
+  SinavGunu(kpssAGrubu, 'KPSS A Alan Bilgisi (18–19 Eylül)', DateTime(2027, 9, 18),
+      DateTime(2027, 7, 8), DateTime(2027, 7, 19)),
   SinavGunu('KPSS', 'KPSS Lisans GY-GK (A Grubu)', DateTime(2027, 9, 12), DateTime(2027, 7, 8),
       DateTime(2027, 7, 19),
       aciklama: '2027 sınavı yalnız A Grubu içindir. B Grubu (KPSSP3), ön lisans ve '
@@ -316,10 +368,16 @@ final sinavTakvimi = <SinavGunu>[
 ];
 
 /// Hedefteki her sınav grubunun sıradaki sınavı (yakından uzağa).
-List<SinavGunu> siradakiSinavlar(String hedef, DateTime simdi) {
+List<SinavGunu> siradakiSinavlar(String hedef, DateTime simdi, {String kpssGrup = ''}) {
   final bugun = DateTime(simdi.year, simdi.month, simdi.day);
   final out = <SinavGunu>[];
-  for (final g in {...sinavGruplari(hedef), if (hedef == 'ALES_KPSS_ADL') 'AOF'}) {
+  final p = hedefParcalari(hedef);
+  for (final g in {
+    // B Grubu 2027'de yapılmıyor; yalnız B seçiliyse A sınavı gösterilmez.
+    ...sinavGruplari(hedef).where((g) => g != 'KPSS' || kpssGrup != 'B'),
+    if (p.contains('KPSS') && kpssGrup.contains('A')) kpssAGrubu,
+    if (p.contains('ADL')) 'AOF',
+  }) {
     for (final s in sinavTakvimi) {
       if (s.grup == g && !s.tarih.isBefore(bugun)) {
         out.add(s);

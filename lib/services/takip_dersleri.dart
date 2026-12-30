@@ -102,7 +102,7 @@ class TakipDersleri {
     }
 
     for (final a in adlar) {
-      final u = aofKonulari(a);
+      final u = sabitKonular(a);
       if (u != null) konular[a] = [...u];
     }
 

@@ -15,10 +15,6 @@ const hedefSinavlar = <(String, String, IconData)>[
   ('okul', 'Okul dersleri', Icons.school_outlined),
   ('LGS', 'LGS', Icons.flag_outlined),
   ('YKS', 'YKS (Üniversite)', Icons.account_balance_outlined),
-  ('KPSS', 'KPSS', Icons.work_outline),
-  ('ALES', 'ALES', Icons.history_edu_outlined),
-  ('ALES_KPSS', 'ALES + KPSS', Icons.join_full_outlined),
-  ('ALES_KPSS_ADL', 'ALES + KPSS + Adalet (AÖF)', Icons.balance_outlined),
   ('AGS', 'AGS / ÖABT (Öğretmenlik)', Icons.co_present_outlined),
 ];
 
@@ -31,6 +27,7 @@ List<(String, String)> secilebilirSekmeler(String hedef, String sinif) {
   final lgs = hedef == 'LGS';
   return [
     if (hedef == 'AGS') ('ags', 'AGS Hazırlık'),
+    if (birlesikMi(hedef)) ('hazirlik', 'Hazırlık (deneme ve sorular)'),
     ('oneriler', 'Önerilerim'),
     if (lgs) ('hiz', 'Hız Çalışması'),
     ('odevler', lgs ? 'Dersane Ödev' : 'Ödevler'),
@@ -66,16 +63,17 @@ List<String> dersOnerisi(String sinif, String hedef, String alan) {
         'DİL' => [...tyt, 'İngilizce', 'Tarih', 'Coğrafya', 'Felsefe', 'Din Kültürü', 'Fizik', 'Kimya', 'Biyoloji'],
         _ => [...tyt, 'Fizik', 'Kimya', 'Biyoloji', 'Tarih', 'Coğrafya', 'Felsefe', 'Din Kültürü'],
       };
-    case 'ALES_KPSS_ADL':
-      return [...dersOnerisi(sinif, 'ALES_KPSS', alan), ...aofAdaletDersleri];
-    case 'ALES':
-      return ['Türkçe', 'Matematik', 'Geometri'];
-    case 'KPSS':
-    case 'ALES_KPSS':
-      return ['Türkçe', 'Matematik', 'Geometri', 'Tarih', 'Coğrafya', 'Vatandaşlık', 'Güncel Bilgiler'];
     case 'AGS':
       return ['Sözel Yetenek', 'Sayısal Yetenek', 'Tarih', 'Türkiye Coğrafyası', 'Eğitim Bilimleri',
         'Mevzuat', 'Alan Bilgisi (ÖABT)'];
+  }
+  if (birlesikMi(hedef)) {
+    final p = hedefParcalari(hedef);
+    return [
+      if (p.contains('ALES') || p.contains('KPSS')) ...['Türkçe', 'Matematik', 'Geometri'],
+      if (p.contains('KPSS')) ...['Tarih', 'Coğrafya', 'Vatandaşlık', 'Güncel Bilgiler'],
+      if (p.contains('ADL')) ...aofAdaletDersleri,
+    ];
   }
   // Okul dersleri
   final i = grades.indexOf(sinif);
@@ -100,8 +98,11 @@ class OgrenciAyarlari {
     this.dogumYili,
     required this.dersler,
     this.gizli = const [],
+    this.kpssGrup = '',
   });
 
+  /// '', 'A', 'B' ya da 'AB'
+  String kpssGrup;
   String sinif;
   String hedef;
   String alan;
@@ -118,6 +119,7 @@ class OgrenciAyarlari {
       dogumYili: s.dogumYili,
       dersler: s.dersler.isNotEmpty ? [...s.dersler] : dersOnerisi(s.grade, hedef, s.alan),
       gizli: [...s.gizliSekmeler],
+      kpssGrup: s.kpssGrup,
     );
   }
 
@@ -133,6 +135,7 @@ class OgrenciAyarlari {
         'dogumYili': dogumYili,
         'dersler': dersler,
         'gizliSekmeler': gizli,
+        'kpssGrup': _kpssVar(hedef) ? kpssGrubu(alan, kpssGrup) : '',
       };
 }
 
@@ -151,6 +154,43 @@ class _OgrenciAyarFormuState extends State<OgrenciAyarFormu> {
   OgrenciAyarlari get a => widget.ayarlar;
 
   void _dersleriYenile() => a.dersler = dersOnerisi(a.sinif, a.hedef, a.alan);
+
+  bool get _aGrubu =>
+      _kpssVar(a.hedef) && kpssGrubu(a.alan, a.kpssGrup).contains('A');
+
+  /// ALES, KPSS ve Adalet birlikte seçilebilir; elle eklenen dersler korunur.
+  void _birlesikSec(String kod, bool ekle) {
+    final p = birlesikMi(a.hedef) ? {...hedefParcalari(a.hedef)} : <String>{};
+    ekle ? p.add(kod) : p.remove(kod);
+    if (p.isEmpty) return; // en az bir hedef kalsın
+    final eski = dersOnerisi(a.sinif, a.hedef, a.alan);
+    setState(() {
+      a.hedef = hedefKodu(p);
+      if (!_kpssVar(a.hedef)) {
+        a.alan = '';
+        a.kpssGrup = '';
+      } else if (!kpssDuzeyleri.contains(a.alan)) {
+        a.alan = 'Lisans';
+      }
+      _aDersleriniAyikla();
+      final yeni = dersOnerisi(a.sinif, a.hedef, a.alan);
+      a.dersler = [
+        ...yeni,
+        ...a.dersler.where((d) => !eski.contains(d) && !yeni.contains(d)),
+      ];
+    });
+  }
+
+  void _grupSec(String g, bool ekle) => setState(() {
+        final l = {...a.kpssGrup.split('').where((x) => x.isNotEmpty)};
+        ekle ? l.add(g) : l.remove(g);
+        a.kpssGrup = (l.toList()..sort()).join();
+        _aDersleriniAyikla();
+      });
+
+  void _aDersleriniAyikla() {
+    if (!_aGrubu) a.dersler = a.dersler.where((d) => !kpssADersleri.contains(d)).toList();
+  }
 
   Future<void> _dersEkle() async {
     final c = TextEditingController();
@@ -182,6 +222,7 @@ class _OgrenciAyarFormuState extends State<OgrenciAyarFormu> {
     final tumDersler = {
       ...a.dersler,
       ...dersOnerisi(a.sinif, a.hedef, a.alan),
+      if (_aGrubu) ...kpssADersleri,
     }.toList();
     final sekmeler = secilebilirSekmeler(a.hedef, a.sinif);
     final gizliSayisi = sekmeler.where((s) => a.gizli.contains(s.$1)).length;
@@ -216,8 +257,24 @@ class _OgrenciAyarFormuState extends State<OgrenciAyarFormu> {
                 onSelected: (_) => setState(() {
                   a.hedef = h.$1;
                   a.alan = h.$1 == 'YKS' ? 'SAY' : (_kpssVar(h.$1) ? 'Lisans' : '');
+                  a.kpssGrup = '';
                   _dersleriYenile();
                 }),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Text('ALES, KPSS ve Adalet birlikte seçilebilir:', style: TextStyle(fontSize: 12)),
+        const SizedBox(height: 4),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final b in birlesikHedefler)
+              FilterChip(
+                label: Text(b.$2),
+                selected: birlesikMi(a.hedef) && hedefParcalari(a.hedef).contains(b.$1),
+                onSelected: (v) => _birlesikSec(b.$1, v),
               ),
           ],
         ),
@@ -235,10 +292,39 @@ class _OgrenciAyarFormuState extends State<OgrenciAyarFormu> {
                   selected: a.alan == x,
                   onSelected: (_) => setState(() {
                     a.alan = x;
-                    _dersleriYenile();
+                    if (a.hedef == 'YKS') {
+                      _dersleriYenile();
+                    } else {
+                      _aDersleriniAyikla();
+                    }
                   }),
                 ),
             ],
+          ),
+        ],
+        if (_kpssVar(a.hedef) && a.alan == 'Lisans') ...[
+          const SizedBox(height: 12),
+          const Text('KPSS grubu', style: TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            children: [
+              for (final g in const ['A', 'B'])
+                FilterChip(
+                  label: Text('$g Grubu'),
+                  selected: a.kpssGrup.contains(g),
+                  onSelected: (v) => _grupSec(g, v),
+                ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'A Grubu: uzman, müfettiş ve denetçi yardımcılığı gibi kariyer kadroları. Genel '
+            'yetenek ve genel kültüre ek olarak alan bilgisi testleri vardır; alan derslerini '
+            'aşağıdan seç.\n'
+            'B Grubu: mühendis, memur ve diğer kadrolar (KPSSP3). Yalnız genel yetenek ve '
+            'genel kültür sorulur.',
+            style: TextStyle(fontSize: 12),
           ),
         ],
         const SizedBox(height: 16),

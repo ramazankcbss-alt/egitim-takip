@@ -10,3 +10,4 @@ pubspec.lock
 .vscode/
 # CI'da oluşturulan Android klasörü
 android/
+__pycache__/

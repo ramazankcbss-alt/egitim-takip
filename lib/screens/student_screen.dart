@@ -15,6 +15,7 @@ import 'modules/hiz_tab.dart';
 import 'modules/koc_tab.dart';
 import 'modules/oneriler_tab.dart';
 import 'modules/ags_tab.dart';
+import 'modules/hazirlik_tab.dart';
 import 'modules/osym_tab.dart';
 import 'modules/overview_tab.dart';
 import 'modules/plan_tab.dart';
@@ -77,6 +78,7 @@ class _StudentScreenState extends State<StudentScreen> {
         final lgs = hedef == 'LGS' ||
             (s.hedefSinav.isEmpty && ortaokulVeAlti(s.grade) && !okulDisi(s.grade));
         final osym = sinavGruplari(hedef).isNotEmpty ||
+            birlesikMi(hedef) ||
             (s.hedefSinav.isEmpty && !ortaokulVeAlti(s.grade));
         final gizli = s.gizliSekmeler.toSet();
         DersAyari.aktif = s.dersler.isEmpty
@@ -87,6 +89,8 @@ class _StudentScreenState extends State<StudentScreen> {
               }.toList();
         DersAyari.sinif = s.grade;
         DersAyari.hedef = hedef;
+        DersAyari.kpssGrup = kpssGrubu(s.alan, s.kpssGrup);
+        DersAyari.ozelSinavlar = [for (final x in s.ozelSinavlar) x.ad];
         bool acik(String id) => !gizli.contains(id);
         final sekmeler = <(Tab, Widget)>[
           (const Tab(icon: Icon(Icons.dashboard_outlined), text: 'Özet'), OverviewTab(student: s, me: me)),
@@ -99,6 +103,9 @@ class _StudentScreenState extends State<StudentScreen> {
                     me: me,
                     hedef: hedef,
                     varsayilanGrup: osymGruplari.contains(hedef) ? hedef : null)),
+          if (birlesikMi(hedef) && acik('hazirlik'))
+            (const Tab(icon: Icon(Icons.local_fire_department_outlined), text: 'Hazırlık'),
+                HazirlikTab(key: ValueKey(hedef), student: s, me: me, hedef: hedef)),
           if (hedef == 'AGS' && acik('ags'))
             (const Tab(icon: Icon(Icons.local_fire_department_outlined), text: 'AGS Hazırlık'), AgsTab(student: s, me: me)),
           if (lgs)
@@ -143,7 +150,10 @@ class _StudentScreenState extends State<StudentScreen> {
                   Text(
                       [
                         s.grade,
-                        if (hedef != 'okul') hedefAdi(hedef) + (s.alan.isEmpty ? '' : ' ${s.alan}'),
+                        if (hedef != 'okul') hedefAdi(hedef) + (s.alan.isEmpty ? '' : ' ${s.alan}') +
+                              (sinavGruplari(hedef).contains('KPSS') && s.kpssGrup.isNotEmpty
+                                  ? ' (${s.kpssGrup.split('').join(' ve ')} Grubu)'
+                                  : ''),
                         if (s.yas != null) '${s.yas} yaş',
                       ].join(' • '),
                       style: Theme.of(context).textTheme.bodySmall),

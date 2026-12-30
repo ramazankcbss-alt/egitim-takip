@@ -48,7 +48,7 @@ class _OnerilerTabState extends State<OnerilerTab> {
   late final _odevler = LiveValue(Db.homeworks(sid));
   late final _plan = LiveValue(TakipDb.plan(sid, haftaAnahtari(DateTime.now())));
   late final _etkinlikler = LiveValue(ProgramDb.etkinlikler(sid));
-  late final _duzen = LiveValue(ProgramDb.duzen(sid));
+  late final _duzen = LiveValue(ProgramDb.duzen(sid, yetiskin: okulDisi(widget.student.grade)));
   late final _osym = LiveValue(OsymDb.sonuclar(sid));
   bool _tumKonular = false;
 
@@ -122,7 +122,7 @@ class _OnerilerTabState extends State<OnerilerTab> {
     final dersRenk = {for (final d in r.dersler) d.ders.ad: d.ders};
     final kaynakMetni = switch (_profil) {
       'LGS' => 'son 3 LGS denemesi, ',
-      'YKS' || 'KPSS' || 'AGS' || 'ALES' || 'ALES_KPSS' || 'ALES_KPSS_ADL' =>
+      _ when sinavGruplari(_profil).isNotEmpty =>
         'son ${hedefAdi(_profil)} sınav ve deneme sonuçları (konu eksikleriyle), ',
       _ => '',
     };
@@ -130,7 +130,7 @@ class _OnerilerTabState extends State<OnerilerTab> {
     final baslik = switch (profil) {
       'LGS' => 'LGS hazırlığı',
       'YKS' => 'YKS hazırlığı${s.alan.isEmpty ? '' : ' (${s.alan})'}',
-      'KPSS' || 'ALES' || 'ALES_KPSS' || 'ALES_KPSS_ADL' => '${hedefAdi(profil)} hazırlığı',
+      _ when birlesikMi(profil) => '${hedefAdi(profil)} hazırlığı',
       'AGS' => 'AGS / ÖABT hazırlığı',
       _ => '${s.grade} okul dersleri',
     };

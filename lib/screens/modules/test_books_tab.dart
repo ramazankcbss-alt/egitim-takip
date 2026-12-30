@@ -67,6 +67,13 @@ class _TestBooksTabState extends State<TestBooksTab> {
                     _ => 'Henüz test kitabı yok.\n"Test Kitabı Ekle" butonuyla aldığınız '
                         'kitabı konularıyla birlikte ekleyin.',
                   },
+                ),
+              if (secili.isEmpty && _durum != 'bitti')
+                OnerilenKitapDugmesi(
+                  secildi: (k) => Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => AddTestBookScreen(
+                        student: widget.student, me: widget.me, ilk: k),
+                  )),
                 )
               else
                 ...secili.map((b) => _TestBookCard(
@@ -570,7 +577,10 @@ class _TopicDialogState extends State<_TopicDialog> {
 // Test kitabı ekleme ekranı
 // ---------------------------------------------------------------------------
 class AddTestBookScreen extends StatefulWidget {
-  const AddTestBookScreen({super.key, required this.student, required this.me});
+  const AddTestBookScreen({super.key, required this.student, required this.me, this.ilk});
+
+  /// Hazır listeden seçilip gelen kitap.
+  final KatalogKitap? ilk;
 
   final Student student;
   final AppUser me;
@@ -601,6 +611,17 @@ class _AddTestBookScreenState extends State<AddTestBookScreen> {
   String _isbn = '';
   bool _istek = false;
 
+  @override
+  void initState() {
+    super.initState();
+    final k = widget.ilk;
+    if (k != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _kitapSecildi(k);
+      });
+    }
+  }
+
   /// Barkoddan / aramadan gelen kitap: formu (konular dahil) doldurur,
   /// bilgiler tamsa hemen kaydeder.
   void _kitapSecildi(KatalogKitap k) {
@@ -608,7 +629,9 @@ class _AddTestBookScreenState extends State<AddTestBookScreen> {
       _isbn = k.isbn;
       if (k.title.isNotEmpty) _title.text = k.title;
       if (k.publisher.isNotEmpty) _publisher.text = k.publisher;
-      if (subjects.contains(k.subject)) _subject = k.subject;
+      if (subjects.contains(k.subject) || DersAyari.aktif.contains(k.subject)) {
+        _subject = k.subject;
+      }
       if (k.totalPages > 0) _pages.text = '${k.totalPages}';
       if (k.topics.isNotEmpty) {
         final eski = List.of(_rows);

@@ -1,0 +1,5367 @@
+{
+ "dersler": [
+  {
+   "id": "aof-anayasa",
+   "sinav": "AOF",
+   "test": "",
+   "ad": "Anayasa Hukuku",
+   "takip": "Anayasa Hukuku (AÖF)",
+   "konular": [
+    {
+     "ad": "Anayasa Kavramı ve Türk Anayasa Tarihi",
+     "ozet": "İlk Osmanlı anayasası 1876 tarihli Kanun-ı Esasi'dir. 1921 Anayasası meclis hükümeti sistemini benimsedi. 1924 Anayasası Cumhuriyet'in ilk anayasasıdır. 1961 Anayasası Anayasa Mahkemesini kurdu ve iki meclisli yapı getirdi (Millet Meclisi, Cumhuriyet Senatosu). 1982 Anayasası yürürlüktedir; 2017 değişikliğiyle Cumhurbaşkanlığı hükûmet sistemine geçildi."
+    },
+    {
+     "ad": "Temel İlkeler ve Değiştirilme",
+     "ozet": "İlk üç madde değiştirilemez, değiştirilmesi teklif edilemez (md. 4). Anayasa değişikliğini üye tamsayısının en az üçte biri (200) teklif eder; kabul için en az beşte üç (360) ve gizli oy gerekir. 360-399 oyla kabul edilen değişiklik, Meclise geri gönderilmezse halkoyuna sunulur."
+    },
+    {
+     "ad": "Temel Hak ve Özgürlükler",
+     "ozet": "Haklar özlerine dokunulmadan, yalnız Anayasa'nın ilgili maddesindeki sebeplerle ve ancak kanunla sınırlanır; sınırlama ölçülülük ilkesine aykırı olamaz (md. 13). Olağanüstü hâlde bile yaşama hakkı, işkence yasağı, düşünceyi açıklamaya zorlanamama, suç ve cezaların geçmişe yürümemesi ve masumiyet karinesi korunur (md. 15)."
+    },
+    {
+     "ad": "Yasama",
+     "ozet": "TBMM 600 milletvekilinden oluşur; seçimler 5 yılda bir Cumhurbaşkanı seçimiyle aynı gün yapılır. Milletvekili seçilme yaşı 18'dir. Bilgi edinme ve denetim yolları: meclis araştırması, genel görüşme, meclis soruşturması ve yazılı soru. Gensoru 2017'de kaldırıldı."
+    },
+    {
+     "ad": "Yürütme",
+     "ozet": "Yürütme yetkisi Cumhurbaşkanınındır. Görev süresi 5 yıldır; bir kimse en fazla iki defa seçilebilir. Aday, 40 yaşını doldurmuş ve yükseköğrenim yapmış olmalıdır. Temel haklar, kişi hakları ve siyasi haklar Cumhurbaşkanlığı kararnamesiyle düzenlenemez; kanunla çatışırsa kanun uygulanır."
+    },
+    {
+     "ad": "Yargı",
+     "ozet": "Anayasa Mahkemesi 15 üyelidir; üyelerin görev süresi 12 yıldır ve yeniden seçilemezler. Hâkimler ve Savcılar Kurulu 13 üyelidir, başkanı Adalet Bakanıdır. Bireysel başvuru için olağan kanun yolları tüketilmelidir."
+    }
+   ]
+  },
+  {
+   "id": "aof-ceza",
+   "sinav": "AOF",
+   "test": "",
+   "ad": "Ceza Hukuku Bilgisi",
+   "takip": "Ceza Hukuku Bilgisi (AÖF)",
+   "konular": [
+    {
+     "ad": "Temel İlkeler",
+     "ozet": "Kanunilik: Kanunun açıkça suç saymadığı fiil için ceza verilemez; suç ve ceza içeren hükümlerde kıyas yapılamaz. İdarenin düzenleyici işlemleriyle suç ve ceza konulamaz. Sonradan yürürlüğe giren kanun failin lehineyse uygulanır."
+    },
+    {
+     "ad": "Suçun Unsurları ve Kusurluluk",
+     "ozet": "Kast, suçun kanuni unsurlarının bilerek ve istenerek gerçekleştirilmesidir. Sonucu öngörüp kabullenmek olası kast, öngörüp istememek bilinçli taksirdir. Taksirle işlenen fiil ancak kanunun açıkça belirttiği hâllerde cezalandırılır."
+    },
+    {
+     "ad": "Ceza Sorumluluğunu Etkileyen Nedenler",
+     "ozet": "12 yaşını doldurmamış çocuğun ceza sorumluluğu yoktur. 12-15 yaş arasında algılama ve davranışlarını yönlendirme yeteneğine bakılır; 15-18 yaş arasında ceza indirilir. Meşru savunma, hakkın kullanılması ve ilgilinin rızası hukuka uygunluk nedenidir."
+    },
+    {
+     "ad": "Teşebbüs, İştirak ve İçtima",
+     "ozet": "Elverişli hareketlerle icraya başlayıp elde olmayan nedenlerle tamamlayamayan teşebbüsten sorumludur. Kendi isteğiyle vazgeçen, gönüllü vazgeçme hükmünden yararlanır. Azmettiren, işlenen suçun cezasıyla cezalandırılır. Bir fiille birden fazla farklı suç oluşursa en ağır ceza verilir (fikri içtima)."
+    },
+    {
+     "ad": "Yaptırımlar",
+     "ozet": "Cezalar hapis ve adli para cezasıdır. Hapis; ağırlaştırılmış müebbet, müebbet ve süreli hapistir. Süreli hapis, kanunda aksi yazmadıkça bir aydan az, yirmi yıldan fazla olamaz. Bir yıl ve daha az süreli hapis, kısa süreli hapistir ve seçenek yaptırımlara çevrilebilir."
+    }
+   ]
+  },
+  {
+   "id": "aof-inkilap",
+   "sinav": "AOF",
+   "test": "",
+   "ad": "Atatürk İlkeleri ve İnkılap Tarihi I",
+   "takip": "Atatürk İlkeleri ve İnkılap Tarihi I (AÖF)",
+   "konular": [
+    {
+     "ad": "Osmanlı'nın Son Dönemi",
+     "ozet": "1908'de II. Meşrutiyet ilan edildi, 1909'da 31 Mart Olayı yaşandı. Trablusgarp Savaşı Uşi Antlaşması'yla (1912) bitti. Balkan Savaşları'yla Balkan topraklarının büyük bölümü kaybedildi. I. Dünya Savaşı'ndan Mondros Ateşkes Antlaşması'yla (30 Ekim 1918) çıkıldı."
+    },
+    {
+     "ad": "Millî Mücadele'ye Hazırlık",
+     "ozet": "Mustafa Kemal 19 Mayıs 1919'da Samsun'a çıktı. Havza Genelgesi, Amasya Genelgesi (22 Haziran), Erzurum Kongresi (23 Temmuz), Sivas Kongresi (4 Eylül) ve Amasya Görüşmeleri (Ekim) izledi. Misakımillî 28 Ocak 1920'de Son Osmanlı Mebusan Meclisinde kabul edildi."
+    },
+    {
+     "ad": "TBMM'nin Açılması ve Cepheler",
+     "ozet": "TBMM 23 Nisan 1920'de açıldı. Doğu'da Gümrü Antlaşması (3 Aralık 1920) ilk siyasi başarıdır. I. İnönü'den sonra 1921 Anayasası, Londra Konferansı, Moskova Antlaşması ve İstiklal Marşı'nın kabulü geldi. Sakarya (Ağustos-Eylül 1921) ve Büyük Taarruz (26-30 Ağustos 1922) savaşın sonucunu belirledi."
+    },
+    {
+     "ad": "Mudanya'dan Lozan'a",
+     "ozet": "Mudanya Ateşkes Antlaşması 11 Ekim 1922'de imzalandı. Saltanat 1 Kasım 1922'de kaldırıldı. Lozan Barış Antlaşması 24 Temmuz 1923'te imzalandı; Musul (Irak sınırı) sonraya bırakıldı ve 1926 Ankara Antlaşması'yla çözüldü."
+    }
+   ]
+  },
+  {
+   "id": "aof-turkdili",
+   "sinav": "AOF",
+   "test": "",
+   "ad": "Türk Dili I",
+   "takip": "Türk Dili I (AÖF)",
+   "konular": [
+    {
+     "ad": "Dil ve Türkçenin Yeri",
+     "ozet": "Türkçe yapı bakımından sondan eklemeli (bitişken) dillerdendir; köken bakımından Altay dilleri içinde ele alınır. Türkçenin bilinen ilk yazılı metinleri Orhun Yazıtları'dır (VIII. yüzyıl)."
+    },
+    {
+     "ad": "Türkçenin Tarihî Gelişimi",
+     "ozet": "Dönemler: Köktürkçe, Uygurca, Karahanlı Türkçesi, Harezm Türkçesi, Çağatayca, Eski Anadolu Türkçesi, Osmanlı Türkçesi, Türkiye Türkçesi. Divanu Lugati't-Türk'ü Kâşgarlı Mahmud, Kutadgu Bilig'i Yusuf Has Hacib yazdı. Yeni Türk harfleri 1 Kasım 1928'de kabul edildi; Türk Dil Kurumu 12 Temmuz 1932'de kuruldu."
+    },
+    {
+     "ad": "Ses Bilgisi",
+     "ozet": "Türkçede 8 ünlü, 21 ünsüz vardır. Büyük ünlü uyumu kalınlık-incelik uyumudur. Ünsüz benzeşmesinde sert ünsüzle (f, s, t, k, ç, ş, h, p) biten sözcüğe gelen c, d, g sertleşir (kitapçı). Ünsüz yumuşamasında p, ç, t, k iki ünlü arasında b, c, d, ğ olur (kitabı)."
+    },
+    {
+     "ad": "Yazım Kuralları",
+     "ozet": "Bağlaç olan \"de\" ve \"ki\" ayrı yazılır; bulunma eki \"-de\" ve ilgi eki \"-ki\" bitişik yazılır. Soru eki \"mı\" ayrı yazılır. \"Herhangi bir, her şey, hiçbir, birçok\" biçimleri böyledir."
+    },
+    {
+     "ad": "Noktalama",
+     "ozet": "Virgül eş görevli ögeleri, noktalı virgül virgülle ayrılmış türleri ayırır. İki nokta açıklama ya da örnek verilecek cümlenin sonuna, kesme işareti özel adlara gelen çekim eklerinden önce konur. Kurum adlarına gelen ekler kesmeyle ayrılmaz."
+    }
+   ]
+  },
+  {
+   "id": "ales-sayisal",
+   "sinav": "ALES",
+   "test": "sayisal",
+   "ad": "ALES Sayısal",
+   "takip": "",
+   "konular": [
+    {
+     "ad": "Matematik: Temel Kavramlar",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Sayı Basamakları",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Bölme ve Bölünebilme",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: EBOB-EKOK",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Rasyonel Sayılar",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Basit Eşitsizlikler",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Mutlak Değer",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Üslü Sayılar",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Köklü Sayılar",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Çarpanlara Ayırma",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Oran-Orantı",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Denklem Çözme",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Sayı-Kesir Problemleri",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Yaş Problemleri",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Yüzde-Kâr-Zarar",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Hareket Problemleri",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: İşçi-Havuz Problemleri",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Karışım Problemleri",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Kümeler",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Fonksiyonlar",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Permütasyon-Kombinasyon",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Olasılık",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Veri-İstatistik",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: İşlem ve Modüler Aritmetik",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Tablo-Grafik Yorumlama",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Sayısal Mantık",
+     "ozet": ""
+    },
+    {
+     "ad": "Geometri: Açılar ve Üçgenler",
+     "ozet": ""
+    },
+    {
+     "ad": "Geometri: Dörtgenler ve Çokgenler",
+     "ozet": ""
+    },
+    {
+     "ad": "Geometri: Çember ve Daire",
+     "ozet": ""
+    },
+    {
+     "ad": "Geometri: Katı Cisimler",
+     "ozet": ""
+    },
+    {
+     "ad": "Geometri: Analitik",
+     "ozet": ""
+    }
+   ]
+  },
+  {
+   "id": "ales-sozel",
+   "sinav": "ALES",
+   "test": "sozel",
+   "ad": "ALES Sözel",
+   "takip": "",
+   "konular": [
+    {
+     "ad": "Türkçe: Sözcükte Anlam",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Cümlede Anlam",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Cümle Tamamlama",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Anlatım Akışı ve Cümle Sıralama",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Paragrafta Ana Düşünce",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Paragrafta Yardımcı Düşünce",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Uzun Paragraf Soruları",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Sözel Mantık",
+     "ozet": ""
+    }
+   ]
+  },
+  {
+   "id": "kpss-turkce",
+   "sinav": "KPSS",
+   "test": "gy",
+   "ad": "KPSS Türkçe",
+   "takip": "",
+   "konular": [
+    {
+     "ad": "Türkçe: Sözcükte Anlam",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Cümlede Anlam",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Paragraf",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Sözel Mantık",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Ses Bilgisi",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Yazım Kuralları",
+     "ozet": ""
+    },
+    {
+     "ad": "Türkçe: Noktalama İşaretleri",
+     "ozet": ""
+    }
+   ]
+  },
+  {
+   "id": "kpss-matematik",
+   "sinav": "KPSS",
+   "test": "gy",
+   "ad": "KPSS Matematik",
+   "takip": "",
+   "konular": [
+    {
+     "ad": "Matematik: Temel Kavramlar",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Sayı Basamakları",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Bölme ve Bölünebilme",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: EBOB-EKOK",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Rasyonel Sayılar",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Basit Eşitsizlikler",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Mutlak Değer",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Üslü Sayılar",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Köklü Sayılar",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Çarpanlara Ayırma",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Oran-Orantı",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Denklem Çözme",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Sayı-Kesir Problemleri",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Yaş Problemleri",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Yüzde-Kâr-Zarar",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Hareket Problemleri",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: İşçi-Havuz Problemleri",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Karışım Problemleri",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Grafik Problemleri",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Sayısal Mantık",
+     "ozet": ""
+    },
+    {
+     "ad": "Matematik: Geometri",
+     "ozet": ""
+    }
+   ]
+  },
+  {
+   "id": "kpss-tarih",
+   "sinav": "KPSS",
+   "test": "gk",
+   "ad": "KPSS Tarih",
+   "takip": "",
+   "konular": [
+    {
+     "ad": "Tarih: İslamiyet Öncesi Türk Tarihi",
+     "ozet": "Asya Hun, Göktürk ve Uygur devletleri öne çıkar. Kut anlayışına göre yönetme yetkisi hükümdara Tanrı tarafından verilir. Orhun (Göktürk) Yazıtları Türk adının geçtiği ilk Türkçe yazılı belgelerdendir. Uygurlar yerleşik hayata geçen ilk Türk topluluklarındandır."
+    },
+    {
+     "ad": "Tarih: Türk-İslam Devletleri",
+     "ozet": "Büyük Selçuklu Sultanı Alparslan 1071 Malazgirt Savaşı'nda Bizans'ı yenerek Anadolu'nun kapılarını Türklere açtı. Karahanlılar ilk Müslüman Türk devletlerindendir; Kutadgu Bilig ve Divanü Lügati't-Türk bu dönemin eserleridir."
+    },
+    {
+     "ad": "Tarih: Osmanlı Siyasi Tarihi",
+     "ozet": "Kuruluş (1299-1453), Yükselme (1453-1579), Duraklama, Gerileme ve Dağılma dönemleri. II. Mehmed 1453'te İstanbul'u fethetti. Kanuni dönemi en geniş sınırlara yaklaşılan dönemdir. 1839 Tanzimat Fermanı Abdülmecid döneminde ilan edildi."
+    },
+    {
+     "ad": "Tarih: Osmanlı Kültür ve Medeniyeti",
+     "ozet": "Divan-ı Hümayun devlet işlerinin görüşüldüğü en yüksek kuruldur. Tımar sistemi asker yetiştirme ve toprak yönetimini birleştirir. Devşirme sistemiyle Yeniçeri Ocağı'na asker alınırdı."
+    },
+    {
+     "ad": "Tarih: Kurtuluş Savaşı Hazırlık",
+     "ozet": "Amasya Genelgesi (Haziran 1919), Erzurum ve Sivas kongreleri hazırlık dönemidir. Misak-ı Milli, Ocak 1920'de son Osmanlı Mebusan Meclisi'nde kabul edildi. TBMM 23 Nisan 1920'de açıldı."
+    },
+    {
+     "ad": "Tarih: Kurtuluş Savaşı",
+     "ozet": "Doğu cephesinde Ermenilerle imzalanan Gümrü Antlaşması TBMM'nin uluslararası alandaki ilk antlaşmasıdır. Sakarya Meydan Muharebesi'nden sonra Mustafa Kemal'e Mareşal rütbesi ve Gazi unvanı verildi. Büyük Taarruz'un ardından Mudanya Ateşkesi, 1923'te Lozan Barış Antlaşması imzalandı; Musul sorunu Lozan'da çözülemedi."
+    },
+    {
+     "ad": "Tarih: Atatürk İlke ve İnkılapları",
+     "ozet": "Saltanat 1 Kasım 1922'de kaldırıldı, Cumhuriyet 29 Ekim 1923'te ilan edildi, halifelik 1924'te kaldırıldı. Tevhid-i Tedrisat Kanunu (1924) eğitimi birleştirdi. Harf İnkılabı 1928, Soyadı Kanunu 1934'te kabul edildi."
+    },
+    {
+     "ad": "Tarih: Atatürk Dönemi Dış Politika",
+     "ozet": "Lozan'dan kalan sorunlar (Musul, Boğazlar, nüfus mübadelesi) bu dönemde çözülmeye çalışıldı. 1936 Montrö Sözleşmesi ile Boğazlar üzerinde tam egemenlik sağlandı. Hatay 1939'da anavatana katıldı."
+    },
+    {
+     "ad": "Tarih: Çağdaş Türk ve Dünya Tarihi",
+     "ozet": "Türkiye II. Dünya Savaşı'na fiilen girmedi; 1952'de NATO'ya üye oldu. Soğuk Savaş döneminde Batı bloku içinde yer aldı."
+    },
+    {
+     "ad": "Tarih: XX. Yüzyıl Osmanlı",
+     "ozet": ""
+    }
+   ]
+  },
+  {
+   "id": "kpss-cografya",
+   "sinav": "KPSS",
+   "test": "gk",
+   "ad": "KPSS Coğrafya",
+   "takip": "",
+   "konular": [
+    {
+     "ad": "Coğrafya: Coğrafi Konum",
+     "ozet": "Türkiye 36°-42° kuzey paralelleri ile 26°-45° doğu meridyenleri arasındadır. 19 meridyen farkı en doğu ile en batı arasında 76 dakikalık yerel saat farkı oluşturur (her meridyen 4 dakika)."
+    },
+    {
+     "ad": "Coğrafya: Yer Şekilleri",
+     "ozet": "Türkiye ortalama yükseltisi fazla, engebeli bir ülkedir. En yüksek dağ Ağrı Dağı'dır. Kalkerli arazinin yaygın olduğu Toroslarda karstik şekiller (obruk, polye, mağara) görülür. Kapadokya'daki peri bacaları volkanik tüflerin aşınmasıyla oluşmuştur."
+    },
+    {
+     "ad": "Coğrafya: İklim ve Bitki Örtüsü",
+     "ozet": "Karadeniz iklimi her mevsim yağışlıdır, doğal bitki örtüsü ormandır. Akdeniz ikliminde yazlar sıcak-kurak, kışlar ılık-yağışlıdır; bitki örtüsü makidir. Karasal iklimde yaz-kış sıcaklık farkı fazladır, bitki örtüsü bozkırdır."
+    },
+    {
+     "ad": "Coğrafya: Nüfus ve Yerleşme",
+     "ozet": "Nüfus kıyılarda ve sanayi merkezlerinde yoğundur. Nüfus yoğunluğunun en az olduğu bölge yer şekilleri ve iklim koşulları nedeniyle Doğu Anadolu'dur."
+    },
+    {
+     "ad": "Coğrafya: Tarım ve Hayvancılık",
+     "ozet": "Çay ve fındık Karadeniz'de, özellikle çay Doğu Karadeniz'de (Rize) yetiştirilir. Pamuk Çukurova ve Güneydoğu'da, zeytin Ege ve Akdeniz kıyılarında yaygındır."
+    },
+    {
+     "ad": "Coğrafya: Madenler ve Enerji",
+     "ozet": "Dünya bor rezervlerinin büyük kısmı Türkiye'dedir (Eskişehir, Balıkesir, Kütahya, Bursa). Hidroelektrik potansiyeli yüksek akarsuların başında Fırat gelir; Atatürk Barajı Türkiye'nin en büyük barajlarındandır."
+    },
+    {
+     "ad": "Coğrafya: Bölgesel Coğrafya",
+     "ozet": "GAP, Fırat ve Dicle havzalarında sulama ve enerji üretimini amaçlayan çok yönlü bir kalkınma projesidir. Tuz Gölü İç Anadolu'dadır. Heyelan en çok eğimli ve yağışlı Karadeniz Bölgesi'nde görülür."
+    }
+   ]
+  },
+  {
+   "id": "kpss-vatandaslik",
+   "sinav": "KPSS",
+   "test": "gk",
+   "ad": "KPSS Vatandaşlık",
+   "takip": "",
+   "konular": [
+    {
+     "ad": "Vatandaşlık: Anayasa Hukuku",
+     "ozet": "İlk Osmanlı anayasası 1876 tarihli Kanun-ı Esasi'dir. 1921 Anayasası meclis hükümeti sistemini benimsedi. 1924 Anayasası Cumhuriyet'in ilk anayasasıdır. 1961 Anayasası Anayasa Mahkemesini kurdu ve iki meclisli yapı getirdi (Millet Meclisi, Cumhuriyet Senatosu). 1982 Anayasası yürürlüktedir; 2017 değişikliğiyle Cumhurbaşkanlığı hükûmet sistemine geçildi."
+    },
+    {
+     "ad": "Vatandaşlık: 1982 Anayasası",
+     "ozet": "İlk üç madde değiştirilemez, değiştirilmesi teklif edilemez (md. 4). Anayasa değişikliğini üye tamsayısının en az üçte biri (200) teklif eder; kabul için en az beşte üç (360) ve gizli oy gerekir. 360-399 oyla kabul edilen değişiklik, Meclise geri gönderilmezse halkoyuna sunulur."
+    },
+    {
+     "ad": "Vatandaşlık: Temel Hak ve Özgürlükler",
+     "ozet": "Haklar özlerine dokunulmadan, yalnız Anayasa'nın ilgili maddesindeki sebeplerle ve ancak kanunla sınırlanır; sınırlama ölçülülük ilkesine aykırı olamaz (md. 13). Olağanüstü hâlde bile yaşama hakkı, işkence yasağı, düşünceyi açıklamaya zorlanamama, suç ve cezaların geçmişe yürümemesi ve masumiyet karinesi korunur (md. 15)."
+    },
+    {
+     "ad": "Vatandaşlık: Yasama",
+     "ozet": "TBMM 600 milletvekilinden oluşur; seçimler 5 yılda bir Cumhurbaşkanı seçimiyle aynı gün yapılır. Milletvekili seçilme yaşı 18'dir. Bilgi edinme ve denetim yolları: meclis araştırması, genel görüşme, meclis soruşturması ve yazılı soru. Gensoru 2017'de kaldırıldı."
+    },
+    {
+     "ad": "Vatandaşlık: Yürütme",
+     "ozet": "Yürütme yetkisi Cumhurbaşkanınındır. Görev süresi 5 yıldır; bir kimse en fazla iki defa seçilebilir. Aday, 40 yaşını doldurmuş ve yükseköğrenim yapmış olmalıdır. Temel haklar, kişi hakları ve siyasi haklar Cumhurbaşkanlığı kararnamesiyle düzenlenemez; kanunla çatışırsa kanun uygulanır."
+    },
+    {
+     "ad": "Vatandaşlık: Yargı",
+     "ozet": "Anayasa Mahkemesi 15 üyelidir; üyelerin görev süresi 12 yıldır ve yeniden seçilemezler. Hâkimler ve Savcılar Kurulu 13 üyelidir, başkanı Adalet Bakanıdır. Bireysel başvuru için olağan kanun yolları tüketilmelidir."
+    }
+   ]
+  }
+ ],
+ "sorular": [
+  {
+   "id": "ales-sayisal-01",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Temel Kavramlar",
+   "soru": "Ardışık üç çift doğal sayının toplamı 78'dir.\nBuna göre bu sayıların en büyüğü kaçtır?",
+   "secenekler": [
+    "26",
+    "28",
+    "30",
+    "32",
+    "34"
+   ],
+   "cevap": 1,
+   "aciklama": "Ortadaki sayı 78 : 3 = 26'dır. Sayılar 24, 26, 28 olur."
+  },
+  {
+   "id": "ales-sayisal-02",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Temel Kavramlar",
+   "soru": "a ve b pozitif tam sayılardır.\na · b = 36 olduğuna göre a + b toplamının en küçük değeri kaçtır?",
+   "secenekler": [
+    "12",
+    "13",
+    "15",
+    "20",
+    "37"
+   ],
+   "cevap": 0,
+   "aciklama": "Çarpımı sabit iki sayının toplamı, sayılar birbirine yaklaştıkça küçülür: 6 · 6 = 36, toplam 12."
+  },
+  {
+   "id": "ales-sayisal-03",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Sayı Basamakları",
+   "soru": "İki basamaklı AB sayısı, rakamları toplamının 7 katına eşittir. A ile B'nin farkı 3'tür.\nBuna göre AB sayısı kaçtır?",
+   "secenekler": [
+    "21",
+    "42",
+    "52",
+    "63",
+    "84"
+   ],
+   "cevap": 3,
+   "aciklama": "10A + B = 7A + 7B eşitliğinden 3A = 6B, yani A = 2B bulunur. Fark 3 olduğundan B = 3, A = 6'dır."
+  },
+  {
+   "id": "ales-sayisal-04",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Bölme ve Bölünebilme",
+   "soru": "Üç basamaklı 5A4 sayısı 9 ile tam bölünebilmektedir.\nBuna göre A aşağıdakilerden hangisi olabilir?",
+   "secenekler": [
+    "0",
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "cevap": 0,
+   "aciklama": "Rakamlar toplamı 9'un katı olmalıdır: 5 + 4 + A = 9 + A. A = 0 ya da 9 olabilir; seçeneklerde yalnız 0 vardır."
+  },
+  {
+   "id": "ales-sayisal-05",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Bölme ve Bölünebilme",
+   "soru": "Bir sayı 12'ye bölündüğünde kalan 7'dir.\nBu sayının 3 katı 12'ye bölündüğünde kalan kaç olur?",
+   "secenekler": [
+    "3",
+    "5",
+    "7",
+    "9",
+    "11"
+   ],
+   "cevap": 3,
+   "aciklama": "Kalanın 3 katı alınır: 7 · 3 = 21. 21'in 12'ye bölümünden kalan 9'dur."
+  },
+  {
+   "id": "ales-sayisal-06",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: EBOB-EKOK",
+   "soru": "Boyutları 48 m ve 84 m olan dikdörtgen biçimindeki bir tarla, hiç yer artmayacak biçimde eş karesel parsellere ayrılacaktır.\nEn az kaç parsel elde edilir?",
+   "secenekler": [
+    "12",
+    "21",
+    "24",
+    "28",
+    "35"
+   ],
+   "cevap": 3,
+   "aciklama": "Parsel sayısının en az olması için kenar en büyük olmalıdır: EBOB(48, 84) = 12. Parsel sayısı 4 · 7 = 28."
+  },
+  {
+   "id": "ales-sayisal-07",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: EBOB-EKOK",
+   "soru": "Üç sulama pompası sırasıyla 6, 8 ve 10 saatte bir çalışmaktadır. Üçü birlikte çalıştıktan en az kaç saat sonra yeniden birlikte çalışır?",
+   "secenekler": [
+    "80",
+    "120",
+    "180",
+    "240",
+    "300"
+   ],
+   "cevap": 1,
+   "aciklama": "EKOK(6, 8, 10) = 120."
+  },
+  {
+   "id": "ales-sayisal-08",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Rasyonel Sayılar",
+   "soru": "(1/2 + 1/3) : (3/4 − 1/3) işleminin sonucu kaçtır?",
+   "secenekler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "cevap": 1,
+   "aciklama": "Pay 5/6, payda 5/12'dir. 5/6 · 12/5 = 2."
+  },
+  {
+   "id": "ales-sayisal-09",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Basit Eşitsizlikler",
+   "soru": "−3 < x ≤ 4 ve y = 5 − 2x olduğuna göre y'nin alabileceği en büyük tam sayı değeri kaçtır?",
+   "secenekler": [
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "cevap": 1,
+   "aciklama": "x = −3 için y = 11 olurdu; x bu değeri alamadığından y < 11'dir. En büyük tam sayı 10'dur."
+  },
+  {
+   "id": "ales-sayisal-10",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Mutlak Değer",
+   "soru": "|2x − 6| = 10 denklemini sağlayan x değerlerinin toplamı kaçtır?",
+   "secenekler": [
+    "-2",
+    "3",
+    "6",
+    "8",
+    "10"
+   ],
+   "cevap": 2,
+   "aciklama": "2x − 6 = 10 ise x = 8; 2x − 6 = −10 ise x = −2. Toplam 6."
+  },
+  {
+   "id": "ales-sayisal-11",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Üslü Sayılar",
+   "soru": "2^(x+3) − 2^x = 56 olduğuna göre x kaçtır?",
+   "secenekler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "cevap": 1,
+   "aciklama": "2^x · (8 − 1) = 56 eşitliğinden 2^x = 8 ve x = 3."
+  },
+  {
+   "id": "ales-sayisal-12",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Köklü Sayılar",
+   "soru": "√50 + √18 − √32 işleminin sonucu kaçtır?",
+   "secenekler": [
+    "5√2",
+    "2√2",
+    "3√2",
+    "4√2",
+    "6√2"
+   ],
+   "cevap": 3,
+   "aciklama": "5√2 + 3√2 − 4√2 = 4√2."
+  },
+  {
+   "id": "ales-sayisal-13",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Çarpanlara Ayırma",
+   "soru": "x − y = 4 ve x · y = 21 olduğuna göre x² + y² kaçtır?",
+   "secenekler": [
+    "16",
+    "37",
+    "42",
+    "58",
+    "74"
+   ],
+   "cevap": 3,
+   "aciklama": "x² + y² = (x − y)² + 2xy = 16 + 42 = 58."
+  },
+  {
+   "id": "ales-sayisal-14",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Oran-Orantı",
+   "soru": "Bir miktar para üç kişi arasında 2, 3 ve 5 ile doğru orantılı paylaştırılıyor. En çok alan, en az alandan 1.200 TL fazla aldığına göre paylaştırılan para kaç TL'dir?",
+   "secenekler": [
+    "2400",
+    "3000",
+    "3600",
+    "4000",
+    "4800"
+   ],
+   "cevap": 3,
+   "aciklama": "5k − 2k = 1200 eşitliğinden k = 400. Toplam 10k = 4000 TL."
+  },
+  {
+   "id": "ales-sayisal-15",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Oran-Orantı",
+   "soru": "6 işçi bir işi 15 günde bitirmektedir. Aynı hızda çalışan 10 işçi aynı işi kaç günde bitirir?",
+   "secenekler": [
+    "6",
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "cevap": 2,
+   "aciklama": "İşçi sayısı ile süre ters orantılıdır: 6 · 15 = 10 · x, x = 9."
+  },
+  {
+   "id": "ales-sayisal-16",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Denklem Çözme",
+   "soru": "3a + 2b = 26 ve a − b = 2 olduğuna göre a · b kaçtır?",
+   "secenekler": [
+    "15",
+    "20",
+    "24",
+    "28",
+    "35"
+   ],
+   "cevap": 2,
+   "aciklama": "a = b + 2 yazılırsa 5b + 6 = 26, b = 4 ve a = 6 bulunur. Çarpım 24."
+  },
+  {
+   "id": "ales-sayisal-17",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Sayı-Kesir Problemleri",
+   "soru": "Bir çiftçi, deposundaki buğdayın önce 1/4'ünü, sonra kalanın 1/3'ünü satıyor. Geriye 30 ton buğday kaldığına göre başlangıçta depoda kaç ton buğday vardı?",
+   "secenekler": [
+    "45",
+    "50",
+    "60",
+    "72",
+    "80"
+   ],
+   "cevap": 2,
+   "aciklama": "Birinci satıştan sonra 3/4, ikinciden sonra 3/4 · 2/3 = 1/2 kalır. Yarısı 30 ton ise tamamı 60 tondur."
+  },
+  {
+   "id": "ales-sayisal-18",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Yaş Problemleri",
+   "soru": "Bir babanın yaşı, oğlunun yaşının 4 katıdır. 6 yıl sonra babanın yaşı, oğlunun yaşının 3 katı olacaktır.\nBuna göre babanın bugünkü yaşı kaçtır?",
+   "secenekler": [
+    "36",
+    "40",
+    "44",
+    "48",
+    "52"
+   ],
+   "cevap": 3,
+   "aciklama": "4x + 6 = 3(x + 6) eşitliğinden x = 12. Baba 48 yaşındadır."
+  },
+  {
+   "id": "ales-sayisal-19",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Yüzde-Kâr-Zarar",
+   "soru": "Bir ürünün fiyatı önce %20 artırılıyor, sonra yeni fiyat üzerinden %25 indirim yapılıyor. Son fiyat ilk fiyata göre nasıl değişmiştir?",
+   "secenekler": [
+    "Değişmemiştir",
+    "%5 artmıştır",
+    "%10 artmıştır",
+    "%10 azalmıştır",
+    "%5 azalmıştır"
+   ],
+   "cevap": 3,
+   "aciklama": "100 TL'lik ürün önce 120 TL, sonra 120 · 0,75 = 90 TL olur."
+  },
+  {
+   "id": "ales-sayisal-20",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Yüzde-Kâr-Zarar",
+   "soru": "Tanesi 60 TL'ye alınan bir ürün, etiket fiyatı üzerinden %20 indirimle satıldığında %40 kâr elde ediliyor. Etiket fiyatı kaç TL'dir?",
+   "secenekler": [
+    "84",
+    "96",
+    "100",
+    "105",
+    "110"
+   ],
+   "cevap": 3,
+   "aciklama": "Satış fiyatı 60 · 1,4 = 84 TL'dir. Etiketin %80'i 84 TL ise etiket 105 TL'dir."
+  },
+  {
+   "id": "ales-sayisal-21",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Hareket Problemleri",
+   "soru": "Aralarında 360 km olan iki şehirden aynı anda birbirine doğru hareket eden iki araçtan birinin hızı 70 km/sa, diğerinin hızı 50 km/sa'tir. Araçlar kaç saat sonra karşılaşır?",
+   "secenekler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "cevap": 1,
+   "aciklama": "Hızlar toplamı 120 km/sa. 360 : 120 = 3 saat."
+  },
+  {
+   "id": "ales-sayisal-22",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Hareket Problemleri",
+   "soru": "Bir araç gidişte 60 km/sa, aynı yoldan dönüşte 90 km/sa hızla gidiyor. Gidiş dönüş toplam 5 saat sürdüğüne göre yolun tek yönü kaç km'dir?",
+   "secenekler": [
+    "150",
+    "180",
+    "200",
+    "210",
+    "240"
+   ],
+   "cevap": 1,
+   "aciklama": "x/60 + x/90 = 5 eşitliğinden 5x/180 = 5 ve x = 180."
+  },
+  {
+   "id": "ales-sayisal-23",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: İşçi-Havuz Problemleri",
+   "soru": "Bir musluk boş bir su deposunu 6 saatte dolduruyor, dipteki vana dolu depoyu 9 saatte boşaltıyor. Depo boşken ikisi birlikte açılırsa depo kaç saatte dolar?",
+   "secenekler": [
+    "12",
+    "15",
+    "18",
+    "20",
+    "24"
+   ],
+   "cevap": 2,
+   "aciklama": "Saatte 1/6 − 1/9 = 1/18'i dolar; tamamı 18 saat sürer."
+  },
+  {
+   "id": "ales-sayisal-24",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Karışım Problemleri",
+   "soru": "%30'luk 40 litre ilaçlı su ile %10'luk 60 litre ilaçlı su karıştırılıyor. Karışımın ilaç oranı yüzde kaçtır?",
+   "secenekler": [
+    "15",
+    "16",
+    "18",
+    "20",
+    "22"
+   ],
+   "cevap": 2,
+   "aciklama": "İlaç miktarı 12 + 6 = 18 litre, toplam 100 litredir."
+  },
+  {
+   "id": "ales-sayisal-25",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Kümeler",
+   "soru": "40 kişilik bir grupta 25 kişi çay, 18 kişi kahve içmektedir. 5 kişi ikisini de içmediğine göre hem çay hem kahve içen kaç kişi vardır?",
+   "secenekler": [
+    "3",
+    "5",
+    "8",
+    "10",
+    "13"
+   ],
+   "cevap": 2,
+   "aciklama": "En az birini içen 35 kişidir. 25 + 18 − 35 = 8."
+  },
+  {
+   "id": "ales-sayisal-26",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Fonksiyonlar",
+   "soru": "f(x) = 3x − 5 olduğuna göre f(f(3)) kaçtır?",
+   "secenekler": [
+    "5",
+    "7",
+    "9",
+    "12",
+    "15"
+   ],
+   "cevap": 1,
+   "aciklama": "f(3) = 4 ve f(4) = 7."
+  },
+  {
+   "id": "ales-sayisal-27",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Permütasyon-Kombinasyon",
+   "soru": "5 kadın ve 4 erkek arasından 2 kadın ve 1 erkekten oluşan bir ekip kaç farklı biçimde seçilebilir?",
+   "secenekler": [
+    "20",
+    "30",
+    "40",
+    "60",
+    "80"
+   ],
+   "cevap": 2,
+   "aciklama": "C(5, 2) · C(4, 1) = 10 · 4 = 40."
+  },
+  {
+   "id": "ales-sayisal-28",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Olasılık",
+   "soru": "Bir torbada 4 kırmızı, 3 mavi ve 5 beyaz bilye vardır. Torbadan rastgele çekilen bir bilyenin beyaz olmama olasılığı kaçtır?",
+   "secenekler": [
+    "1/3",
+    "5/12",
+    "7/12",
+    "2/3",
+    "1/4"
+   ],
+   "cevap": 2,
+   "aciklama": "Beyaz olmayan 7 bilye, toplam 12 bilye vardır."
+  },
+  {
+   "id": "ales-sayisal-29",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Veri-İstatistik",
+   "soru": "Beş sayının aritmetik ortalaması 14'tür. Bu sayılardan biri çıkarıldığında kalan dört sayının ortalaması 12 oluyor. Çıkarılan sayı kaçtır?",
+   "secenekler": [
+    "16",
+    "18",
+    "20",
+    "22",
+    "24"
+   ],
+   "cevap": 3,
+   "aciklama": "5 · 14 − 4 · 12 = 70 − 48 = 22."
+  },
+  {
+   "id": "ales-sayisal-30",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: İşlem ve Modüler Aritmetik",
+   "soru": "Tam sayılar kümesinde a ★ b = a · b − (a + b) işlemi tanımlanıyor.\nx ★ 4 = 11 olduğuna göre x kaçtır?",
+   "secenekler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "cevap": 2,
+   "aciklama": "4x − x − 4 = 11 eşitliğinden 3x = 15 ve x = 5."
+  },
+  {
+   "id": "ales-sayisal-31",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: İşlem ve Modüler Aritmetik",
+   "soru": "Bugün günlerden çarşamba olduğuna göre 100 gün sonra günlerden ne olur?",
+   "secenekler": [
+    "Perşembe",
+    "Cumartesi",
+    "Cuma",
+    "Pazar",
+    "Pazartesi"
+   ],
+   "cevap": 2,
+   "aciklama": "100'ün 7'ye bölümünden kalan 2'dir. Çarşambadan 2 gün sonrası cumadır."
+  },
+  {
+   "id": "ales-sayisal-32",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Tablo-Grafik Yorumlama",
+   "soru": "Bir işletmenin dört aylık süt üretimi (ton) şöyledir: Ocak 40, Şubat 36, Mart 45, Nisan 54.\nBir önceki aya göre en yüksek yüzde artış hangi ayda ve yüzde kaçtır?",
+   "secenekler": [
+    "Mart, %25",
+    "Mart, %20",
+    "Nisan, %20",
+    "Şubat, %10",
+    "Nisan, %25"
+   ],
+   "cevap": 0,
+   "aciklama": "Martta (45 − 36)/36 = %25, nisanda (54 − 45)/45 = %20 artış vardır."
+  },
+  {
+   "id": "ales-sayisal-33",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Tablo-Grafik Yorumlama",
+   "soru": "Bir çiftlikte arazinin %45'i buğday, %30'u mısır, kalanı şeker pancarı ekilidir. Bu dağılım bir daire grafiğiyle gösterilirse şeker pancarına ait dilimin merkez açısı kaç derece olur?",
+   "secenekler": [
+    "75",
+    "80",
+    "90",
+    "100",
+    "108"
+   ],
+   "cevap": 2,
+   "aciklama": "Pancarın payı %25'tir. 360 · 0,25 = 90 derece."
+  },
+  {
+   "id": "ales-sayisal-34",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Sayısal Mantık",
+   "soru": "3, 5, 9, 17, 33, ... sayı dizisinde her terim aynı kurala göre elde edilmektedir. Buna göre altıncı terim kaçtır?",
+   "secenekler": [
+    "49",
+    "57",
+    "64",
+    "65",
+    "66"
+   ],
+   "cevap": 3,
+   "aciklama": "Her terim öncekinin 2 katının 1 eksiğidir: 33 · 2 − 1 = 65."
+  },
+  {
+   "id": "ales-sayisal-35",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Sayısal Mantık",
+   "soru": "A, B ve C birbirinden farklı rakamlardır.\nA + B = 12\nB + C = 9\nA + C = 7\nBuna göre A · B · C kaçtır?",
+   "secenekler": [
+    "42",
+    "60",
+    "70",
+    "84",
+    "90"
+   ],
+   "cevap": 2,
+   "aciklama": "Toplamların toplamı 28, A + B + C = 14'tür. C = 2, A = 5, B = 7 bulunur; çarpım 70."
+  },
+  {
+   "id": "ales-sayisal-36",
+   "ders": "ales-sayisal",
+   "konu": "Geometri: Açılar ve Üçgenler",
+   "soru": "Bir ABC üçgeninde iç açılar 2, 3 ve 4 ile orantılıdır. En büyük iç açı kaç derecedir?",
+   "secenekler": [
+    "70",
+    "80",
+    "90",
+    "100",
+    "110"
+   ],
+   "cevap": 1,
+   "aciklama": "9k = 180, k = 20. En büyük açı 4k = 80 derece."
+  },
+  {
+   "id": "ales-sayisal-37",
+   "ders": "ales-sayisal",
+   "konu": "Geometri: Açılar ve Üçgenler",
+   "soru": "Dik kenarları 9 cm ve 12 cm olan bir dik üçgenin çevresi kaç cm'dir?",
+   "secenekler": [
+    "30",
+    "33",
+    "36",
+    "39",
+    "42"
+   ],
+   "cevap": 2,
+   "aciklama": "Hipotenüs 15 cm'dir (9-12-15). Çevre 36 cm."
+  },
+  {
+   "id": "ales-sayisal-38",
+   "ders": "ales-sayisal",
+   "konu": "Geometri: Dörtgenler ve Çokgenler",
+   "soru": "Uzun kenarı kısa kenarının 3 katı olan bir dikdörtgenin çevresi 64 cm'dir. Bu dikdörtgenin alanı kaç cm²'dir?",
+   "secenekler": [
+    "128",
+    "144",
+    "156",
+    "192",
+    "256"
+   ],
+   "cevap": 3,
+   "aciklama": "8a = 64, a = 8. Alan 8 · 24 = 192 cm²."
+  },
+  {
+   "id": "ales-sayisal-39",
+   "ders": "ales-sayisal",
+   "konu": "Geometri: Çember ve Daire",
+   "soru": "Yarıçapı 6 cm olan bir dairede 60 derecelik merkez açının gördüğü daire diliminin alanı kaç π cm²'dir?",
+   "secenekler": [
+    "4",
+    "6",
+    "9",
+    "12",
+    "15"
+   ],
+   "cevap": 1,
+   "aciklama": "Dairenin alanı 36π'dir; 60 derece bunun altıda biridir: 6π."
+  },
+  {
+   "id": "ales-sayisal-40",
+   "ders": "ales-sayisal",
+   "konu": "Geometri: Katı Cisimler",
+   "soru": "Taban ayrıtları 4 m ve 5 m olan dikdörtgenler prizması biçimindeki bir su deposunda 60 m³ su olduğunda suyun yüksekliği kaç metredir?",
+   "secenekler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "cevap": 1,
+   "aciklama": "Taban alanı 20 m². 60 : 20 = 3 m."
+  },
+  {
+   "id": "ales-sayisal-41",
+   "ders": "ales-sayisal",
+   "konu": "Geometri: Analitik",
+   "soru": "Dik koordinat düzleminde A(1, 2) ve B(7, 10) noktaları arasındaki uzaklık kaç birimdir?",
+   "secenekler": [
+    "8",
+    "10",
+    "12",
+    "14",
+    "16"
+   ],
+   "cevap": 1,
+   "aciklama": "Farklar 6 ve 8'dir; √(36 + 64) = 10."
+  },
+  {
+   "id": "ales-sayisal-42",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Temel Kavramlar",
+   "soru": "Bir sayının %20'si 36 ise bu sayının %35'i kaçtır?",
+   "secenekler": [
+    "66",
+    "72",
+    "58",
+    "54",
+    "63"
+   ],
+   "cevap": 4,
+   "aciklama": "Sayı 36 / 0,20 = 180; 180 × 0,35 = 63."
+  },
+  {
+   "id": "ales-sayisal-43",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Sayı-Kesir Problemleri",
+   "soru": "Ali'nin yaşı Emine'nin yaşının 3 katıdır. 6 yıl sonra Ali'nin yaşı Emine'nin yaşının 2 katı olacaktır. Ali şimdi kaç yaşındadır?",
+   "secenekler": [
+    "24",
+    "18",
+    "12",
+    "15",
+    "21"
+   ],
+   "cevap": 1,
+   "aciklama": "3x + 6 = 2(x + 6) → x = 6; Ali 18 yaşındadır."
+  },
+  {
+   "id": "ales-sayisal-44",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Sayı-Kesir Problemleri",
+   "soru": "Bir işi Murat tek başına 12 günde, Mehmet tek başına 6 günde bitirebiliyor. İkisi birlikte bu işi kaç günde bitirir?",
+   "secenekler": [
+    "5",
+    "3",
+    "6",
+    "4",
+    "8"
+   ],
+   "cevap": 3,
+   "aciklama": "1/12 + 1/6 = 3/12 = 1/4 → 4 gün."
+  },
+  {
+   "id": "ales-sayisal-45",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Sayısal Mantık",
+   "soru": "2, 6, 12, 20, 30, ? dizisinde soru işareti yerine hangi sayı gelmelidir?",
+   "secenekler": [
+    "42",
+    "40",
+    "48",
+    "44",
+    "46"
+   ],
+   "cevap": 0,
+   "aciklama": "Farklar 4, 6, 8, 10 şeklinde artıyor; sonraki fark 12 → 30 + 12 = 42."
+  },
+  {
+   "id": "ales-sayisal-46",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Tablo-Grafik Yorumlama",
+   "soru": "Bir okuldaki beş şubenin öğrenci sayıları 28, 32, 30, 26 ve 34'tür. Şube başına ortalama öğrenci sayısı kaçtır?",
+   "secenekler": [
+    "32",
+    "29",
+    "31",
+    "28",
+    "30"
+   ],
+   "cevap": 4,
+   "aciklama": "Toplam 150; 150 / 5 = 30."
+  },
+  {
+   "id": "ales-sayisal-47",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Sayı-Kesir Problemleri",
+   "soru": "Aralarında 360 km bulunan iki kentten saatte 80 km ve 100 km hızla iki araç aynı anda birbirine doğru yola çıkıyor. Araçlar kaç saat sonra karşılaşır?",
+   "secenekler": [
+    "2,5",
+    "1,5",
+    "4",
+    "3",
+    "2"
+   ],
+   "cevap": 4,
+   "aciklama": "Karşılıklı harekette hızlar toplanır: 360 / 180 = 2 saat."
+  },
+  {
+   "id": "ales-sayisal-48",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Sayı-Kesir Problemleri",
+   "soru": "32 kişilik bir sınıfta kızların sayısının erkeklerin sayısına oranı 3/5'tir. Sınıfta kaç kız öğrenci vardır?",
+   "secenekler": [
+    "20",
+    "10",
+    "16",
+    "12",
+    "14"
+   ],
+   "cevap": 3,
+   "aciklama": "3k + 5k = 32 → k = 4; kız sayısı 12."
+  },
+  {
+   "id": "ales-sayisal-49",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Sayı-Kesir Problemleri",
+   "soru": "Fiyatı önce %20 artırılan bir ürünün yeni fiyatı daha sonra %20 indiriliyor. Ürünün son fiyatı ilk fiyatına göre nasıl değişmiştir?",
+   "secenekler": [
+    "%40 azalmıştır",
+    "%2 azalmıştır",
+    "%4 azalmıştır",
+    "%4 artmıştır",
+    "Değişmemiştir"
+   ],
+   "cevap": 2,
+   "aciklama": "1,20 × 0,80 = 0,96 → %4 azalış."
+  },
+  {
+   "id": "ales-sayisal-50",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Temel Kavramlar",
+   "soru": "Ardışık üç tek sayının toplamı 81 ise bu sayıların en büyüğü kaçtır?",
+   "secenekler": [
+    "31",
+    "25",
+    "29",
+    "33",
+    "27"
+   ],
+   "cevap": 2,
+   "aciklama": "Ortadaki sayı 81 / 3 = 27; sayılar 25, 27, 29."
+  },
+  {
+   "id": "ales-sayisal-51",
+   "ders": "ales-sayisal",
+   "konu": "Matematik: Temel Kavramlar",
+   "soru": "24 m ve 36 m uzunluğundaki iki kumaş, hiç artmayacak şekilde eşit uzunlukta ve olabildiğince uzun parçalara kesiliyor. Toplam kaç parça elde edilir?",
+   "secenekler": [
+    "10",
+    "6",
+    "4",
+    "5",
+    "12"
+   ],
+   "cevap": 3,
+   "aciklama": "EBOB(24, 36) = 12 m; 24/12 + 36/12 = 2 + 3 = 5 parça."
+  },
+  {
+   "id": "ales-sozel-01",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Sözcükte Anlam",
+   "soru": "\"Yazar, son romanında kalabalık bir ailenin hikâyesini anlatırken ayrıntılara boğulmadan ilerliyor.\"\nBu cümledeki \"ayrıntılara boğulmadan\" sözüyle anlatılmak istenen aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Gereksiz bilgilerle anlatımı ağırlaştırmadan",
+    "Olayları oluş sırasına göre vererek",
+    "Okurun merakını sürekli canlı tutarak",
+    "Kişilerin iç dünyasına girmeden",
+    "Karmaşık bir dil kullanarak"
+   ],
+   "cevap": 0,
+   "aciklama": "\"Ayrıntılara boğulmak\", gereğinden fazla ayrıntı vererek anlatımı ağırlaştırmaktır."
+  },
+  {
+   "id": "ales-sozel-02",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Sözcükte Anlam",
+   "soru": "Aşağıdaki cümlelerin hangisinde \"açık\" sözcüğü \"anlaşılır, belirgin\" anlamında kullanılmıştır?",
+   "secenekler": [
+    "Gemi iki gündür açık denizde yol alıyor.",
+    "Müze pazartesi dışında her gün açıktır.",
+    "Bütçedeki açık bu yıl da kapatılamadı.",
+    "Açık renkler dar odaları daha geniş gösterir.",
+    "Raporun sonuç bölümü o kadar açık ki ek bir yoruma gerek kalmıyor."
+   ],
+   "cevap": 4,
+   "aciklama": "İlk cümlede \"açık\", kolay anlaşılan demektir; ötekilerde renk, çalışır durumda olma, eksiklik ve kıyıdan uzaklık anlamları vardır."
+  },
+  {
+   "id": "ales-sozel-03",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Cümlede Anlam",
+   "soru": "\"Bu yöntem, deneyimli kullanıcılar için zaman kazandırırken yeni başlayanlarda sık sık hataya yol açıyor.\"\nBu cümleden kesin olarak çıkarılabilecek yargı aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Yöntem öteki yöntemlerden daha hızlıdır.",
+    "Yöntemin sonucu, kullananın deneyimine göre değişmektedir.",
+    "Deneyimli kullanıcılar hata yapmaz.",
+    "Yöntem yeni geliştirilmiştir.",
+    "Yeni başlayanlar yöntemi hiç kullanmamalıdır."
+   ],
+   "cevap": 1,
+   "aciklama": "Cümle, aynı yöntemin deneyimliler ile yeni başlayanlarda farklı sonuç verdiğini söyler; ötekiler cümlede yoktur."
+  },
+  {
+   "id": "ales-sozel-04",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Cümlede Anlam",
+   "soru": "Aşağıdaki cümlelerin hangisinde neden-sonuç ilişkisi vardır?",
+   "secenekler": [
+    "İlkbahar yağışları yetersiz kaldığından bu yıl verim düştü.",
+    "Hasat bitince tarlayı sürecekler.",
+    "Yağmur yağarsa sulamaya ara vereceğiz.",
+    "Verimi artırmak için toprak tahlili yaptırdılar.",
+    "Tohum ne kadar iyiyse ürün de o kadar iyidir."
+   ],
+   "cevap": 0,
+   "aciklama": "\"Yetersiz kaldığından\" sözü verimdeki düşüşün nedenini bildirir. Öteki cümlelerde amaç, koşul, karşılaştırma ve zaman ilişkisi vardır."
+  },
+  {
+   "id": "ales-sozel-05",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Cümle Tamamlama",
+   "soru": "\"Bilimsel bir buluşun değeri yalnızca ortaya koyduğu yeni bilgiyle ölçülmez; ----.\"\nBu cümle düşüncenin akışına göre aşağıdakilerden hangisiyle tamamlanmalıdır?",
+   "secenekler": [
+    "bilim insanları bu yüzden çok çalışmalıdır",
+    "buluşların çoğu rastlantı sonucudur",
+    "yeni bilgi her zaman eskisinden değerlidir",
+    "başka araştırmalara açtığı yol da en az o kadar önemlidir",
+    "bu bilginin doğruluğu tartışılmaz"
+   ],
+   "cevap": 3,
+   "aciklama": "\"Yalnızca ... ölçülmez\" sözü ikinci bir ölçüt bekletir; bu ölçütü başka araştırmalara yol açması verir."
+  },
+  {
+   "id": "ales-sozel-06",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Cümle Tamamlama",
+   "soru": "\"Kent müzeleri, ---- eşyaları sergilemekle yetinmez; ziyaretçinin kendi yaşamıyla ---- kurmasını da ister.\"\nBu cümlede boş bırakılan yerlere sırasıyla aşağıdakilerden hangisi getirilmelidir?",
+   "secenekler": [
+    "yabancı - üstünlük",
+    "büyük - denge",
+    "geçmişe ait - bağ",
+    "kayıp - engel",
+    "değersiz - ortaklık"
+   ],
+   "cevap": 2,
+   "aciklama": "Müze geçmişe ait eşyaları sergiler; ziyaretçinin bunlarla bağ kurması beklenir."
+  },
+  {
+   "id": "ales-sozel-07",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Anlatım Akışı ve Cümle Sıralama",
+   "soru": "I. Bu sayede toprağın nemi uzun süre korunur.\nII. Anız, hasattan sonra tarlada kalan sap ve köklerdir.\nIII. Oysa yakıldığında yalnızca nem değil, toprağın canlıları da yok olur.\nIV. Yakılmayıp toprağa karıştırıldığında yüzeyi örter ve buharlaşmayı azaltır.\nNumaralanmış cümlelerle anlamlı bir paragraf oluşturulduğunda sıralama nasıl olur?",
+   "secenekler": [
+    "I - II - IV - III",
+    "II - III - I - IV",
+    "IV - II - I - III",
+    "II - IV - I - III",
+    "II - I - IV - III"
+   ],
+   "cevap": 3,
+   "aciklama": "Önce anız tanımlanır (II), yakılmadığındaki etkisi (IV) ve sonucu (I) verilir, ardından \"oysa\" ile karşıt durum (III) gelir."
+  },
+  {
+   "id": "ales-sozel-08",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Anlatım Akışı ve Cümle Sıralama",
+   "soru": "(I) Zeytin ağacı kuraklığa dayanıklıdır. (II) Kökleri geniş bir alana yayılarak az suyu bile değerlendirir. (III) Yapraklarının mumsu yüzeyi de su kaybını azaltır. (IV) Zeytinyağı, soğuk sıkım yöntemiyle elde edildiğinde aromasını korur. (V) Bu özellikleri sayesinde ağaç, yazı kurak geçen bölgelerde yetişebilir.\nBu parçadaki numaralanmış cümlelerden hangisi düşüncenin akışını bozmaktadır?",
+   "secenekler": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "cevap": 3,
+   "aciklama": "Parça ağacın kuraklığa dayanıklılığını anlatır; IV. cümle zeytinyağının elde edilişine geçer."
+  },
+  {
+   "id": "ales-sozel-09",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Paragrafta Ana Düşünce",
+   "soru": "Eleştirmen, bir yapıtı beğenip beğenmediğini söylemekle görevini tamamlamış olmaz. Okur, onun yargısından çok, bu yargıya nasıl ulaştığını bilmek ister. Gerekçesi gösterilmeyen övgü de yergi de okura bir şey kazandırmaz.\nBu parçada asıl anlatılmak istenen aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Her okur kendi yargısını kendisi vermelidir.",
+    "Eleştirmen yapıtları övmekten kaçınmalıdır.",
+    "Eleştiri, yargısını gerekçeleriyle ortaya koymalıdır.",
+    "Okurlar eleştiri yazılarını okumamaktadır.",
+    "Eleştirmenler yapıtları nesnel değerlendiremez."
+   ],
+   "cevap": 2,
+   "aciklama": "Parça, eleştiride asıl önemli olanın yargının gerekçesi olduğunu vurgular."
+  },
+  {
+   "id": "ales-sozel-10",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Paragrafta Ana Düşünce",
+   "soru": "Yeni bir dil öğrenen kişi, başlangıçta yanlış yapmaktan çekindiği için susmayı seçer. Oysa dil, kurallar ezberlenince değil, yanlış yapa yapa kullanılınca yerleşir. Konuşmaya cesaret eden, kısa sürede kendini düzeltmeyi de öğrenir.\nBu parçadan çıkarılabilecek en kapsamlı yargı aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Dil öğrenmenin en kısa yolu yurt dışında yaşamaktır.",
+    "Dil kuralları öğrenilmeden konuşulmamalıdır.",
+    "Yanlış yapan kişi dil öğrenmekte yeteneksizdir.",
+    "Yetişkinler çocuklardan daha zor dil öğrenir.",
+    "Dil, yanlış yapma korkusu aşılıp kullanıldıkça öğrenilir."
+   ],
+   "cevap": 4,
+   "aciklama": "Parça, dilin hata yapmayı göze alıp kullanarak öğrenildiğini savunur."
+  },
+  {
+   "id": "ales-sozel-11",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Paragrafta Yardımcı Düşünce",
+   "soru": "Kerpiç, toprağın saman ve suyla karılıp güneşte kurutulmasıyla elde edilir. Yazın serin, kışın ılık tutması ve kolay bulunması nedeniyle Anadolu'da yüzyıllarca kullanılmıştır. Ne var ki suya karşı dayanıksızdır; saçaksız bırakılan duvarlar birkaç kışta aşınır.\nBu parçada kerpiçle ilgili olarak aşağıdakilerden hangisine değinilmemiştir?",
+   "secenekler": [
+    "Uzun süre kullanıldığına",
+    "Nasıl yapıldığına",
+    "Maliyetinin tuğlaya göre düşük olduğuna",
+    "Zayıf bir yönünün bulunduğuna",
+    "Isı yalıtımı sağladığına"
+   ],
+   "cevap": 2,
+   "aciklama": "Parçada tuğla ile maliyet karşılaştırması yoktur; kolay bulunması ayrı bir bilgidir."
+  },
+  {
+   "id": "ales-sozel-12",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Paragrafta Yardımcı Düşünce",
+   "soru": "Arılar yalnızca bal üretmez; tozlaşma yoluyla pek çok bitkinin meyve vermesini de sağlar. Araştırmalar, kovanların yakınındaki bahçelerde verimin belirgin biçimde arttığını gösteriyor. Bu yüzden kimi üreticiler çiçeklenme döneminde bahçelerine kovan kiralıyor.\nBu parçaya göre üreticilerin kovan kiralamasının nedeni aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Ürün verimini artırmak istemeleri",
+    "Arıların zararlı böcekleri yemesi",
+    "Araştırmalara katkı sağlamak istemeleri",
+    "Çiçeklenme süresini uzatmak istemeleri",
+    "Bal satışından gelir elde etmek istemeleri"
+   ],
+   "cevap": 0,
+   "aciklama": "\"Bu yüzden\" sözü, önceki cümledeki verim artışına bağlanır."
+  },
+  {
+   "id": "ales-sozel-13",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Uzun Paragraf Soruları",
+   "soru": "Bir haritaya bakan kişi çoğu zaman gerçeğin küçültülmüş bir kopyasını gördüğünü sanır. Oysa her harita bir seçimin ürünüdür: Haritacı neyi göstereceğine, neyi dışarıda bırakacağına karar verir. Yol haritasında tarlalar, toprak haritasında yollar silikleşir. Bu bir eksiklik değil, amacın gereğidir. Haritayı doğru okumak, çizilenler kadar çizilmeyenlerin de farkında olmayı gerektirir.\nBu parçada haritalarla ilgili olarak asıl vurgulanan aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Amaca göre yapılmış seçimleri yansıttıkları",
+    "Uzman olmayanlarca okunamadıkları",
+    "Eksik bilgiler içerdikleri için güvenilmez oldukları",
+    "Zamanla gerçeğe daha çok yaklaştıkları",
+    "Yalnızca yolları göstermek için çizildikleri"
+   ],
+   "cevap": 0,
+   "aciklama": "Parça, haritanın amaca göre yapılan bir seçim olduğunu ve bunun eksiklik sayılmaması gerektiğini söyler."
+  },
+  {
+   "id": "ales-sozel-14",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Sözel Mantık",
+   "soru": "Ali, Banu, Cem, Derya ve Ekin; pazartesiden cumaya kadar her gün biri olmak üzere görüşmeye çağrılmıştır.\n• Banu çarşamba günü görüşmüştür.\n• Ali, Banu'dan önce görüşmüştür.\n• Derya, Cem'den bir gün sonra görüşmüştür.\nBuna göre cuma günü görüşen kişi kimdir?",
+   "secenekler": [
+    "Ekin",
+    "Ali",
+    "Bu bilgilerle belirlenemez",
+    "Derya",
+    "Cem"
+   ],
+   "cevap": 3,
+   "aciklama": "Çarşamba dolu olduğundan ardışık iki gün ya pazartesi-salı ya perşembe-cumadır. Ali çarşambadan önce olmalı; bu yüzden Cem perşembe, Derya cuma görüşür."
+  },
+  {
+   "id": "ales-sozel-15",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Sözel Mantık",
+   "soru": "Yan yana 1, 2, 3 ve 4 numaralı tarlalara buğday, mısır, ayçiçeği ve pancar ekilmiştir. Her tarlada tek ürün vardır.\n• Pancar 4 numaralı tarladadır.\n• Mısır, uçlardaki tarlalarda değildir.\n• Buğday ile mısır yan yanadır.\n• Ayçiçeği 1 numaralı tarlada değildir.\nBuna göre 1 numaralı tarlada hangi ürün vardır?",
+   "secenekler": [
+    "Mısır",
+    "Ayçiçeği",
+    "Buğday",
+    "Pancar",
+    "Bu bilgilerle belirlenemez"
+   ],
+   "cevap": 2,
+   "aciklama": "1 numarada mısır (uç), ayçiçeği (verilen) ve pancar (4 numarada) olamaz; geriye buğday kalır."
+  },
+  {
+   "id": "ales-sozel-16",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Sözel Mantık",
+   "soru": "K, L, M, N ve P kitapları üst üste konmuştur.\n• K en alttadır.\n• M, L'nin hemen üstündedir.\n• N en üsttedir.\nBuna göre aşağıdakilerden hangisi kesinlikle doğrudur?",
+   "secenekler": [
+    "P, L'nin üstündedir.",
+    "L, N'nin altındadır.",
+    "P, K'nin hemen üstündedir.",
+    "M, N'nin hemen altındadır.",
+    "L, K'nin hemen üstündedir."
+   ],
+   "cevap": 1,
+   "aciklama": "N en üstte olduğundan L her durumda N'nin altındadır. Ötekiler P'nin yerine göre değişir."
+  },
+  {
+   "id": "ales-sozel-17",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Sözcükte Anlam",
+   "soru": "\"Toplantıda söylediği sözler, ortamdaki gerginliği yumuşattı.\" cümlesinde \"yumuşatmak\" sözcüğü hangi anlamda kullanılmıştır?",
+   "secenekler": [
+    "Sertliğini fiziksel olarak gidermek",
+    "Etkisini azaltmak, hafifletmek",
+    "Başkasına aktarmak",
+    "Tamamen ortadan kaldırmak",
+    "Daha da artırmak"
+   ],
+   "cevap": 1,
+   "aciklama": "Gerginlik soyut bir durumdur; yumuşatmak burada mecaz olarak 'hafifletmek' anlamındadır."
+  },
+  {
+   "id": "ales-sozel-18",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Sözcükte Anlam",
+   "soru": "\"Ağzı kulaklarına varmak\" deyiminin anlamı aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Sır saklayamamak",
+    "Çok konuşmak",
+    "Çok acıkmak",
+    "Şaşkınlıktan donup kalmak",
+    "Çok sevinmek"
+   ],
+   "cevap": 4,
+   "aciklama": "Deyim, sevinçten geniş geniş gülmeyi anlatır."
+  },
+  {
+   "id": "ales-sozel-19",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Sözcükte Anlam",
+   "soru": "Aşağıdaki cümlelerin hangisinde \"ağır\" sözcüğü mecaz anlamda kullanılmıştır?",
+   "secenekler": [
+    "Bu demir çubuk sandığımdan ağır.",
+    "Kamyon ağır olduğu için köprüden geçemedi.",
+    "Ağır yükleri asansörle çıkardılar.",
+    "Bavul taşıyamayacağım kadar ağırdı.",
+    "Bu sözler ona çok ağır geldi."
+   ],
+   "cevap": 4,
+   "aciklama": "Diğer seçeneklerde fiziksel ağırlık; doğru seçenekte 'kırıcı, incitici' anlamı vardır."
+  },
+  {
+   "id": "ales-sozel-20",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Cümlede Anlam",
+   "soru": "Aşağıdaki cümlelerin hangisinde amaç-sonuç ilişkisi vardır?",
+   "secenekler": [
+    "Hava soğuk olduğu için kalın giyindi.",
+    "Yorulduğundan erkenden uyudu.",
+    "Sınava hazırlanmak için kütüphaneye gitti.",
+    "Erken çıkarsan otobüse yetişirsin.",
+    "Bu yıl geçen yıldan daha çok kitap okudu."
+   ],
+   "cevap": 2,
+   "aciklama": "Kütüphaneye gitmenin amacı hazırlanmaktır; diğerleri neden-sonuç, koşul ve karşılaştırma bildirir."
+  },
+  {
+   "id": "ales-sozel-21",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Anlatım Akışı ve Cümle Sıralama",
+   "soru": "Aşağıdaki cümlelerin hangisinde gereksiz sözcük kullanımından kaynaklanan bir anlatım bozukluğu vardır?",
+   "secenekler": [
+    "Toplantıya yaklaşık on kişi katıldı.",
+    "Toplantıya yaklaşık on kişi kadar katıldı.",
+    "Toplantıya on kişi kadar katıldı.",
+    "Toplantıya on kişi katıldı.",
+    "Toplantıya ancak on kişi katılabildi."
+   ],
+   "cevap": 1,
+   "aciklama": "'Yaklaşık' ve 'kadar' aynı anlamı taşır; birlikte kullanılınca biri gereksizdir."
+  },
+  {
+   "id": "ales-sozel-22",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Anlatım Akışı ve Cümle Sıralama",
+   "soru": "\"Kasabanın girişindeki çınarın gölgesi, öğle sıcağında taş yolu serinletiyor; yaprakların hışırtısına uzaktan bir su sesi karışıyordu.\" Bu cümlede ağırlıklı olarak hangi anlatım biçimi kullanılmıştır?",
+   "secenekler": [
+    "Tartışma",
+    "Öyküleme",
+    "Açıklama",
+    "Karşılaştırma",
+    "Betimleme"
+   ],
+   "cevap": 4,
+   "aciklama": "Görme ve işitme duyularına seslenerek bir yerin resmi çizilmiştir."
+  },
+  {
+   "id": "ales-sozel-23",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Paragrafta Ana Düşünce",
+   "soru": "\"Kitap okumayı yalnızca boş zaman etkinliği olarak görenler, onun düşünme biçimimizi nasıl değiştirdiğini gözden kaçırır. İyi bir metin bizi başkalarının yerine koyar, alışık olmadığımız sorular sordurur. Bu yüzden okuma, dinlenmekten çok bir zihinsel antrenmandır.\" Bu paragrafta asıl anlatılmak istenen nedir?",
+   "secenekler": [
+    "Boş zamanların mutlaka kitapla geçirilmesi gerektiği",
+    "İyi metinlerin az bulunduğu",
+    "Okurların yazarlarla aynı fikirde olması gerektiği",
+    "Okumanın düşünme becerisini geliştiren bir uğraş olduğu",
+    "Dinlenmenin zihinsel gelişim için zararlı olduğu"
+   ],
+   "cevap": 3,
+   "aciklama": "Son cümle ana düşünceyi verir: okuma zihinsel bir antrenmandır."
+  },
+  {
+   "id": "ales-sozel-24",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Paragrafta Ana Düşünce",
+   "soru": "\"Şehir bahçeleri son yıllarda yalnızca sebze yetiştirilen yerler olmaktan çıktı. Komşuların tanıştığı, çocukların toprağa dokunduğu, yaşlıların bilgi aktardığı ortak alanlara dönüştü.\" Bu paragrafta şehir bahçeleriyle ilgili aşağıdakilerden hangisine değinilmemiştir?",
+   "secenekler": [
+    "Komşuluk ilişkilerini güçlendirdiğine",
+    "Kuşaklar arası bilgi aktarımına",
+    "Çocukların doğayla temas kurmasına",
+    "Eskiden daha çok sebze yetiştirmek için kullanıldığına",
+    "Ekonomik kazanç sağladığına"
+   ],
+   "cevap": 4,
+   "aciklama": "Metinde gelir ya da kazançtan söz edilmemiştir."
+  },
+  {
+   "id": "ales-sozel-25",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Sözel Mantık",
+   "soru": "Ayla, Berk, Cem, Deniz ve Ece beş katlı bir rafın (1. kat en alt) farklı katlarına birer kitap koyuyor. Cem 3. kata koymuştur. Ece en üst kata koymuştur. Deniz, Cem'in üstündeki bir kata koymuştur. Ayla, Berk'in hemen üstündeki kata koymuştur. Buna göre Ayla kitabını kaçıncı kata koymuştur?",
+   "secenekler": [
+    "4",
+    "5",
+    "1",
+    "2",
+    "3"
+   ],
+   "cevap": 3,
+   "aciklama": "Ece 5, Cem 3 ise Deniz 4 olur. Kalan 1 ve 2'de Ayla Berk'in hemen üstünde olduğundan Berk 1, Ayla 2."
+  },
+  {
+   "id": "ales-sozel-26",
+   "ders": "ales-sozel",
+   "konu": "Türkçe: Sözel Mantık",
+   "soru": "\"Tüm öğretmenler kitap okur. Bazı kitap okuyanlar yazardır.\" Bu bilgilere göre aşağıdakilerden hangisi kesinlikle doğrudur?",
+   "secenekler": [
+    "Bazı öğretmenler yazardır.",
+    "Hiçbir yazar öğretmen değildir.",
+    "Kitap okumayan hiçbir öğretmen yoktur.",
+    "Kitap okuyan herkes öğretmendir.",
+    "Tüm yazarlar öğretmendir."
+   ],
+   "cevap": 2,
+   "aciklama": "İlk önermeden doğrudan çıkan tek kesin sonuç, öğretmen olup kitap okumayan kimsenin olmamasıdır; yazarlarla ilgili kesin bir bağ kurulamaz."
+  },
+  {
+   "id": "kpss-matematik-01",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Temel Kavramlar",
+   "soru": "Ardışık üç çift doğal sayının toplamı 78'dir.\nBuna göre bu sayıların en büyüğü kaçtır?",
+   "secenekler": [
+    "26",
+    "28",
+    "30",
+    "32",
+    "34"
+   ],
+   "cevap": 1,
+   "aciklama": "Ortadaki sayı 78 : 3 = 26'dır. Sayılar 24, 26, 28 olur."
+  },
+  {
+   "id": "kpss-matematik-02",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Temel Kavramlar",
+   "soru": "a ve b pozitif tam sayılardır.\na · b = 36 olduğuna göre a + b toplamının en küçük değeri kaçtır?",
+   "secenekler": [
+    "12",
+    "13",
+    "15",
+    "20",
+    "37"
+   ],
+   "cevap": 0,
+   "aciklama": "Çarpımı sabit iki sayının toplamı, sayılar birbirine yaklaştıkça küçülür: 6 · 6 = 36, toplam 12."
+  },
+  {
+   "id": "kpss-matematik-03",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Sayı Basamakları",
+   "soru": "İki basamaklı AB sayısı, rakamları toplamının 7 katına eşittir. A ile B'nin farkı 3'tür.\nBuna göre AB sayısı kaçtır?",
+   "secenekler": [
+    "21",
+    "42",
+    "52",
+    "63",
+    "84"
+   ],
+   "cevap": 3,
+   "aciklama": "10A + B = 7A + 7B eşitliğinden 3A = 6B, yani A = 2B bulunur. Fark 3 olduğundan B = 3, A = 6'dır."
+  },
+  {
+   "id": "kpss-matematik-04",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Bölme ve Bölünebilme",
+   "soru": "Üç basamaklı 5A4 sayısı 9 ile tam bölünebilmektedir.\nBuna göre A aşağıdakilerden hangisi olabilir?",
+   "secenekler": [
+    "0",
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "cevap": 0,
+   "aciklama": "Rakamlar toplamı 9'un katı olmalıdır: 5 + 4 + A = 9 + A. A = 0 ya da 9 olabilir; seçeneklerde yalnız 0 vardır."
+  },
+  {
+   "id": "kpss-matematik-05",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Bölme ve Bölünebilme",
+   "soru": "Bir sayı 12'ye bölündüğünde kalan 7'dir.\nBu sayının 3 katı 12'ye bölündüğünde kalan kaç olur?",
+   "secenekler": [
+    "3",
+    "5",
+    "7",
+    "9",
+    "11"
+   ],
+   "cevap": 3,
+   "aciklama": "Kalanın 3 katı alınır: 7 · 3 = 21. 21'in 12'ye bölümünden kalan 9'dur."
+  },
+  {
+   "id": "kpss-matematik-06",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: EBOB-EKOK",
+   "soru": "Boyutları 48 m ve 84 m olan dikdörtgen biçimindeki bir tarla, hiç yer artmayacak biçimde eş karesel parsellere ayrılacaktır.\nEn az kaç parsel elde edilir?",
+   "secenekler": [
+    "12",
+    "21",
+    "24",
+    "28",
+    "35"
+   ],
+   "cevap": 3,
+   "aciklama": "Parsel sayısının en az olması için kenar en büyük olmalıdır: EBOB(48, 84) = 12. Parsel sayısı 4 · 7 = 28."
+  },
+  {
+   "id": "kpss-matematik-07",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: EBOB-EKOK",
+   "soru": "Üç sulama pompası sırasıyla 6, 8 ve 10 saatte bir çalışmaktadır. Üçü birlikte çalıştıktan en az kaç saat sonra yeniden birlikte çalışır?",
+   "secenekler": [
+    "80",
+    "120",
+    "180",
+    "240",
+    "300"
+   ],
+   "cevap": 1,
+   "aciklama": "EKOK(6, 8, 10) = 120."
+  },
+  {
+   "id": "kpss-matematik-08",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Rasyonel Sayılar",
+   "soru": "(1/2 + 1/3) : (3/4 − 1/3) işleminin sonucu kaçtır?",
+   "secenekler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "cevap": 1,
+   "aciklama": "Pay 5/6, payda 5/12'dir. 5/6 · 12/5 = 2."
+  },
+  {
+   "id": "kpss-matematik-09",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Basit Eşitsizlikler",
+   "soru": "−3 < x ≤ 4 ve y = 5 − 2x olduğuna göre y'nin alabileceği en büyük tam sayı değeri kaçtır?",
+   "secenekler": [
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "cevap": 1,
+   "aciklama": "x = −3 için y = 11 olurdu; x bu değeri alamadığından y < 11'dir. En büyük tam sayı 10'dur."
+  },
+  {
+   "id": "kpss-matematik-10",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Mutlak Değer",
+   "soru": "|2x − 6| = 10 denklemini sağlayan x değerlerinin toplamı kaçtır?",
+   "secenekler": [
+    "-2",
+    "3",
+    "6",
+    "8",
+    "10"
+   ],
+   "cevap": 2,
+   "aciklama": "2x − 6 = 10 ise x = 8; 2x − 6 = −10 ise x = −2. Toplam 6."
+  },
+  {
+   "id": "kpss-matematik-11",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Üslü Sayılar",
+   "soru": "2^(x+3) − 2^x = 56 olduğuna göre x kaçtır?",
+   "secenekler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "cevap": 1,
+   "aciklama": "2^x · (8 − 1) = 56 eşitliğinden 2^x = 8 ve x = 3."
+  },
+  {
+   "id": "kpss-matematik-12",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Köklü Sayılar",
+   "soru": "√50 + √18 − √32 işleminin sonucu kaçtır?",
+   "secenekler": [
+    "5√2",
+    "2√2",
+    "3√2",
+    "4√2",
+    "6√2"
+   ],
+   "cevap": 3,
+   "aciklama": "5√2 + 3√2 − 4√2 = 4√2."
+  },
+  {
+   "id": "kpss-matematik-13",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Çarpanlara Ayırma",
+   "soru": "x − y = 4 ve x · y = 21 olduğuna göre x² + y² kaçtır?",
+   "secenekler": [
+    "16",
+    "37",
+    "42",
+    "58",
+    "74"
+   ],
+   "cevap": 3,
+   "aciklama": "x² + y² = (x − y)² + 2xy = 16 + 42 = 58."
+  },
+  {
+   "id": "kpss-matematik-14",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Oran-Orantı",
+   "soru": "Bir miktar para üç kişi arasında 2, 3 ve 5 ile doğru orantılı paylaştırılıyor. En çok alan, en az alandan 1.200 TL fazla aldığına göre paylaştırılan para kaç TL'dir?",
+   "secenekler": [
+    "2400",
+    "3000",
+    "3600",
+    "4000",
+    "4800"
+   ],
+   "cevap": 3,
+   "aciklama": "5k − 2k = 1200 eşitliğinden k = 400. Toplam 10k = 4000 TL."
+  },
+  {
+   "id": "kpss-matematik-15",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Oran-Orantı",
+   "soru": "6 işçi bir işi 15 günde bitirmektedir. Aynı hızda çalışan 10 işçi aynı işi kaç günde bitirir?",
+   "secenekler": [
+    "6",
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "cevap": 2,
+   "aciklama": "İşçi sayısı ile süre ters orantılıdır: 6 · 15 = 10 · x, x = 9."
+  },
+  {
+   "id": "kpss-matematik-16",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Denklem Çözme",
+   "soru": "3a + 2b = 26 ve a − b = 2 olduğuna göre a · b kaçtır?",
+   "secenekler": [
+    "15",
+    "20",
+    "24",
+    "28",
+    "35"
+   ],
+   "cevap": 2,
+   "aciklama": "a = b + 2 yazılırsa 5b + 6 = 26, b = 4 ve a = 6 bulunur. Çarpım 24."
+  },
+  {
+   "id": "kpss-matematik-17",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Sayı-Kesir Problemleri",
+   "soru": "Bir çiftçi, deposundaki buğdayın önce 1/4'ünü, sonra kalanın 1/3'ünü satıyor. Geriye 30 ton buğday kaldığına göre başlangıçta depoda kaç ton buğday vardı?",
+   "secenekler": [
+    "45",
+    "50",
+    "60",
+    "72",
+    "80"
+   ],
+   "cevap": 2,
+   "aciklama": "Birinci satıştan sonra 3/4, ikinciden sonra 3/4 · 2/3 = 1/2 kalır. Yarısı 30 ton ise tamamı 60 tondur."
+  },
+  {
+   "id": "kpss-matematik-18",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Yaş Problemleri",
+   "soru": "Bir babanın yaşı, oğlunun yaşının 4 katıdır. 6 yıl sonra babanın yaşı, oğlunun yaşının 3 katı olacaktır.\nBuna göre babanın bugünkü yaşı kaçtır?",
+   "secenekler": [
+    "36",
+    "40",
+    "44",
+    "48",
+    "52"
+   ],
+   "cevap": 3,
+   "aciklama": "4x + 6 = 3(x + 6) eşitliğinden x = 12. Baba 48 yaşındadır."
+  },
+  {
+   "id": "kpss-matematik-19",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Yüzde-Kâr-Zarar",
+   "soru": "Bir ürünün fiyatı önce %20 artırılıyor, sonra yeni fiyat üzerinden %25 indirim yapılıyor. Son fiyat ilk fiyata göre nasıl değişmiştir?",
+   "secenekler": [
+    "Değişmemiştir",
+    "%5 artmıştır",
+    "%10 artmıştır",
+    "%10 azalmıştır",
+    "%5 azalmıştır"
+   ],
+   "cevap": 3,
+   "aciklama": "100 TL'lik ürün önce 120 TL, sonra 120 · 0,75 = 90 TL olur."
+  },
+  {
+   "id": "kpss-matematik-20",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Yüzde-Kâr-Zarar",
+   "soru": "Tanesi 60 TL'ye alınan bir ürün, etiket fiyatı üzerinden %20 indirimle satıldığında %40 kâr elde ediliyor. Etiket fiyatı kaç TL'dir?",
+   "secenekler": [
+    "84",
+    "96",
+    "100",
+    "105",
+    "110"
+   ],
+   "cevap": 3,
+   "aciklama": "Satış fiyatı 60 · 1,4 = 84 TL'dir. Etiketin %80'i 84 TL ise etiket 105 TL'dir."
+  },
+  {
+   "id": "kpss-matematik-21",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Hareket Problemleri",
+   "soru": "Aralarında 360 km olan iki şehirden aynı anda birbirine doğru hareket eden iki araçtan birinin hızı 70 km/sa, diğerinin hızı 50 km/sa'tir. Araçlar kaç saat sonra karşılaşır?",
+   "secenekler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "cevap": 1,
+   "aciklama": "Hızlar toplamı 120 km/sa. 360 : 120 = 3 saat."
+  },
+  {
+   "id": "kpss-matematik-22",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Hareket Problemleri",
+   "soru": "Bir araç gidişte 60 km/sa, aynı yoldan dönüşte 90 km/sa hızla gidiyor. Gidiş dönüş toplam 5 saat sürdüğüne göre yolun tek yönü kaç km'dir?",
+   "secenekler": [
+    "150",
+    "180",
+    "200",
+    "210",
+    "240"
+   ],
+   "cevap": 1,
+   "aciklama": "x/60 + x/90 = 5 eşitliğinden 5x/180 = 5 ve x = 180."
+  },
+  {
+   "id": "kpss-matematik-23",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: İşçi-Havuz Problemleri",
+   "soru": "Bir musluk boş bir su deposunu 6 saatte dolduruyor, dipteki vana dolu depoyu 9 saatte boşaltıyor. Depo boşken ikisi birlikte açılırsa depo kaç saatte dolar?",
+   "secenekler": [
+    "12",
+    "15",
+    "18",
+    "20",
+    "24"
+   ],
+   "cevap": 2,
+   "aciklama": "Saatte 1/6 − 1/9 = 1/18'i dolar; tamamı 18 saat sürer."
+  },
+  {
+   "id": "kpss-matematik-24",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Karışım Problemleri",
+   "soru": "%30'luk 40 litre ilaçlı su ile %10'luk 60 litre ilaçlı su karıştırılıyor. Karışımın ilaç oranı yüzde kaçtır?",
+   "secenekler": [
+    "15",
+    "16",
+    "18",
+    "20",
+    "22"
+   ],
+   "cevap": 2,
+   "aciklama": "İlaç miktarı 12 + 6 = 18 litre, toplam 100 litredir."
+  },
+  {
+   "id": "kpss-matematik-25",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Temel Kavramlar",
+   "soru": "Tam sayılar kümesinde a ★ b = a · b − (a + b) işlemi tanımlanıyor.\nx ★ 4 = 11 olduğuna göre x kaçtır?",
+   "secenekler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "cevap": 2,
+   "aciklama": "4x − x − 4 = 11 eşitliğinden 3x = 15 ve x = 5."
+  },
+  {
+   "id": "kpss-matematik-26",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Temel Kavramlar",
+   "soru": "Bugün günlerden çarşamba olduğuna göre 100 gün sonra günlerden ne olur?",
+   "secenekler": [
+    "Perşembe",
+    "Cumartesi",
+    "Cuma",
+    "Pazar",
+    "Pazartesi"
+   ],
+   "cevap": 2,
+   "aciklama": "100'ün 7'ye bölümünden kalan 2'dir. Çarşambadan 2 gün sonrası cumadır."
+  },
+  {
+   "id": "kpss-matematik-27",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Grafik Problemleri",
+   "soru": "Bir işletmenin dört aylık süt üretimi (ton) şöyledir: Ocak 40, Şubat 36, Mart 45, Nisan 54.\nBir önceki aya göre en yüksek yüzde artış hangi ayda ve yüzde kaçtır?",
+   "secenekler": [
+    "Mart, %25",
+    "Mart, %20",
+    "Nisan, %20",
+    "Şubat, %10",
+    "Nisan, %25"
+   ],
+   "cevap": 0,
+   "aciklama": "Martta (45 − 36)/36 = %25, nisanda (54 − 45)/45 = %20 artış vardır."
+  },
+  {
+   "id": "kpss-matematik-28",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Grafik Problemleri",
+   "soru": "Bir çiftlikte arazinin %45'i buğday, %30'u mısır, kalanı şeker pancarı ekilidir. Bu dağılım bir daire grafiğiyle gösterilirse şeker pancarına ait dilimin merkez açısı kaç derece olur?",
+   "secenekler": [
+    "75",
+    "80",
+    "90",
+    "100",
+    "108"
+   ],
+   "cevap": 2,
+   "aciklama": "Pancarın payı %25'tir. 360 · 0,25 = 90 derece."
+  },
+  {
+   "id": "kpss-matematik-29",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Sayısal Mantık",
+   "soru": "3, 5, 9, 17, 33, ... sayı dizisinde her terim aynı kurala göre elde edilmektedir. Buna göre altıncı terim kaçtır?",
+   "secenekler": [
+    "49",
+    "57",
+    "64",
+    "65",
+    "66"
+   ],
+   "cevap": 3,
+   "aciklama": "Her terim öncekinin 2 katının 1 eksiğidir: 33 · 2 − 1 = 65."
+  },
+  {
+   "id": "kpss-matematik-30",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Sayısal Mantık",
+   "soru": "A, B ve C birbirinden farklı rakamlardır.\nA + B = 12\nB + C = 9\nA + C = 7\nBuna göre A · B · C kaçtır?",
+   "secenekler": [
+    "42",
+    "60",
+    "70",
+    "84",
+    "90"
+   ],
+   "cevap": 2,
+   "aciklama": "Toplamların toplamı 28, A + B + C = 14'tür. C = 2, A = 5, B = 7 bulunur; çarpım 70."
+  },
+  {
+   "id": "kpss-matematik-31",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Geometri",
+   "soru": "Bir ABC üçgeninde iç açılar 2, 3 ve 4 ile orantılıdır. En büyük iç açı kaç derecedir?",
+   "secenekler": [
+    "70",
+    "80",
+    "90",
+    "100",
+    "110"
+   ],
+   "cevap": 1,
+   "aciklama": "9k = 180, k = 20. En büyük açı 4k = 80 derece."
+  },
+  {
+   "id": "kpss-matematik-32",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Geometri",
+   "soru": "Dik kenarları 9 cm ve 12 cm olan bir dik üçgenin çevresi kaç cm'dir?",
+   "secenekler": [
+    "30",
+    "33",
+    "36",
+    "39",
+    "42"
+   ],
+   "cevap": 2,
+   "aciklama": "Hipotenüs 15 cm'dir (9-12-15). Çevre 36 cm."
+  },
+  {
+   "id": "kpss-matematik-33",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Geometri",
+   "soru": "Uzun kenarı kısa kenarının 3 katı olan bir dikdörtgenin çevresi 64 cm'dir. Bu dikdörtgenin alanı kaç cm²'dir?",
+   "secenekler": [
+    "128",
+    "144",
+    "156",
+    "192",
+    "256"
+   ],
+   "cevap": 3,
+   "aciklama": "8a = 64, a = 8. Alan 8 · 24 = 192 cm²."
+  },
+  {
+   "id": "kpss-matematik-34",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Geometri",
+   "soru": "Yarıçapı 6 cm olan bir dairede 60 derecelik merkez açının gördüğü daire diliminin alanı kaç π cm²'dir?",
+   "secenekler": [
+    "4",
+    "6",
+    "9",
+    "12",
+    "15"
+   ],
+   "cevap": 1,
+   "aciklama": "Dairenin alanı 36π'dir; 60 derece bunun altıda biridir: 6π."
+  },
+  {
+   "id": "kpss-matematik-35",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Geometri",
+   "soru": "Taban ayrıtları 4 m ve 5 m olan dikdörtgenler prizması biçimindeki bir su deposunda 60 m³ su olduğunda suyun yüksekliği kaç metredir?",
+   "secenekler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "cevap": 1,
+   "aciklama": "Taban alanı 20 m². 60 : 20 = 3 m."
+  },
+  {
+   "id": "kpss-matematik-36",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Geometri",
+   "soru": "Dik koordinat düzleminde A(1, 2) ve B(7, 10) noktaları arasındaki uzaklık kaç birimdir?",
+   "secenekler": [
+    "8",
+    "10",
+    "12",
+    "14",
+    "16"
+   ],
+   "cevap": 1,
+   "aciklama": "Farklar 6 ve 8'dir; √(36 + 64) = 10."
+  },
+  {
+   "id": "kpss-matematik-37",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Temel Kavramlar",
+   "soru": "Bir sayının %20'si 36 ise bu sayının %35'i kaçtır?",
+   "secenekler": [
+    "66",
+    "72",
+    "58",
+    "54",
+    "63"
+   ],
+   "cevap": 4,
+   "aciklama": "Sayı 36 / 0,20 = 180; 180 × 0,35 = 63."
+  },
+  {
+   "id": "kpss-matematik-38",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Sayı-Kesir Problemleri",
+   "soru": "Ali'nin yaşı Emine'nin yaşının 3 katıdır. 6 yıl sonra Ali'nin yaşı Emine'nin yaşının 2 katı olacaktır. Ali şimdi kaç yaşındadır?",
+   "secenekler": [
+    "24",
+    "18",
+    "12",
+    "15",
+    "21"
+   ],
+   "cevap": 1,
+   "aciklama": "3x + 6 = 2(x + 6) → x = 6; Ali 18 yaşındadır."
+  },
+  {
+   "id": "kpss-matematik-39",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Sayı-Kesir Problemleri",
+   "soru": "Bir işi Murat tek başına 12 günde, Mehmet tek başına 6 günde bitirebiliyor. İkisi birlikte bu işi kaç günde bitirir?",
+   "secenekler": [
+    "5",
+    "3",
+    "6",
+    "4",
+    "8"
+   ],
+   "cevap": 3,
+   "aciklama": "1/12 + 1/6 = 3/12 = 1/4 → 4 gün."
+  },
+  {
+   "id": "kpss-matematik-40",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Sayısal Mantık",
+   "soru": "2, 6, 12, 20, 30, ? dizisinde soru işareti yerine hangi sayı gelmelidir?",
+   "secenekler": [
+    "42",
+    "40",
+    "48",
+    "44",
+    "46"
+   ],
+   "cevap": 0,
+   "aciklama": "Farklar 4, 6, 8, 10 şeklinde artıyor; sonraki fark 12 → 30 + 12 = 42."
+  },
+  {
+   "id": "kpss-matematik-41",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Grafik Problemleri",
+   "soru": "Bir okuldaki beş şubenin öğrenci sayıları 28, 32, 30, 26 ve 34'tür. Şube başına ortalama öğrenci sayısı kaçtır?",
+   "secenekler": [
+    "32",
+    "29",
+    "31",
+    "28",
+    "30"
+   ],
+   "cevap": 4,
+   "aciklama": "Toplam 150; 150 / 5 = 30."
+  },
+  {
+   "id": "kpss-matematik-42",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Sayı-Kesir Problemleri",
+   "soru": "Aralarında 360 km bulunan iki kentten saatte 80 km ve 100 km hızla iki araç aynı anda birbirine doğru yola çıkıyor. Araçlar kaç saat sonra karşılaşır?",
+   "secenekler": [
+    "2,5",
+    "1,5",
+    "4",
+    "3",
+    "2"
+   ],
+   "cevap": 4,
+   "aciklama": "Karşılıklı harekette hızlar toplanır: 360 / 180 = 2 saat."
+  },
+  {
+   "id": "kpss-matematik-43",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Sayı-Kesir Problemleri",
+   "soru": "32 kişilik bir sınıfta kızların sayısının erkeklerin sayısına oranı 3/5'tir. Sınıfta kaç kız öğrenci vardır?",
+   "secenekler": [
+    "20",
+    "10",
+    "16",
+    "12",
+    "14"
+   ],
+   "cevap": 3,
+   "aciklama": "3k + 5k = 32 → k = 4; kız sayısı 12."
+  },
+  {
+   "id": "kpss-matematik-44",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Sayı-Kesir Problemleri",
+   "soru": "Fiyatı önce %20 artırılan bir ürünün yeni fiyatı daha sonra %20 indiriliyor. Ürünün son fiyatı ilk fiyatına göre nasıl değişmiştir?",
+   "secenekler": [
+    "%40 azalmıştır",
+    "%2 azalmıştır",
+    "%4 azalmıştır",
+    "%4 artmıştır",
+    "Değişmemiştir"
+   ],
+   "cevap": 2,
+   "aciklama": "1,20 × 0,80 = 0,96 → %4 azalış."
+  },
+  {
+   "id": "kpss-matematik-45",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Temel Kavramlar",
+   "soru": "Ardışık üç tek sayının toplamı 81 ise bu sayıların en büyüğü kaçtır?",
+   "secenekler": [
+    "31",
+    "25",
+    "29",
+    "33",
+    "27"
+   ],
+   "cevap": 2,
+   "aciklama": "Ortadaki sayı 81 / 3 = 27; sayılar 25, 27, 29."
+  },
+  {
+   "id": "kpss-matematik-46",
+   "ders": "kpss-matematik",
+   "konu": "Matematik: Temel Kavramlar",
+   "soru": "24 m ve 36 m uzunluğundaki iki kumaş, hiç artmayacak şekilde eşit uzunlukta ve olabildiğince uzun parçalara kesiliyor. Toplam kaç parça elde edilir?",
+   "secenekler": [
+    "10",
+    "6",
+    "4",
+    "5",
+    "12"
+   ],
+   "cevap": 3,
+   "aciklama": "EBOB(24, 36) = 12 m; 24/12 + 36/12 = 2 + 3 = 5 parça."
+  },
+  {
+   "id": "kpss-turkce-01",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Sözcükte Anlam",
+   "soru": "\"Yazar, son romanında kalabalık bir ailenin hikâyesini anlatırken ayrıntılara boğulmadan ilerliyor.\"\nBu cümledeki \"ayrıntılara boğulmadan\" sözüyle anlatılmak istenen aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Gereksiz bilgilerle anlatımı ağırlaştırmadan",
+    "Olayları oluş sırasına göre vererek",
+    "Okurun merakını sürekli canlı tutarak",
+    "Kişilerin iç dünyasına girmeden",
+    "Karmaşık bir dil kullanarak"
+   ],
+   "cevap": 0,
+   "aciklama": "\"Ayrıntılara boğulmak\", gereğinden fazla ayrıntı vererek anlatımı ağırlaştırmaktır."
+  },
+  {
+   "id": "kpss-turkce-02",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Sözcükte Anlam",
+   "soru": "Aşağıdaki cümlelerin hangisinde \"açık\" sözcüğü \"anlaşılır, belirgin\" anlamında kullanılmıştır?",
+   "secenekler": [
+    "Gemi iki gündür açık denizde yol alıyor.",
+    "Müze pazartesi dışında her gün açıktır.",
+    "Bütçedeki açık bu yıl da kapatılamadı.",
+    "Açık renkler dar odaları daha geniş gösterir.",
+    "Raporun sonuç bölümü o kadar açık ki ek bir yoruma gerek kalmıyor."
+   ],
+   "cevap": 4,
+   "aciklama": "İlk cümlede \"açık\", kolay anlaşılan demektir; ötekilerde renk, çalışır durumda olma, eksiklik ve kıyıdan uzaklık anlamları vardır."
+  },
+  {
+   "id": "kpss-turkce-03",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Cümlede Anlam",
+   "soru": "\"Bu yöntem, deneyimli kullanıcılar için zaman kazandırırken yeni başlayanlarda sık sık hataya yol açıyor.\"\nBu cümleden kesin olarak çıkarılabilecek yargı aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Yöntem öteki yöntemlerden daha hızlıdır.",
+    "Yöntemin sonucu, kullananın deneyimine göre değişmektedir.",
+    "Deneyimli kullanıcılar hata yapmaz.",
+    "Yöntem yeni geliştirilmiştir.",
+    "Yeni başlayanlar yöntemi hiç kullanmamalıdır."
+   ],
+   "cevap": 1,
+   "aciklama": "Cümle, aynı yöntemin deneyimliler ile yeni başlayanlarda farklı sonuç verdiğini söyler; ötekiler cümlede yoktur."
+  },
+  {
+   "id": "kpss-turkce-04",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Cümlede Anlam",
+   "soru": "Aşağıdaki cümlelerin hangisinde neden-sonuç ilişkisi vardır?",
+   "secenekler": [
+    "İlkbahar yağışları yetersiz kaldığından bu yıl verim düştü.",
+    "Hasat bitince tarlayı sürecekler.",
+    "Yağmur yağarsa sulamaya ara vereceğiz.",
+    "Verimi artırmak için toprak tahlili yaptırdılar.",
+    "Tohum ne kadar iyiyse ürün de o kadar iyidir."
+   ],
+   "cevap": 0,
+   "aciklama": "\"Yetersiz kaldığından\" sözü verimdeki düşüşün nedenini bildirir. Öteki cümlelerde amaç, koşul, karşılaştırma ve zaman ilişkisi vardır."
+  },
+  {
+   "id": "kpss-turkce-05",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Cümlede Anlam",
+   "soru": "\"Bilimsel bir buluşun değeri yalnızca ortaya koyduğu yeni bilgiyle ölçülmez; ----.\"\nBu cümle düşüncenin akışına göre aşağıdakilerden hangisiyle tamamlanmalıdır?",
+   "secenekler": [
+    "bilim insanları bu yüzden çok çalışmalıdır",
+    "buluşların çoğu rastlantı sonucudur",
+    "yeni bilgi her zaman eskisinden değerlidir",
+    "başka araştırmalara açtığı yol da en az o kadar önemlidir",
+    "bu bilginin doğruluğu tartışılmaz"
+   ],
+   "cevap": 3,
+   "aciklama": "\"Yalnızca ... ölçülmez\" sözü ikinci bir ölçüt bekletir; bu ölçütü başka araştırmalara yol açması verir."
+  },
+  {
+   "id": "kpss-turkce-06",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Cümlede Anlam",
+   "soru": "\"Kent müzeleri, ---- eşyaları sergilemekle yetinmez; ziyaretçinin kendi yaşamıyla ---- kurmasını da ister.\"\nBu cümlede boş bırakılan yerlere sırasıyla aşağıdakilerden hangisi getirilmelidir?",
+   "secenekler": [
+    "yabancı - üstünlük",
+    "büyük - denge",
+    "geçmişe ait - bağ",
+    "kayıp - engel",
+    "değersiz - ortaklık"
+   ],
+   "cevap": 2,
+   "aciklama": "Müze geçmişe ait eşyaları sergiler; ziyaretçinin bunlarla bağ kurması beklenir."
+  },
+  {
+   "id": "kpss-turkce-07",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Paragraf",
+   "soru": "I. Bu sayede toprağın nemi uzun süre korunur.\nII. Anız, hasattan sonra tarlada kalan sap ve köklerdir.\nIII. Oysa yakıldığında yalnızca nem değil, toprağın canlıları da yok olur.\nIV. Yakılmayıp toprağa karıştırıldığında yüzeyi örter ve buharlaşmayı azaltır.\nNumaralanmış cümlelerle anlamlı bir paragraf oluşturulduğunda sıralama nasıl olur?",
+   "secenekler": [
+    "I - II - IV - III",
+    "II - III - I - IV",
+    "IV - II - I - III",
+    "II - IV - I - III",
+    "II - I - IV - III"
+   ],
+   "cevap": 3,
+   "aciklama": "Önce anız tanımlanır (II), yakılmadığındaki etkisi (IV) ve sonucu (I) verilir, ardından \"oysa\" ile karşıt durum (III) gelir."
+  },
+  {
+   "id": "kpss-turkce-08",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Paragraf",
+   "soru": "(I) Zeytin ağacı kuraklığa dayanıklıdır. (II) Kökleri geniş bir alana yayılarak az suyu bile değerlendirir. (III) Yapraklarının mumsu yüzeyi de su kaybını azaltır. (IV) Zeytinyağı, soğuk sıkım yöntemiyle elde edildiğinde aromasını korur. (V) Bu özellikleri sayesinde ağaç, yazı kurak geçen bölgelerde yetişebilir.\nBu parçadaki numaralanmış cümlelerden hangisi düşüncenin akışını bozmaktadır?",
+   "secenekler": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "cevap": 3,
+   "aciklama": "Parça ağacın kuraklığa dayanıklılığını anlatır; IV. cümle zeytinyağının elde edilişine geçer."
+  },
+  {
+   "id": "kpss-turkce-09",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Paragraf",
+   "soru": "Eleştirmen, bir yapıtı beğenip beğenmediğini söylemekle görevini tamamlamış olmaz. Okur, onun yargısından çok, bu yargıya nasıl ulaştığını bilmek ister. Gerekçesi gösterilmeyen övgü de yergi de okura bir şey kazandırmaz.\nBu parçada asıl anlatılmak istenen aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Her okur kendi yargısını kendisi vermelidir.",
+    "Eleştirmen yapıtları övmekten kaçınmalıdır.",
+    "Eleştiri, yargısını gerekçeleriyle ortaya koymalıdır.",
+    "Okurlar eleştiri yazılarını okumamaktadır.",
+    "Eleştirmenler yapıtları nesnel değerlendiremez."
+   ],
+   "cevap": 2,
+   "aciklama": "Parça, eleştiride asıl önemli olanın yargının gerekçesi olduğunu vurgular."
+  },
+  {
+   "id": "kpss-turkce-10",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Paragraf",
+   "soru": "Yeni bir dil öğrenen kişi, başlangıçta yanlış yapmaktan çekindiği için susmayı seçer. Oysa dil, kurallar ezberlenince değil, yanlış yapa yapa kullanılınca yerleşir. Konuşmaya cesaret eden, kısa sürede kendini düzeltmeyi de öğrenir.\nBu parçadan çıkarılabilecek en kapsamlı yargı aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Dil öğrenmenin en kısa yolu yurt dışında yaşamaktır.",
+    "Dil kuralları öğrenilmeden konuşulmamalıdır.",
+    "Yanlış yapan kişi dil öğrenmekte yeteneksizdir.",
+    "Yetişkinler çocuklardan daha zor dil öğrenir.",
+    "Dil, yanlış yapma korkusu aşılıp kullanıldıkça öğrenilir."
+   ],
+   "cevap": 4,
+   "aciklama": "Parça, dilin hata yapmayı göze alıp kullanarak öğrenildiğini savunur."
+  },
+  {
+   "id": "kpss-turkce-11",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Paragraf",
+   "soru": "Kerpiç, toprağın saman ve suyla karılıp güneşte kurutulmasıyla elde edilir. Yazın serin, kışın ılık tutması ve kolay bulunması nedeniyle Anadolu'da yüzyıllarca kullanılmıştır. Ne var ki suya karşı dayanıksızdır; saçaksız bırakılan duvarlar birkaç kışta aşınır.\nBu parçada kerpiçle ilgili olarak aşağıdakilerden hangisine değinilmemiştir?",
+   "secenekler": [
+    "Uzun süre kullanıldığına",
+    "Nasıl yapıldığına",
+    "Maliyetinin tuğlaya göre düşük olduğuna",
+    "Zayıf bir yönünün bulunduğuna",
+    "Isı yalıtımı sağladığına"
+   ],
+   "cevap": 2,
+   "aciklama": "Parçada tuğla ile maliyet karşılaştırması yoktur; kolay bulunması ayrı bir bilgidir."
+  },
+  {
+   "id": "kpss-turkce-12",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Paragraf",
+   "soru": "Arılar yalnızca bal üretmez; tozlaşma yoluyla pek çok bitkinin meyve vermesini de sağlar. Araştırmalar, kovanların yakınındaki bahçelerde verimin belirgin biçimde arttığını gösteriyor. Bu yüzden kimi üreticiler çiçeklenme döneminde bahçelerine kovan kiralıyor.\nBu parçaya göre üreticilerin kovan kiralamasının nedeni aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Ürün verimini artırmak istemeleri",
+    "Arıların zararlı böcekleri yemesi",
+    "Araştırmalara katkı sağlamak istemeleri",
+    "Çiçeklenme süresini uzatmak istemeleri",
+    "Bal satışından gelir elde etmek istemeleri"
+   ],
+   "cevap": 0,
+   "aciklama": "\"Bu yüzden\" sözü, önceki cümledeki verim artışına bağlanır."
+  },
+  {
+   "id": "kpss-turkce-13",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Paragraf",
+   "soru": "Bir haritaya bakan kişi çoğu zaman gerçeğin küçültülmüş bir kopyasını gördüğünü sanır. Oysa her harita bir seçimin ürünüdür: Haritacı neyi göstereceğine, neyi dışarıda bırakacağına karar verir. Yol haritasında tarlalar, toprak haritasında yollar silikleşir. Bu bir eksiklik değil, amacın gereğidir. Haritayı doğru okumak, çizilenler kadar çizilmeyenlerin de farkında olmayı gerektirir.\nBu parçada haritalarla ilgili olarak asıl vurgulanan aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Amaca göre yapılmış seçimleri yansıttıkları",
+    "Uzman olmayanlarca okunamadıkları",
+    "Eksik bilgiler içerdikleri için güvenilmez oldukları",
+    "Zamanla gerçeğe daha çok yaklaştıkları",
+    "Yalnızca yolları göstermek için çizildikleri"
+   ],
+   "cevap": 0,
+   "aciklama": "Parça, haritanın amaca göre yapılan bir seçim olduğunu ve bunun eksiklik sayılmaması gerektiğini söyler."
+  },
+  {
+   "id": "kpss-turkce-14",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Sözel Mantık",
+   "soru": "Ali, Banu, Cem, Derya ve Ekin; pazartesiden cumaya kadar her gün biri olmak üzere görüşmeye çağrılmıştır.\n• Banu çarşamba günü görüşmüştür.\n• Ali, Banu'dan önce görüşmüştür.\n• Derya, Cem'den bir gün sonra görüşmüştür.\nBuna göre cuma günü görüşen kişi kimdir?",
+   "secenekler": [
+    "Ekin",
+    "Ali",
+    "Bu bilgilerle belirlenemez",
+    "Derya",
+    "Cem"
+   ],
+   "cevap": 3,
+   "aciklama": "Çarşamba dolu olduğundan ardışık iki gün ya pazartesi-salı ya perşembe-cumadır. Ali çarşambadan önce olmalı; bu yüzden Cem perşembe, Derya cuma görüşür."
+  },
+  {
+   "id": "kpss-turkce-15",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Sözel Mantık",
+   "soru": "Yan yana 1, 2, 3 ve 4 numaralı tarlalara buğday, mısır, ayçiçeği ve pancar ekilmiştir. Her tarlada tek ürün vardır.\n• Pancar 4 numaralı tarladadır.\n• Mısır, uçlardaki tarlalarda değildir.\n• Buğday ile mısır yan yanadır.\n• Ayçiçeği 1 numaralı tarlada değildir.\nBuna göre 1 numaralı tarlada hangi ürün vardır?",
+   "secenekler": [
+    "Mısır",
+    "Ayçiçeği",
+    "Buğday",
+    "Pancar",
+    "Bu bilgilerle belirlenemez"
+   ],
+   "cevap": 2,
+   "aciklama": "1 numarada mısır (uç), ayçiçeği (verilen) ve pancar (4 numarada) olamaz; geriye buğday kalır."
+  },
+  {
+   "id": "kpss-turkce-16",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Sözel Mantık",
+   "soru": "K, L, M, N ve P kitapları üst üste konmuştur.\n• K en alttadır.\n• M, L'nin hemen üstündedir.\n• N en üsttedir.\nBuna göre aşağıdakilerden hangisi kesinlikle doğrudur?",
+   "secenekler": [
+    "P, L'nin üstündedir.",
+    "L, N'nin altındadır.",
+    "P, K'nin hemen üstündedir.",
+    "M, N'nin hemen altındadır.",
+    "L, K'nin hemen üstündedir."
+   ],
+   "cevap": 1,
+   "aciklama": "N en üstte olduğundan L her durumda N'nin altındadır. Ötekiler P'nin yerine göre değişir."
+  },
+  {
+   "id": "kpss-turkce-17",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Sözcükte Anlam",
+   "soru": "\"Toplantıda söylediği sözler, ortamdaki gerginliği yumuşattı.\" cümlesinde \"yumuşatmak\" sözcüğü hangi anlamda kullanılmıştır?",
+   "secenekler": [
+    "Sertliğini fiziksel olarak gidermek",
+    "Etkisini azaltmak, hafifletmek",
+    "Başkasına aktarmak",
+    "Tamamen ortadan kaldırmak",
+    "Daha da artırmak"
+   ],
+   "cevap": 1,
+   "aciklama": "Gerginlik soyut bir durumdur; yumuşatmak burada mecaz olarak 'hafifletmek' anlamındadır."
+  },
+  {
+   "id": "kpss-turkce-18",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Sözcükte Anlam",
+   "soru": "\"Ağzı kulaklarına varmak\" deyiminin anlamı aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Sır saklayamamak",
+    "Çok konuşmak",
+    "Çok acıkmak",
+    "Şaşkınlıktan donup kalmak",
+    "Çok sevinmek"
+   ],
+   "cevap": 4,
+   "aciklama": "Deyim, sevinçten geniş geniş gülmeyi anlatır."
+  },
+  {
+   "id": "kpss-turkce-19",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Sözcükte Anlam",
+   "soru": "Aşağıdaki cümlelerin hangisinde \"ağır\" sözcüğü mecaz anlamda kullanılmıştır?",
+   "secenekler": [
+    "Bu demir çubuk sandığımdan ağır.",
+    "Kamyon ağır olduğu için köprüden geçemedi.",
+    "Ağır yükleri asansörle çıkardılar.",
+    "Bavul taşıyamayacağım kadar ağırdı.",
+    "Bu sözler ona çok ağır geldi."
+   ],
+   "cevap": 4,
+   "aciklama": "Diğer seçeneklerde fiziksel ağırlık; doğru seçenekte 'kırıcı, incitici' anlamı vardır."
+  },
+  {
+   "id": "kpss-turkce-20",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Cümlede Anlam",
+   "soru": "Aşağıdaki cümlelerin hangisinde amaç-sonuç ilişkisi vardır?",
+   "secenekler": [
+    "Hava soğuk olduğu için kalın giyindi.",
+    "Yorulduğundan erkenden uyudu.",
+    "Sınava hazırlanmak için kütüphaneye gitti.",
+    "Erken çıkarsan otobüse yetişirsin.",
+    "Bu yıl geçen yıldan daha çok kitap okudu."
+   ],
+   "cevap": 2,
+   "aciklama": "Kütüphaneye gitmenin amacı hazırlanmaktır; diğerleri neden-sonuç, koşul ve karşılaştırma bildirir."
+  },
+  {
+   "id": "kpss-turkce-21",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Paragraf",
+   "soru": "Aşağıdaki cümlelerin hangisinde gereksiz sözcük kullanımından kaynaklanan bir anlatım bozukluğu vardır?",
+   "secenekler": [
+    "Toplantıya yaklaşık on kişi katıldı.",
+    "Toplantıya yaklaşık on kişi kadar katıldı.",
+    "Toplantıya on kişi kadar katıldı.",
+    "Toplantıya on kişi katıldı.",
+    "Toplantıya ancak on kişi katılabildi."
+   ],
+   "cevap": 1,
+   "aciklama": "'Yaklaşık' ve 'kadar' aynı anlamı taşır; birlikte kullanılınca biri gereksizdir."
+  },
+  {
+   "id": "kpss-turkce-22",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Paragraf",
+   "soru": "\"Kasabanın girişindeki çınarın gölgesi, öğle sıcağında taş yolu serinletiyor; yaprakların hışırtısına uzaktan bir su sesi karışıyordu.\" Bu cümlede ağırlıklı olarak hangi anlatım biçimi kullanılmıştır?",
+   "secenekler": [
+    "Tartışma",
+    "Öyküleme",
+    "Açıklama",
+    "Karşılaştırma",
+    "Betimleme"
+   ],
+   "cevap": 4,
+   "aciklama": "Görme ve işitme duyularına seslenerek bir yerin resmi çizilmiştir."
+  },
+  {
+   "id": "kpss-turkce-23",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Paragraf",
+   "soru": "\"Kitap okumayı yalnızca boş zaman etkinliği olarak görenler, onun düşünme biçimimizi nasıl değiştirdiğini gözden kaçırır. İyi bir metin bizi başkalarının yerine koyar, alışık olmadığımız sorular sordurur. Bu yüzden okuma, dinlenmekten çok bir zihinsel antrenmandır.\" Bu paragrafta asıl anlatılmak istenen nedir?",
+   "secenekler": [
+    "Boş zamanların mutlaka kitapla geçirilmesi gerektiği",
+    "İyi metinlerin az bulunduğu",
+    "Okurların yazarlarla aynı fikirde olması gerektiği",
+    "Okumanın düşünme becerisini geliştiren bir uğraş olduğu",
+    "Dinlenmenin zihinsel gelişim için zararlı olduğu"
+   ],
+   "cevap": 3,
+   "aciklama": "Son cümle ana düşünceyi verir: okuma zihinsel bir antrenmandır."
+  },
+  {
+   "id": "kpss-turkce-24",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Paragraf",
+   "soru": "\"Şehir bahçeleri son yıllarda yalnızca sebze yetiştirilen yerler olmaktan çıktı. Komşuların tanıştığı, çocukların toprağa dokunduğu, yaşlıların bilgi aktardığı ortak alanlara dönüştü.\" Bu paragrafta şehir bahçeleriyle ilgili aşağıdakilerden hangisine değinilmemiştir?",
+   "secenekler": [
+    "Komşuluk ilişkilerini güçlendirdiğine",
+    "Kuşaklar arası bilgi aktarımına",
+    "Çocukların doğayla temas kurmasına",
+    "Eskiden daha çok sebze yetiştirmek için kullanıldığına",
+    "Ekonomik kazanç sağladığına"
+   ],
+   "cevap": 4,
+   "aciklama": "Metinde gelir ya da kazançtan söz edilmemiştir."
+  },
+  {
+   "id": "kpss-turkce-25",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Sözel Mantık",
+   "soru": "Ayla, Berk, Cem, Deniz ve Ece beş katlı bir rafın (1. kat en alt) farklı katlarına birer kitap koyuyor. Cem 3. kata koymuştur. Ece en üst kata koymuştur. Deniz, Cem'in üstündeki bir kata koymuştur. Ayla, Berk'in hemen üstündeki kata koymuştur. Buna göre Ayla kitabını kaçıncı kata koymuştur?",
+   "secenekler": [
+    "4",
+    "5",
+    "1",
+    "2",
+    "3"
+   ],
+   "cevap": 3,
+   "aciklama": "Ece 5, Cem 3 ise Deniz 4 olur. Kalan 1 ve 2'de Ayla Berk'in hemen üstünde olduğundan Berk 1, Ayla 2."
+  },
+  {
+   "id": "kpss-turkce-26",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Sözel Mantık",
+   "soru": "\"Tüm öğretmenler kitap okur. Bazı kitap okuyanlar yazardır.\" Bu bilgilere göre aşağıdakilerden hangisi kesinlikle doğrudur?",
+   "secenekler": [
+    "Bazı öğretmenler yazardır.",
+    "Hiçbir yazar öğretmen değildir.",
+    "Kitap okumayan hiçbir öğretmen yoktur.",
+    "Kitap okuyan herkes öğretmendir.",
+    "Tüm yazarlar öğretmendir."
+   ],
+   "cevap": 2,
+   "aciklama": "İlk önermeden doğrudan çıkan tek kesin sonuç, öğretmen olup kitap okumayan kimsenin olmamasıdır; yazarlarla ilgili kesin bir bağ kurulamaz."
+  },
+  {
+   "id": "kpss-tarih-01",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: İslamiyet Öncesi Türk Tarihi",
+   "soru": "Orhun Yazıtları aşağıdaki Türk devletlerinden hangisi döneminde dikilmiştir?",
+   "secenekler": [
+    "Uygur Devleti",
+    "Asya Hun Devleti",
+    "Avar Kağanlığı",
+    "Hazar Kağanlığı",
+    "II. Göktürk (Kutluk) Devleti"
+   ],
+   "cevap": 4,
+   "aciklama": "Yazıtlar 8. yüzyılda II. Göktürk Devleti döneminde Bilge Kağan, Kül Tigin ve Tonyukuk adına dikilmiştir."
+  },
+  {
+   "id": "kpss-tarih-02",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Türk-İslam Devletleri",
+   "soru": "1071 Malazgirt Savaşı'nda Bizans ordusunu yenen Büyük Selçuklu sultanı kimdir?",
+   "secenekler": [
+    "Melikşah",
+    "Tuğrul Bey",
+    "Sultan Sencer",
+    "Alparslan",
+    "Kılıç Arslan"
+   ],
+   "cevap": 3,
+   "aciklama": "Alparslan, Romen Diyojen komutasındaki Bizans ordusunu yenmiştir."
+  },
+  {
+   "id": "kpss-tarih-03",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Osmanlı Siyasi Tarihi",
+   "soru": "İstanbul 1453'te hangi Osmanlı padişahı tarafından fethedilmiştir?",
+   "secenekler": [
+    "II. Murad",
+    "Yavuz Sultan Selim",
+    "Yıldırım Bayezid",
+    "II. Mehmed",
+    "I. Murad"
+   ],
+   "cevap": 3,
+   "aciklama": "Fatih Sultan Mehmed (II. Mehmed) 29 Mayıs 1453'te şehri fethetmiştir."
+  },
+  {
+   "id": "kpss-tarih-04",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Osmanlı Kültür ve Medeniyeti",
+   "soru": "Osmanlı Devleti'nde siyasi, idari, askerî ve hukuki konuların görüşülüp karara bağlandığı en yüksek kurul hangisidir?",
+   "secenekler": [
+    "Kubbealtı Vakfı",
+    "Enderun",
+    "Bab-ı Seraskeri",
+    "Meclis-i Mebusan",
+    "Divan-ı Hümayun"
+   ],
+   "cevap": 4,
+   "aciklama": "Divan-ı Hümayun devlet işlerinin görüşüldüğü en yüksek kuruldur."
+  },
+  {
+   "id": "kpss-tarih-05",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı Hazırlık",
+   "soru": "Misak-ı Milli kararları aşağıdakilerden hangisi tarafından kabul edilmiştir?",
+   "secenekler": [
+    "Sivas Kongresi",
+    "Son Osmanlı Mebusan Meclisi",
+    "Türkiye Büyük Millet Meclisi",
+    "Heyet-i Temsiliye",
+    "Erzurum Kongresi"
+   ],
+   "cevap": 1,
+   "aciklama": "Misak-ı Milli 28 Ocak 1920'de son Osmanlı Mebusan Meclisi'nde kabul edilmiştir."
+  },
+  {
+   "id": "kpss-tarih-06",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı",
+   "soru": "TBMM'nin uluslararası alanda imzaladığı ilk antlaşma hangisidir?",
+   "secenekler": [
+    "Ankara Antlaşması",
+    "Mudanya Ateşkes Antlaşması",
+    "Gümrü Antlaşması",
+    "Moskova Antlaşması",
+    "Kars Antlaşması"
+   ],
+   "cevap": 2,
+   "aciklama": "Gümrü Antlaşması (Aralık 1920) Ermenistan ile imzalanmıştır."
+  },
+  {
+   "id": "kpss-tarih-07",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı",
+   "soru": "Lozan Barış Antlaşması'nda çözüme kavuşturulamayan ve Irak sınırıyla ilgili olan sorun hangisidir?",
+   "secenekler": [
+    "Savaş tazminatı",
+    "Musul sorunu",
+    "Nüfus mübadelesi",
+    "Boğazlar sorunu",
+    "Kapitülasyonlar"
+   ],
+   "cevap": 1,
+   "aciklama": "Musul meselesi İngiltere ile ikili görüşmelere bırakılmıştır."
+  },
+  {
+   "id": "kpss-tarih-08",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Atatürk İlke ve İnkılapları",
+   "soru": "Aşağıdaki inkılaplardan hangisi en son gerçekleştirilmiştir?",
+   "secenekler": [
+    "Tevhid-i Tedrisat Kanunu",
+    "Cumhuriyetin ilanı",
+    "Soyadı Kanunu",
+    "Harf İnkılabı",
+    "Saltanatın kaldırılması"
+   ],
+   "cevap": 2,
+   "aciklama": "Sıralama: saltanat (1922), cumhuriyet (1923), Tevhid-i Tedrisat (1924), harf (1928), soyadı (1934)."
+  },
+  {
+   "id": "kpss-tarih-09",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Atatürk Dönemi Dış Politika",
+   "soru": "Hatay hangi yıl anavatana katılmıştır?",
+   "secenekler": [
+    "1939",
+    "1936",
+    "1923",
+    "1932",
+    "1926"
+   ],
+   "cevap": 0,
+   "aciklama": "Hatay Devleti meclisi 1939'da Türkiye'ye katılma kararı almıştır."
+  },
+  {
+   "id": "kpss-tarih-10",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Çağdaş Türk ve Dünya Tarihi",
+   "soru": "Türkiye NATO'ya hangi yıl üye olmuştur?",
+   "secenekler": [
+    "1945",
+    "1960",
+    "1952",
+    "1955",
+    "1949"
+   ],
+   "cevap": 2,
+   "aciklama": "Türkiye ve Yunanistan 1952'de NATO'ya katılmıştır."
+  },
+  {
+   "id": "kpss-cografya-01",
+   "ders": "kpss-cografya",
+   "konu": "Coğrafya: Coğrafi Konum",
+   "soru": "Türkiye'nin en doğusu ile en batısı arasındaki yerel saat farkı kaç dakikadır?",
+   "secenekler": [
+    "72",
+    "76",
+    "80",
+    "84",
+    "88"
+   ],
+   "cevap": 1,
+   "aciklama": "26°-45° doğu meridyenleri arasında 19 meridyen vardır; 19 × 4 = 76 dakika."
+  },
+  {
+   "id": "kpss-cografya-02",
+   "ders": "kpss-cografya",
+   "konu": "Coğrafya: Yer Şekilleri",
+   "soru": "Türkiye'nin en yüksek dağı hangisidir?",
+   "secenekler": [
+    "Ağrı Dağı",
+    "Kaçkar Dağı",
+    "Süphan Dağı",
+    "Erciyes Dağı",
+    "Uludağ"
+   ],
+   "cevap": 0,
+   "aciklama": "Ağrı Dağı Türkiye'nin en yüksek zirvesidir."
+  },
+  {
+   "id": "kpss-cografya-03",
+   "ders": "kpss-cografya",
+   "konu": "Coğrafya: Yer Şekilleri",
+   "soru": "Kapadokya'daki peri bacaları hangi süreç sonucunda oluşmuştur?",
+   "secenekler": [
+    "Buzulların aşındırması",
+    "Kalkerin erimesi",
+    "Volkanik tüflerin aşınması",
+    "Rüzgârın kum biriktirmesi",
+    "Dalgaların aşındırması"
+   ],
+   "cevap": 2,
+   "aciklama": "Volkanik tüflerin sel ve yağmur sularıyla farklı aşınması peri bacalarını oluşturmuştur."
+  },
+  {
+   "id": "kpss-cografya-04",
+   "ders": "kpss-cografya",
+   "konu": "Coğrafya: İklim ve Bitki Örtüsü",
+   "soru": "Her mevsim yağışlı olan ve doğal bitki örtüsü orman olan iklim tipi hangisidir?",
+   "secenekler": [
+    "Karasal iklim",
+    "Karadeniz iklimi",
+    "Marmara geçiş iklimi",
+    "Akdeniz iklimi",
+    "Çöl iklimi"
+   ],
+   "cevap": 1,
+   "aciklama": "Karadeniz ikliminde yağış yıl boyunca görülür."
+  },
+  {
+   "id": "kpss-cografya-05",
+   "ders": "kpss-cografya",
+   "konu": "Coğrafya: İklim ve Bitki Örtüsü",
+   "soru": "Akdeniz ikliminin doğal bitki örtüsü aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Bozkır",
+    "Çayır",
+    "Maki",
+    "Savan",
+    "Tundra"
+   ],
+   "cevap": 2,
+   "aciklama": "Yazları sıcak ve kurak geçen Akdeniz ikliminde maki yaygındır."
+  },
+  {
+   "id": "kpss-cografya-06",
+   "ders": "kpss-cografya",
+   "konu": "Coğrafya: Nüfus ve Yerleşme",
+   "soru": "Türkiye'de nüfus yoğunluğunun en az olduğu coğrafi bölge hangisidir?",
+   "secenekler": [
+    "İç Anadolu",
+    "Karadeniz",
+    "Güneydoğu Anadolu",
+    "Doğu Anadolu",
+    "Ege"
+   ],
+   "cevap": 3,
+   "aciklama": "Yükselti ve sert iklim nedeniyle Doğu Anadolu en seyrek nüfuslu bölgedir."
+  },
+  {
+   "id": "kpss-cografya-07",
+   "ders": "kpss-cografya",
+   "konu": "Coğrafya: Tarım ve Hayvancılık",
+   "soru": "Türkiye'de çay tarımı en çok hangi bölümde yapılır?",
+   "secenekler": [
+    "Çukurova",
+    "Yukarı Fırat",
+    "Ege",
+    "Doğu Karadeniz",
+    "Batı Karadeniz"
+   ],
+   "cevap": 3,
+   "aciklama": "Bol yağış ve asitli topraklar nedeniyle çay Doğu Karadeniz'de (Rize) yetişir."
+  },
+  {
+   "id": "kpss-cografya-08",
+   "ders": "kpss-cografya",
+   "konu": "Coğrafya: Madenler ve Enerji",
+   "soru": "Dünya rezervlerinin büyük bölümü Türkiye'de bulunan maden hangisidir?",
+   "secenekler": [
+    "Demir",
+    "Bakır",
+    "Bor",
+    "Taş kömürü",
+    "Boksit"
+   ],
+   "cevap": 2,
+   "aciklama": "Türkiye bor rezervlerinde dünyada ilk sıradadır."
+  },
+  {
+   "id": "kpss-cografya-09",
+   "ders": "kpss-cografya",
+   "konu": "Coğrafya: Bölgesel Coğrafya",
+   "soru": "GAP (Güneydoğu Anadolu Projesi) ağırlıklı olarak hangi akarsuların havzasında uygulanmaktadır?",
+   "secenekler": [
+    "Fırat ve Dicle",
+    "Gediz ve Büyük Menderes",
+    "Sakarya ve Porsuk",
+    "Seyhan ve Ceyhan",
+    "Kızılırmak ve Yeşilırmak"
+   ],
+   "cevap": 0,
+   "aciklama": "GAP Fırat ve Dicle havzalarında sulama ve enerji amaçlıdır."
+  },
+  {
+   "id": "kpss-cografya-10",
+   "ders": "kpss-cografya",
+   "konu": "Coğrafya: Madenler ve Enerji",
+   "soru": "Türkiye'nin en büyük barajlarından biri olan Atatürk Barajı hangi akarsu üzerindedir?",
+   "secenekler": [
+    "Dicle",
+    "Seyhan",
+    "Sakarya",
+    "Kızılırmak",
+    "Fırat"
+   ],
+   "cevap": 4,
+   "aciklama": "Atatürk Barajı Fırat Nehri üzerinde, Şanlıurfa-Adıyaman arasındadır."
+  },
+  {
+   "id": "aof-anayasa-01",
+   "ders": "aof-anayasa",
+   "konu": "Anayasa Kavramı ve Türk Anayasa Tarihi",
+   "soru": "Türk tarihinde Anayasa Mahkemesi ilk kez hangi anayasa ile kurulmuştur?",
+   "secenekler": [
+    "1924 Anayasası",
+    "1876 Kanun-ı Esasi",
+    "1982 Anayasası",
+    "1921 Anayasası",
+    "1961 Anayasası"
+   ],
+   "cevap": 4,
+   "aciklama": "Anayasa Mahkemesi 1961 Anayasası ile kurulmuş, 1982 Anayasası'nda da korunmuştur."
+  },
+  {
+   "id": "kpss-vatandaslik-01",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Anayasa Hukuku",
+   "soru": "Türk tarihinde Anayasa Mahkemesi ilk kez hangi anayasa ile kurulmuştur?",
+   "secenekler": [
+    "1924 Anayasası",
+    "1876 Kanun-ı Esasi",
+    "1982 Anayasası",
+    "1921 Anayasası",
+    "1961 Anayasası"
+   ],
+   "cevap": 4,
+   "aciklama": "Anayasa Mahkemesi 1961 Anayasası ile kurulmuş, 1982 Anayasası'nda da korunmuştur."
+  },
+  {
+   "id": "aof-anayasa-02",
+   "ders": "aof-anayasa",
+   "konu": "Anayasa Kavramı ve Türk Anayasa Tarihi",
+   "soru": "Yasama ve yürütme yetkilerini Mecliste toplayan, \"meclis hükümeti\" sistemini benimseyen anayasa aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "1961 Anayasası",
+    "1876 Kanun-ı Esasi",
+    "1982 Anayasası'nın ilk hâli",
+    "1921 Anayasası",
+    "1982 Anayasası'nın 2017 sonrası hâli"
+   ],
+   "cevap": 3,
+   "aciklama": "1921 Anayasası Kurtuluş Savaşı koşullarında güçler birliğini ve meclis hükümeti sistemini benimsemiştir."
+  },
+  {
+   "id": "kpss-vatandaslik-02",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Anayasa Hukuku",
+   "soru": "Yasama ve yürütme yetkilerini Mecliste toplayan, \"meclis hükümeti\" sistemini benimseyen anayasa aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "1961 Anayasası",
+    "1876 Kanun-ı Esasi",
+    "1982 Anayasası'nın ilk hâli",
+    "1921 Anayasası",
+    "1982 Anayasası'nın 2017 sonrası hâli"
+   ],
+   "cevap": 3,
+   "aciklama": "1921 Anayasası Kurtuluş Savaşı koşullarında güçler birliğini ve meclis hükümeti sistemini benimsemiştir."
+  },
+  {
+   "id": "aof-anayasa-03",
+   "ders": "aof-anayasa",
+   "konu": "Anayasa Kavramı ve Türk Anayasa Tarihi",
+   "soru": "Yasama organı Millet Meclisi ve Cumhuriyet Senatosu olmak üzere iki meclisten oluşan anayasa dönemi aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "2017 değişikliği sonrası dönem",
+    "1961 Anayasası dönemi",
+    "1921 Anayasası dönemi",
+    "1924 Anayasası dönemi",
+    "1982 Anayasası dönemi"
+   ],
+   "cevap": 1,
+   "aciklama": "Cumhuriyet Senatosu yalnız 1961 Anayasası döneminde vardı."
+  },
+  {
+   "id": "kpss-vatandaslik-03",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Anayasa Hukuku",
+   "soru": "Yasama organı Millet Meclisi ve Cumhuriyet Senatosu olmak üzere iki meclisten oluşan anayasa dönemi aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "2017 değişikliği sonrası dönem",
+    "1961 Anayasası dönemi",
+    "1921 Anayasası dönemi",
+    "1924 Anayasası dönemi",
+    "1982 Anayasası dönemi"
+   ],
+   "cevap": 1,
+   "aciklama": "Cumhuriyet Senatosu yalnız 1961 Anayasası döneminde vardı."
+  },
+  {
+   "id": "aof-anayasa-04",
+   "ders": "aof-anayasa",
+   "konu": "Temel İlkeler ve Değiştirilme",
+   "soru": "1982 Anayasası'na göre aşağıdakilerden hangisi değiştirilemez ve değiştirilmesi teklif edilemez hükümler arasında yer almaz?",
+   "secenekler": [
+    "Devletin şeklinin Cumhuriyet olması",
+    "Cumhuriyet'in nitelikleri",
+    "Başkentin Ankara olması",
+    "Seçimlerin beş yılda bir yapılması",
+    "Resmî dilin Türkçe olması"
+   ],
+   "cevap": 3,
+   "aciklama": "4. maddeye göre ilk üç madde değiştirilemez: devlet şekli, nitelikler, bütünlük, dil, bayrak, marş ve başkent. Seçim dönemi bu kapsamda değildir."
+  },
+  {
+   "id": "kpss-vatandaslik-04",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: 1982 Anayasası",
+   "soru": "1982 Anayasası'na göre aşağıdakilerden hangisi değiştirilemez ve değiştirilmesi teklif edilemez hükümler arasında yer almaz?",
+   "secenekler": [
+    "Devletin şeklinin Cumhuriyet olması",
+    "Cumhuriyet'in nitelikleri",
+    "Başkentin Ankara olması",
+    "Seçimlerin beş yılda bir yapılması",
+    "Resmî dilin Türkçe olması"
+   ],
+   "cevap": 3,
+   "aciklama": "4. maddeye göre ilk üç madde değiştirilemez: devlet şekli, nitelikler, bütünlük, dil, bayrak, marş ve başkent. Seçim dönemi bu kapsamda değildir."
+  },
+  {
+   "id": "aof-anayasa-05",
+   "ders": "aof-anayasa",
+   "konu": "Temel İlkeler ve Değiştirilme",
+   "soru": "Anayasa değişikliği teklifinin görüşülebilmesi için TBMM üye tamsayısının en az ne kadarı tarafından yazılı olarak teklif edilmesi gerekir?",
+   "secenekler": [
+    "Salt çoğunluğu",
+    "Onda biri",
+    "Üçte biri",
+    "Beşte biri",
+    "Beşte üçü"
+   ],
+   "cevap": 2,
+   "aciklama": "175. maddeye göre değişiklik, üye tamsayısının en az üçte biri (200 milletvekili) tarafından teklif edilir."
+  },
+  {
+   "id": "kpss-vatandaslik-05",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: 1982 Anayasası",
+   "soru": "Anayasa değişikliği teklifinin görüşülebilmesi için TBMM üye tamsayısının en az ne kadarı tarafından yazılı olarak teklif edilmesi gerekir?",
+   "secenekler": [
+    "Salt çoğunluğu",
+    "Onda biri",
+    "Üçte biri",
+    "Beşte biri",
+    "Beşte üçü"
+   ],
+   "cevap": 2,
+   "aciklama": "175. maddeye göre değişiklik, üye tamsayısının en az üçte biri (200 milletvekili) tarafından teklif edilir."
+  },
+  {
+   "id": "aof-anayasa-06",
+   "ders": "aof-anayasa",
+   "konu": "Temel İlkeler ve Değiştirilme",
+   "soru": "Bir anayasa değişikliği teklifinin TBMM'de kabul edilebilmesi için gereken en az oy oranı aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Üye tamsayısının beşte üçü",
+    "Üye tamsayısının üçte biri",
+    "Üye tamsayısının dörtte üçü",
+    "Toplantıya katılanların salt çoğunluğu",
+    "Üye tamsayısının salt çoğunluğu"
+   ],
+   "cevap": 0,
+   "aciklama": "Kabul için üye tamsayısının en az beşte üçünün (360) gizli oyu gerekir."
+  },
+  {
+   "id": "kpss-vatandaslik-06",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: 1982 Anayasası",
+   "soru": "Bir anayasa değişikliği teklifinin TBMM'de kabul edilebilmesi için gereken en az oy oranı aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Üye tamsayısının beşte üçü",
+    "Üye tamsayısının üçte biri",
+    "Üye tamsayısının dörtte üçü",
+    "Toplantıya katılanların salt çoğunluğu",
+    "Üye tamsayısının salt çoğunluğu"
+   ],
+   "cevap": 0,
+   "aciklama": "Kabul için üye tamsayısının en az beşte üçünün (360) gizli oyu gerekir."
+  },
+  {
+   "id": "aof-anayasa-07",
+   "ders": "aof-anayasa",
+   "konu": "Temel Hak ve Özgürlükler",
+   "soru": "1982 Anayasası'na göre temel hak ve hürriyetler aşağıdakilerden hangisiyle sınırlanabilir?",
+   "secenekler": [
+    "Ancak kanunla",
+    "Cumhurbaşkanlığı kararnamesiyle",
+    "Mahkeme içtihadıyla",
+    "Yönetmelikle",
+    "Genelgeyle"
+   ],
+   "cevap": 0,
+   "aciklama": "13. maddeye göre temel hak ve hürriyetler ancak kanunla sınırlanabilir."
+  },
+  {
+   "id": "kpss-vatandaslik-07",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Temel Hak ve Özgürlükler",
+   "soru": "1982 Anayasası'na göre temel hak ve hürriyetler aşağıdakilerden hangisiyle sınırlanabilir?",
+   "secenekler": [
+    "Ancak kanunla",
+    "Cumhurbaşkanlığı kararnamesiyle",
+    "Mahkeme içtihadıyla",
+    "Yönetmelikle",
+    "Genelgeyle"
+   ],
+   "cevap": 0,
+   "aciklama": "13. maddeye göre temel hak ve hürriyetler ancak kanunla sınırlanabilir."
+  },
+  {
+   "id": "aof-anayasa-08",
+   "ders": "aof-anayasa",
+   "konu": "Temel Hak ve Özgürlükler",
+   "soru": "Aşağıdakilerden hangisi olağanüstü hâlde bile dokunulamayacak haklar arasındadır?",
+   "secenekler": [
+    "Kimsenin düşünce ve kanaatlerini açıklamaya zorlanamaması",
+    "Grev hakkı",
+    "Haberleşme hürriyeti",
+    "Seyahat hürriyeti",
+    "Toplantı ve gösteri yürüyüşü düzenleme hakkı"
+   ],
+   "cevap": 0,
+   "aciklama": "15. madde; yaşama hakkı, din, vicdan ve düşünceyi açıklamaya zorlanamama, geçmişe yürümezlik ve masumiyet karinesini olağanüstü hâlde de korur."
+  },
+  {
+   "id": "kpss-vatandaslik-08",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Temel Hak ve Özgürlükler",
+   "soru": "Aşağıdakilerden hangisi olağanüstü hâlde bile dokunulamayacak haklar arasındadır?",
+   "secenekler": [
+    "Kimsenin düşünce ve kanaatlerini açıklamaya zorlanamaması",
+    "Grev hakkı",
+    "Haberleşme hürriyeti",
+    "Seyahat hürriyeti",
+    "Toplantı ve gösteri yürüyüşü düzenleme hakkı"
+   ],
+   "cevap": 0,
+   "aciklama": "15. madde; yaşama hakkı, din, vicdan ve düşünceyi açıklamaya zorlanamama, geçmişe yürümezlik ve masumiyet karinesini olağanüstü hâlde de korur."
+  },
+  {
+   "id": "aof-anayasa-09",
+   "ders": "aof-anayasa",
+   "konu": "Temel Hak ve Özgürlükler",
+   "soru": "Aşağıdakilerden hangisi 1982 Anayasası'nda \"Sosyal ve Ekonomik Haklar ve Ödevler\" bölümünde düzenlenmiştir?",
+   "secenekler": [
+    "Dilekçe hakkı",
+    "Kişi hürriyeti ve güvenliği",
+    "Konut dokunulmazlığı",
+    "Sendika kurma hakkı",
+    "Seçme ve seçilme hakkı"
+   ],
+   "cevap": 3,
+   "aciklama": "Sendika kurma hakkı sosyal ve ekonomik haklardandır. Dilekçe ile seçme hakkı siyasi haklara, ötekiler kişinin haklarına girer."
+  },
+  {
+   "id": "kpss-vatandaslik-09",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Temel Hak ve Özgürlükler",
+   "soru": "Aşağıdakilerden hangisi 1982 Anayasası'nda \"Sosyal ve Ekonomik Haklar ve Ödevler\" bölümünde düzenlenmiştir?",
+   "secenekler": [
+    "Dilekçe hakkı",
+    "Kişi hürriyeti ve güvenliği",
+    "Konut dokunulmazlığı",
+    "Sendika kurma hakkı",
+    "Seçme ve seçilme hakkı"
+   ],
+   "cevap": 3,
+   "aciklama": "Sendika kurma hakkı sosyal ve ekonomik haklardandır. Dilekçe ile seçme hakkı siyasi haklara, ötekiler kişinin haklarına girer."
+  },
+  {
+   "id": "aof-anayasa-10",
+   "ders": "aof-anayasa",
+   "konu": "Yasama",
+   "soru": "TBMM kaç milletvekilinden oluşur ve milletvekili seçilebilmek için en az kaç yaşını doldurmuş olmak gerekir?",
+   "secenekler": [
+    "550 - 25",
+    "550 - 18",
+    "600 - 25",
+    "600 - 30",
+    "600 - 18"
+   ],
+   "cevap": 4,
+   "aciklama": "2017 değişikliğiyle üye sayısı 600'e çıkarılmış, seçilme yaşı 18'e indirilmiştir."
+  },
+  {
+   "id": "kpss-vatandaslik-10",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Yasama",
+   "soru": "TBMM kaç milletvekilinden oluşur ve milletvekili seçilebilmek için en az kaç yaşını doldurmuş olmak gerekir?",
+   "secenekler": [
+    "550 - 25",
+    "550 - 18",
+    "600 - 25",
+    "600 - 30",
+    "600 - 18"
+   ],
+   "cevap": 4,
+   "aciklama": "2017 değişikliğiyle üye sayısı 600'e çıkarılmış, seçilme yaşı 18'e indirilmiştir."
+  },
+  {
+   "id": "aof-anayasa-11",
+   "ders": "aof-anayasa",
+   "konu": "Yasama",
+   "soru": "Aşağıdakilerden hangisi 1982 Anayasası'nın yürürlükteki hâline göre TBMM'nin bilgi edinme ve denetim yollarından biri değildir?",
+   "secenekler": [
+    "Meclis araştırması",
+    "Genel görüşme",
+    "Meclis soruşturması",
+    "Yazılı soru",
+    "Gensoru"
+   ],
+   "cevap": 4,
+   "aciklama": "Gensoru, 2017 anayasa değişikliğiyle kaldırılmıştır."
+  },
+  {
+   "id": "kpss-vatandaslik-11",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Yasama",
+   "soru": "Aşağıdakilerden hangisi 1982 Anayasası'nın yürürlükteki hâline göre TBMM'nin bilgi edinme ve denetim yollarından biri değildir?",
+   "secenekler": [
+    "Meclis araştırması",
+    "Genel görüşme",
+    "Meclis soruşturması",
+    "Yazılı soru",
+    "Gensoru"
+   ],
+   "cevap": 4,
+   "aciklama": "Gensoru, 2017 anayasa değişikliğiyle kaldırılmıştır."
+  },
+  {
+   "id": "aof-anayasa-12",
+   "ders": "aof-anayasa",
+   "konu": "Yasama",
+   "soru": "Aşağıdakilerden hangisi TBMM'nin görev ve yetkilerinden biridir?",
+   "secenekler": [
+    "Cumhurbaşkanlığı kararnamesi çıkarmak",
+    "Para basılmasına karar vermek",
+    "Kanunların Anayasa'ya uygunluğunu denetlemek",
+    "Üst kademe kamu yöneticilerini atamak",
+    "Cumhurbaşkanı yardımcılarını atamak"
+   ],
+   "cevap": 1,
+   "aciklama": "87. maddeye göre para basılmasına ve savaş ilanına karar vermek TBMM'nin yetkisindedir."
+  },
+  {
+   "id": "kpss-vatandaslik-12",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Yasama",
+   "soru": "Aşağıdakilerden hangisi TBMM'nin görev ve yetkilerinden biridir?",
+   "secenekler": [
+    "Cumhurbaşkanlığı kararnamesi çıkarmak",
+    "Para basılmasına karar vermek",
+    "Kanunların Anayasa'ya uygunluğunu denetlemek",
+    "Üst kademe kamu yöneticilerini atamak",
+    "Cumhurbaşkanı yardımcılarını atamak"
+   ],
+   "cevap": 1,
+   "aciklama": "87. maddeye göre para basılmasına ve savaş ilanına karar vermek TBMM'nin yetkisindedir."
+  },
+  {
+   "id": "aof-anayasa-13",
+   "ders": "aof-anayasa",
+   "konu": "Yasama",
+   "soru": "Belli bir konuda bilgi edinmek için TBMM'nin yaptığı incelemeye ne ad verilir?",
+   "secenekler": [
+    "Genel görüşme",
+    "Bütçe görüşmesi",
+    "Meclis soruşturması",
+    "Yazılı soru",
+    "Meclis araştırması"
+   ],
+   "cevap": 4,
+   "aciklama": "98. madde, meclis araştırmasını belli bir konuda bilgi edinilmek için yapılan inceleme olarak tanımlar."
+  },
+  {
+   "id": "kpss-vatandaslik-13",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Yasama",
+   "soru": "Belli bir konuda bilgi edinmek için TBMM'nin yaptığı incelemeye ne ad verilir?",
+   "secenekler": [
+    "Genel görüşme",
+    "Bütçe görüşmesi",
+    "Meclis soruşturması",
+    "Yazılı soru",
+    "Meclis araştırması"
+   ],
+   "cevap": 4,
+   "aciklama": "98. madde, meclis araştırmasını belli bir konuda bilgi edinilmek için yapılan inceleme olarak tanımlar."
+  },
+  {
+   "id": "aof-anayasa-14",
+   "ders": "aof-anayasa",
+   "konu": "Yürütme",
+   "soru": "1982 Anayasası'na göre Cumhurbaşkanı seçilebilmek için aşağıdakilerden hangisi gerekli değildir?",
+   "secenekler": [
+    "Kırk yaşını doldurmuş olmak",
+    "Yükseköğrenim yapmış olmak",
+    "Türk vatandaşı olmak",
+    "Milletvekili seçilme yeterliğine sahip olmak",
+    "TBMM üyesi olmak"
+   ],
+   "cevap": 4,
+   "aciklama": "101. madde milletvekili seçilme yeterliğini arar; Meclis üyesi olma şartı yoktur."
+  },
+  {
+   "id": "kpss-vatandaslik-14",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Yürütme",
+   "soru": "1982 Anayasası'na göre Cumhurbaşkanı seçilebilmek için aşağıdakilerden hangisi gerekli değildir?",
+   "secenekler": [
+    "Kırk yaşını doldurmuş olmak",
+    "Yükseköğrenim yapmış olmak",
+    "Türk vatandaşı olmak",
+    "Milletvekili seçilme yeterliğine sahip olmak",
+    "TBMM üyesi olmak"
+   ],
+   "cevap": 4,
+   "aciklama": "101. madde milletvekili seçilme yeterliğini arar; Meclis üyesi olma şartı yoktur."
+  },
+  {
+   "id": "aof-anayasa-15",
+   "ders": "aof-anayasa",
+   "konu": "Yürütme",
+   "soru": "Cumhurbaşkanlığı kararnamesiyle ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+   "secenekler": [
+    "TBMM aynı konuda kanun çıkarırsa kararname hükümsüz kalır.",
+    "Kanunla çatışırsa kanun hükmü uygulanır.",
+    "Temel haklar ile siyasi haklar kararnameyle düzenlenebilir.",
+    "Kanunda açıkça düzenlenen konularda çıkarılamaz.",
+    "Yürütme yetkisine ilişkin konularda çıkarılabilir."
+   ],
+   "cevap": 2,
+   "aciklama": "104. maddeye göre temel haklar, kişi hakları ve siyasi haklar olağan dönem kararnamesiyle düzenlenemez."
+  },
+  {
+   "id": "kpss-vatandaslik-15",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Yürütme",
+   "soru": "Cumhurbaşkanlığı kararnamesiyle ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+   "secenekler": [
+    "TBMM aynı konuda kanun çıkarırsa kararname hükümsüz kalır.",
+    "Kanunla çatışırsa kanun hükmü uygulanır.",
+    "Temel haklar ile siyasi haklar kararnameyle düzenlenebilir.",
+    "Kanunda açıkça düzenlenen konularda çıkarılamaz.",
+    "Yürütme yetkisine ilişkin konularda çıkarılabilir."
+   ],
+   "cevap": 2,
+   "aciklama": "104. maddeye göre temel haklar, kişi hakları ve siyasi haklar olağan dönem kararnamesiyle düzenlenemez."
+  },
+  {
+   "id": "aof-anayasa-16",
+   "ders": "aof-anayasa",
+   "konu": "Yürütme",
+   "soru": "Cumhurbaşkanının görev süresi ve en fazla kaç defa seçilebileceği aşağıdakilerin hangisinde doğru verilmiştir?",
+   "secenekler": [
+    "5 yıl - üç defa",
+    "4 yıl - iki defa",
+    "5 yıl - iki defa",
+    "5 yıl - bir defa",
+    "7 yıl - bir defa"
+   ],
+   "cevap": 2,
+   "aciklama": "101. maddeye göre görev süresi beş yıldır, bir kimse en fazla iki defa seçilebilir. (İkinci dönemde Meclis seçimlerin yenilenmesine karar verirse bir kez daha aday olunabilir.)"
+  },
+  {
+   "id": "kpss-vatandaslik-16",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Yürütme",
+   "soru": "Cumhurbaşkanının görev süresi ve en fazla kaç defa seçilebileceği aşağıdakilerin hangisinde doğru verilmiştir?",
+   "secenekler": [
+    "5 yıl - üç defa",
+    "4 yıl - iki defa",
+    "5 yıl - iki defa",
+    "5 yıl - bir defa",
+    "7 yıl - bir defa"
+   ],
+   "cevap": 2,
+   "aciklama": "101. maddeye göre görev süresi beş yıldır, bir kimse en fazla iki defa seçilebilir. (İkinci dönemde Meclis seçimlerin yenilenmesine karar verirse bir kez daha aday olunabilir.)"
+  },
+  {
+   "id": "aof-anayasa-17",
+   "ders": "aof-anayasa",
+   "konu": "Yargı",
+   "soru": "Anayasa Mahkemesi üyelerinin görev süresi kaç yıldır?",
+   "secenekler": [
+    "4",
+    "5",
+    "9",
+    "12",
+    "15"
+   ],
+   "cevap": 3,
+   "aciklama": "147. maddeye göre üyeler on iki yıl için seçilir ve yeniden seçilemez."
+  },
+  {
+   "id": "kpss-vatandaslik-17",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Yargı",
+   "soru": "Anayasa Mahkemesi üyelerinin görev süresi kaç yıldır?",
+   "secenekler": [
+    "4",
+    "5",
+    "9",
+    "12",
+    "15"
+   ],
+   "cevap": 3,
+   "aciklama": "147. maddeye göre üyeler on iki yıl için seçilir ve yeniden seçilemez."
+  },
+  {
+   "id": "aof-anayasa-18",
+   "ders": "aof-anayasa",
+   "konu": "Yargı",
+   "soru": "Aşağıdakilerden hangisi Anayasa Mahkemesinde doğrudan iptal davası açabilir?",
+   "secenekler": [
+    "Yargıtay Cumhuriyet Başsavcısı",
+    "TBMM üye tamsayısının en az beşte biri tutarındaki üyeler",
+    "Adalet Bakanı",
+    "Kamu Başdenetçisi",
+    "Türkiye Barolar Birliği"
+   ],
+   "cevap": 1,
+   "aciklama": "150. maddeye göre iptal davasını Cumhurbaşkanı, en fazla üyeye sahip iki siyasi parti grubu ve üye tamsayısının en az beşte biri açabilir."
+  },
+  {
+   "id": "kpss-vatandaslik-18",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Yargı",
+   "soru": "Aşağıdakilerden hangisi Anayasa Mahkemesinde doğrudan iptal davası açabilir?",
+   "secenekler": [
+    "Yargıtay Cumhuriyet Başsavcısı",
+    "TBMM üye tamsayısının en az beşte biri tutarındaki üyeler",
+    "Adalet Bakanı",
+    "Kamu Başdenetçisi",
+    "Türkiye Barolar Birliği"
+   ],
+   "cevap": 1,
+   "aciklama": "150. maddeye göre iptal davasını Cumhurbaşkanı, en fazla üyeye sahip iki siyasi parti grubu ve üye tamsayısının en az beşte biri açabilir."
+  },
+  {
+   "id": "aof-anayasa-19",
+   "ders": "aof-anayasa",
+   "konu": "Yargı",
+   "soru": "Hâkimler ve Savcılar Kurulu ile ilgili aşağıdakilerden hangisi doğrudur?",
+   "secenekler": [
+    "Kurul 15 üyeden oluşur.",
+    "Üyelerin tamamını Cumhurbaşkanı seçer.",
+    "Kurulun başkanı Anayasa Mahkemesi Başkanıdır.",
+    "Üyelerin tamamını TBMM seçer.",
+    "Kurulun başkanı Adalet Bakanıdır."
+   ],
+   "cevap": 4,
+   "aciklama": "159. maddeye göre 13 üyeli kurulun başkanı Adalet Bakanıdır; üyelerin bir bölümünü Cumhurbaşkanı, bir bölümünü TBMM seçer."
+  },
+  {
+   "id": "kpss-vatandaslik-19",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Yargı",
+   "soru": "Hâkimler ve Savcılar Kurulu ile ilgili aşağıdakilerden hangisi doğrudur?",
+   "secenekler": [
+    "Kurul 15 üyeden oluşur.",
+    "Üyelerin tamamını Cumhurbaşkanı seçer.",
+    "Kurulun başkanı Anayasa Mahkemesi Başkanıdır.",
+    "Üyelerin tamamını TBMM seçer.",
+    "Kurulun başkanı Adalet Bakanıdır."
+   ],
+   "cevap": 4,
+   "aciklama": "159. maddeye göre 13 üyeli kurulun başkanı Adalet Bakanıdır; üyelerin bir bölümünü Cumhurbaşkanı, bir bölümünü TBMM seçer."
+  },
+  {
+   "id": "aof-anayasa-20",
+   "ders": "aof-anayasa",
+   "konu": "Yargı",
+   "soru": "Anayasa Mahkemesine bireysel başvuru yapılabilmesi için aşağıdakilerden hangisi gereklidir?",
+   "secenekler": [
+    "Kanunun yayımından itibaren altmış gün geçmemesi",
+    "Olağan kanun yollarının tüketilmiş olması",
+    "Danıştay'ın olumlu görüşü",
+    "TBMM'den izin alınması",
+    "Başvurucunun avukat olması"
+   ],
+   "cevap": 1,
+   "aciklama": "148. maddeye göre bireysel başvuru için olağan kanun yollarının tüketilmesi şarttır."
+  },
+  {
+   "id": "kpss-vatandaslik-20",
+   "ders": "kpss-vatandaslik",
+   "konu": "Vatandaşlık: Yargı",
+   "soru": "Anayasa Mahkemesine bireysel başvuru yapılabilmesi için aşağıdakilerden hangisi gereklidir?",
+   "secenekler": [
+    "Kanunun yayımından itibaren altmış gün geçmemesi",
+    "Olağan kanun yollarının tüketilmiş olması",
+    "Danıştay'ın olumlu görüşü",
+    "TBMM'den izin alınması",
+    "Başvurucunun avukat olması"
+   ],
+   "cevap": 1,
+   "aciklama": "148. maddeye göre bireysel başvuru için olağan kanun yollarının tüketilmesi şarttır."
+  },
+  {
+   "id": "aof-ceza-01",
+   "ders": "aof-ceza",
+   "konu": "Temel İlkeler",
+   "soru": "\"Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez.\" hükmü hangi ilkeyi ifade eder?",
+   "secenekler": [
+    "Mülkilik",
+    "Suçta ve cezada kanunilik",
+    "Ceza sorumluluğunun şahsiliği",
+    "Ölçülülük",
+    "Masumiyet karinesi"
+   ],
+   "cevap": 1,
+   "aciklama": "TCK'nin 2. maddesindeki kanunilik ilkesidir."
+  },
+  {
+   "id": "aof-ceza-02",
+   "ders": "aof-ceza",
+   "konu": "Temel İlkeler",
+   "soru": "Suçun işlendiği zaman yürürlükte olan kanun ile sonradan yürürlüğe giren kanun farklıysa hangi hüküm uygulanır?",
+   "secenekler": [
+    "Failin lehine olan kanun",
+    "Her durumda yeni kanun",
+    "Her durumda eski kanun",
+    "Mağdurun seçtiği kanun",
+    "Cezası daha ağır olan kanun"
+   ],
+   "cevap": 0,
+   "aciklama": "TCK'nin 7. maddesine göre failin lehine olan kanun uygulanır ve infaz olunur."
+  },
+  {
+   "id": "aof-ceza-03",
+   "ders": "aof-ceza",
+   "konu": "Temel İlkeler",
+   "soru": "Aşağıdakilerden hangisi kanunilik ilkesinin sonuçlarından biri değildir?",
+   "secenekler": [
+    "Cezanın ancak kanunla konulabilmesi",
+    "Suç tanımının açık ve belirli olması",
+    "Hâkimin, benzer fiilleri kıyasla cezalandırabilmesi",
+    "Suçun ancak kanunla konulabilmesi",
+    "İdarenin düzenleyici işlemiyle suç konulamaması"
+   ],
+   "cevap": 2,
+   "aciklama": "Suç ve ceza içeren hükümlerin uygulanmasında kıyas yapılamaz."
+  },
+  {
+   "id": "aof-ceza-04",
+   "ders": "aof-ceza",
+   "konu": "Temel İlkeler",
+   "soru": "Kimsenin başkasının fiilinden dolayı sorumlu tutulamaması aşağıdaki ilkelerden hangisiyle açıklanır?",
+   "secenekler": [
+    "Hukuki güvenlik",
+    "Kanunilik",
+    "Lehe kanun uygulaması",
+    "Ceza sorumluluğunun şahsiliği",
+    "Mülkilik"
+   ],
+   "cevap": 3,
+   "aciklama": "TCK'nin 20. maddesi ceza sorumluluğunun şahsi olduğunu belirtir."
+  },
+  {
+   "id": "aof-ceza-05",
+   "ders": "aof-ceza",
+   "konu": "Suçun Unsurları ve Kusurluluk",
+   "soru": "Suçun kanuni tanımındaki unsurların bilerek ve istenerek gerçekleştirilmesine ne ad verilir?",
+   "secenekler": [
+    "Bilinçli taksir",
+    "Teşebbüs",
+    "Taksir",
+    "İhmal",
+    "Kast"
+   ],
+   "cevap": 4,
+   "aciklama": "TCK'nin 21. maddesindeki doğrudan kast tanımıdır."
+  },
+  {
+   "id": "aof-ceza-06",
+   "ders": "aof-ceza",
+   "konu": "Suçun Unsurları ve Kusurluluk",
+   "soru": "Bir sürücü, kaza yapabileceğini öngördüğü hâlde becerisine güvenerek ve sonucu istemeyerek kırmızı ışıkta geçip birini yaralıyor. Sürücünün kusurluluk türü aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Olası kast",
+    "Doğrudan kast",
+    "Basit taksir",
+    "Kusursuz sorumluluk",
+    "Bilinçli taksir"
+   ],
+   "cevap": 4,
+   "aciklama": "Sonuç öngörülmüş ama istenmemişse bilinçli taksir vardır. Sonuç kabullenilseydi olası kast olurdu."
+  },
+  {
+   "id": "aof-ceza-07",
+   "ders": "aof-ceza",
+   "konu": "Suçun Unsurları ve Kusurluluk",
+   "soru": "Kişinin, suçun unsurlarının gerçekleşebileceğini öngörmesine rağmen \"olursa olsun\" diyerek fiili işlemesi hangi kavramla açıklanır?",
+   "secenekler": [
+    "Olası kast",
+    "Doğrudan kast",
+    "Hata",
+    "Basit taksir",
+    "Bilinçli taksir"
+   ],
+   "cevap": 0,
+   "aciklama": "Sonucu öngörüp kabullenmek olası kasttır."
+  },
+  {
+   "id": "aof-ceza-08",
+   "ders": "aof-ceza",
+   "konu": "Suçun Unsurları ve Kusurluluk",
+   "soru": "Taksirle işlenen fiillerin cezalandırılması için aşağıdakilerden hangisi gerekir?",
+   "secenekler": [
+    "Fiilin yurt dışında işlenmesi",
+    "Kanunda açıkça belirtilmiş olması",
+    "Failin sonucu istemiş olması",
+    "Fiilin birden fazla kişiyle işlenmesi",
+    "Mağdurun şikâyetinin her zaman bulunması"
+   ],
+   "cevap": 1,
+   "aciklama": "TCK'nin 22. maddesine göre taksirle işlenen fiiller, kanunun açıkça belirttiği hâllerde cezalandırılır."
+  },
+  {
+   "id": "aof-ceza-09",
+   "ders": "aof-ceza",
+   "konu": "Ceza Sorumluluğunu Etkileyen Nedenler",
+   "soru": "Türk Ceza Kanunu'na göre fiili işlediği sırada kaç yaşını doldurmamış çocukların ceza sorumluluğu yoktur?",
+   "secenekler": [
+    "10",
+    "12",
+    "14",
+    "15",
+    "18"
+   ],
+   "cevap": 1,
+   "aciklama": "31. maddeye göre 12 yaşını doldurmamış çocuklar hakkında ceza kovuşturması yapılamaz; güvenlik tedbirleri uygulanabilir."
+  },
+  {
+   "id": "aof-ceza-10",
+   "ders": "aof-ceza",
+   "konu": "Ceza Sorumluluğunu Etkileyen Nedenler",
+   "soru": "Aşağıdakilerden hangisi hukuka uygunluk nedenlerinden biridir?",
+   "secenekler": [
+    "Yaş küçüklüğü",
+    "Akıl hastalığı",
+    "Sağır ve dilsizlik",
+    "Haksız tahrik",
+    "Meşru savunma"
+   ],
+   "cevap": 4,
+   "aciklama": "Meşru savunma fiili hukuka uygun hâle getirir. Ötekiler kusurluluğu kaldıran ya da azaltan nedenlerdir."
+  },
+  {
+   "id": "aof-ceza-11",
+   "ders": "aof-ceza",
+   "konu": "Ceza Sorumluluğunu Etkileyen Nedenler",
+   "soru": "Haksız bir fiilin yarattığı hiddet veya şiddetli elemin etkisi altında suç işleyen kişi hakkında hangi hüküm uygulanır?",
+   "secenekler": [
+    "Ceza artırılır.",
+    "Haksız tahrik nedeniyle ceza indirilir.",
+    "Kişiye hiç ceza verilmez.",
+    "Fiil hukuka uygun sayılır.",
+    "Yalnız güvenlik tedbiri uygulanır."
+   ],
+   "cevap": 1,
+   "aciklama": "29. maddeye göre haksız tahrik, cezada indirim nedenidir."
+  },
+  {
+   "id": "aof-ceza-12",
+   "ders": "aof-ceza",
+   "konu": "Ceza Sorumluluğunu Etkileyen Nedenler",
+   "soru": "Meşru savunmanın kabulü için aşağıdakilerden hangisi aranmaz?",
+   "secenekler": [
+    "Savunmanın zorunlu olması",
+    "Saldırının gerçekleşen, gerçekleşmesi veya tekrarı muhakkak olması",
+    "Savunmanın saldırıyla orantılı olması",
+    "Saldırının haksız olması",
+    "Saldırının mutlaka savunanın kendisine yönelmesi"
+   ],
+   "cevap": 4,
+   "aciklama": "25. madde \"kendisine veya başkasına ait bir hakka\" yönelik saldırıdan söz eder."
+  },
+  {
+   "id": "aof-ceza-13",
+   "ders": "aof-ceza",
+   "konu": "Teşebbüs, İştirak ve İçtima",
+   "soru": "Kişinin, işlemeyi kastettiği suçu elverişli hareketlerle icraya başlayıp elinde olmayan nedenlerle tamamlayamamasına ne ad verilir?",
+   "secenekler": [
+    "Suça iştirak",
+    "Gönüllü vazgeçme",
+    "Zincirleme suç",
+    "Etkin pişmanlık",
+    "Suça teşebbüs"
+   ],
+   "cevap": 4,
+   "aciklama": "TCK'nin 35. maddesindeki teşebbüs tanımıdır."
+  },
+  {
+   "id": "aof-ceza-14",
+   "ders": "aof-ceza",
+   "konu": "Teşebbüs, İştirak ve İçtima",
+   "soru": "Bir kimse, çalmak için girdiği evden hiçbir engel yokken kendi isteğiyle bir şey almadan çıkıyor. Hırsızlık suçu bakımından hangi kurum uygulanır?",
+   "secenekler": [
+    "Gönüllü vazgeçme",
+    "Etkin pişmanlık",
+    "Zincirleme suç",
+    "Haksız tahrik",
+    "Teşebbüs"
+   ],
+   "cevap": 0,
+   "aciklama": "İcra hareketlerinden gönüllü vazgeçen, teşebbüsten cezalandırılmaz; ancak o ana kadarki kısım ayrı suç oluşturuyorsa (konut dokunulmazlığını ihlal gibi) o suçtan sorumlu olur."
+  },
+  {
+   "id": "aof-ceza-15",
+   "ders": "aof-ceza",
+   "konu": "Teşebbüs, İştirak ve İçtima",
+   "soru": "Suç işleme düşüncesi olmayan birini suç işlemeye karar verdiren kişiye ne ad verilir?",
+   "secenekler": [
+    "Mağdur",
+    "Yardım eden",
+    "Müşterek fail",
+    "Dolaylı fail",
+    "Azmettiren"
+   ],
+   "cevap": 4,
+   "aciklama": "38. maddeye göre azmettiren, işlenen suçun cezası ile cezalandırılır."
+  },
+  {
+   "id": "aof-ceza-16",
+   "ders": "aof-ceza",
+   "konu": "Teşebbüs, İştirak ve İçtima",
+   "soru": "Bir kişinin tek fiiliyle birden fazla farklı suçun oluşmasına sebebiyet vermesi durumunda uygulanacak kural aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Bütün suçların cezaları toplanır.",
+    "En hafif cezayı gerektiren suçtan cezalandırılır.",
+    "Cezayı mağdur belirler.",
+    "En ağır cezayı gerektiren suçtan cezalandırılır.",
+    "Hiçbir ceza verilmez."
+   ],
+   "cevap": 3,
+   "aciklama": "44. maddedeki farklı neviden fikri içtima kuralıdır."
+  },
+  {
+   "id": "aof-ceza-17",
+   "ders": "aof-ceza",
+   "konu": "Teşebbüs, İştirak ve İçtima",
+   "soru": "Aynı suç işleme kararıyla, değişik zamanlarda, aynı kişiye karşı aynı suçun birden fazla işlenmesine ne ad verilir?",
+   "secenekler": [
+    "Zincirleme suç",
+    "Teşebbüs",
+    "Kesintisiz suç",
+    "Tekerrür",
+    "Bileşik suç"
+   ],
+   "cevap": 0,
+   "aciklama": "43. maddeye göre tek ceza verilir, ancak ceza dörtte birinden dörtte üçüne kadar artırılır."
+  },
+  {
+   "id": "aof-ceza-18",
+   "ders": "aof-ceza",
+   "konu": "Yaptırımlar",
+   "soru": "Türk Ceza Kanunu'na göre suç karşılığında uygulanan cezalar aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Hapis ve müsadere",
+    "Hapis ve idari para cezası",
+    "Hapis ve disiplin cezası",
+    "Hapis ve adli para cezası",
+    "Adli para cezası ve sınır dışı etme"
+   ],
+   "cevap": 3,
+   "aciklama": "45. maddeye göre cezalar hapis ve adli para cezalarıdır. Müsadere güvenlik tedbiridir."
+  },
+  {
+   "id": "aof-ceza-19",
+   "ders": "aof-ceza",
+   "konu": "Yaptırımlar",
+   "soru": "Hükmedilen kaç yıl veya daha az süreli hapis cezası \"kısa süreli hapis cezası\"dır?",
+   "secenekler": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6"
+   ],
+   "cevap": 0,
+   "aciklama": "49. maddeye göre bir yıl veya daha az süreli hapis kısa sürelidir."
+  },
+  {
+   "id": "aof-ceza-20",
+   "ders": "aof-ceza",
+   "konu": "Yaptırımlar",
+   "soru": "Aşağıdakilerden hangisi güvenlik tedbirlerinden biridir?",
+   "secenekler": [
+    "Adli para cezası",
+    "Süreli hapis",
+    "Ağırlaştırılmış müebbet hapis",
+    "Eşya müsaderesi",
+    "Müebbet hapis"
+   ],
+   "cevap": 3,
+   "aciklama": "Müsadere, TCK'de güvenlik tedbirleri arasında düzenlenmiştir; ötekiler cezadır."
+  },
+  {
+   "id": "aof-inkilap-01",
+   "ders": "aof-inkilap",
+   "konu": "Osmanlı'nın Son Dönemi",
+   "soru": "Osmanlı Devleti'nin I. Dünya Savaşı'ndan çekilmesini sağlayan ateşkes antlaşması aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Mondros",
+    "Brest-Litovsk",
+    "Mudanya",
+    "Uşi",
+    "Sevr"
+   ],
+   "cevap": 0,
+   "aciklama": "Mondros Ateşkes Antlaşması 30 Ekim 1918'de imzalanmıştır."
+  },
+  {
+   "id": "kpss-tarih-11",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: XX. Yüzyıl Osmanlı",
+   "soru": "Osmanlı Devleti'nin I. Dünya Savaşı'ndan çekilmesini sağlayan ateşkes antlaşması aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Mondros",
+    "Brest-Litovsk",
+    "Mudanya",
+    "Uşi",
+    "Sevr"
+   ],
+   "cevap": 0,
+   "aciklama": "Mondros Ateşkes Antlaşması 30 Ekim 1918'de imzalanmıştır."
+  },
+  {
+   "id": "aof-inkilap-02",
+   "ders": "aof-inkilap",
+   "konu": "Osmanlı'nın Son Dönemi",
+   "soru": "Mondros Ateşkes Antlaşması'nın, İtilaf Devletlerine güvenliklerini tehdit eden bir durumda herhangi bir stratejik noktayı işgal etme hakkı veren maddesi kaçıncı maddedir?",
+   "secenekler": [
+    "5",
+    "7",
+    "12",
+    "24",
+    "36"
+   ],
+   "cevap": 1,
+   "aciklama": "7. madde işgallere hukuki dayanak yapılmıştır. 24. madde ise doğudaki altı ille (Vilâyatısitte) ilgilidir."
+  },
+  {
+   "id": "kpss-tarih-12",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: XX. Yüzyıl Osmanlı",
+   "soru": "Mondros Ateşkes Antlaşması'nın, İtilaf Devletlerine güvenliklerini tehdit eden bir durumda herhangi bir stratejik noktayı işgal etme hakkı veren maddesi kaçıncı maddedir?",
+   "secenekler": [
+    "5",
+    "7",
+    "12",
+    "24",
+    "36"
+   ],
+   "cevap": 1,
+   "aciklama": "7. madde işgallere hukuki dayanak yapılmıştır. 24. madde ise doğudaki altı ille (Vilâyatısitte) ilgilidir."
+  },
+  {
+   "id": "aof-inkilap-03",
+   "ders": "aof-inkilap",
+   "konu": "Osmanlı'nın Son Dönemi",
+   "soru": "Trablusgarp Savaşı'nı sona erdiren antlaşma aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Londra",
+    "İstanbul",
+    "Atina",
+    "Uşi (Ouchy)",
+    "Bükreş"
+   ],
+   "cevap": 3,
+   "aciklama": "1912'de İtalya ile Uşi Antlaşması imzalanmış, Osmanlı Kuzey Afrika'daki son toprağını kaybetmiştir."
+  },
+  {
+   "id": "kpss-tarih-13",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: XX. Yüzyıl Osmanlı",
+   "soru": "Trablusgarp Savaşı'nı sona erdiren antlaşma aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Londra",
+    "İstanbul",
+    "Atina",
+    "Uşi (Ouchy)",
+    "Bükreş"
+   ],
+   "cevap": 3,
+   "aciklama": "1912'de İtalya ile Uşi Antlaşması imzalanmış, Osmanlı Kuzey Afrika'daki son toprağını kaybetmiştir."
+  },
+  {
+   "id": "aof-inkilap-04",
+   "ders": "aof-inkilap",
+   "konu": "Osmanlı'nın Son Dönemi",
+   "soru": "Osmanlı Devleti'nin I. Dünya Savaşı'nda saldırı (taarruz) amacıyla açtığı cepheler aşağıdakilerden hangisinde birlikte verilmiştir?",
+   "secenekler": [
+    "Hicaz-Yemen - Çanakkale",
+    "Galiçya - Irak",
+    "Irak - Suriye",
+    "Çanakkale - Irak",
+    "Kafkas - Kanal"
+   ],
+   "cevap": 4,
+   "aciklama": "Kafkas ve Kanal taarruz cepheleridir. Çanakkale, Irak, Suriye-Filistin ve Hicaz-Yemen savunma cepheleridir."
+  },
+  {
+   "id": "kpss-tarih-14",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: XX. Yüzyıl Osmanlı",
+   "soru": "Osmanlı Devleti'nin I. Dünya Savaşı'nda saldırı (taarruz) amacıyla açtığı cepheler aşağıdakilerden hangisinde birlikte verilmiştir?",
+   "secenekler": [
+    "Hicaz-Yemen - Çanakkale",
+    "Galiçya - Irak",
+    "Irak - Suriye",
+    "Çanakkale - Irak",
+    "Kafkas - Kanal"
+   ],
+   "cevap": 4,
+   "aciklama": "Kafkas ve Kanal taarruz cepheleridir. Çanakkale, Irak, Suriye-Filistin ve Hicaz-Yemen savunma cepheleridir."
+  },
+  {
+   "id": "aof-inkilap-05",
+   "ders": "aof-inkilap",
+   "konu": "Millî Mücadele'ye Hazırlık",
+   "soru": "\"Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır.\" ifadesi aşağıdakilerden hangisinde yer alır?",
+   "secenekler": [
+    "Misakımillî",
+    "Amasya Genelgesi",
+    "Erzurum Kongresi kararları",
+    "Sivas Kongresi kararları",
+    "Havza Genelgesi"
+   ],
+   "cevap": 1,
+   "aciklama": "Bu ifade, Millî Mücadele'nin amacını ve yöntemini ilk kez ortaya koyan Amasya Genelgesi'ndedir."
+  },
+  {
+   "id": "kpss-tarih-15",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı Hazırlık",
+   "soru": "\"Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır.\" ifadesi aşağıdakilerden hangisinde yer alır?",
+   "secenekler": [
+    "Misakımillî",
+    "Amasya Genelgesi",
+    "Erzurum Kongresi kararları",
+    "Sivas Kongresi kararları",
+    "Havza Genelgesi"
+   ],
+   "cevap": 1,
+   "aciklama": "Bu ifade, Millî Mücadele'nin amacını ve yöntemini ilk kez ortaya koyan Amasya Genelgesi'ndedir."
+  },
+  {
+   "id": "aof-inkilap-06",
+   "ders": "aof-inkilap",
+   "konu": "Millî Mücadele'ye Hazırlık",
+   "soru": "Toplanış bakımından bölgesel, aldığı kararlar bakımından ulusal olan kongre aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Pozantı Kongresi",
+    "Erzurum Kongresi",
+    "Balıkesir Kongresi",
+    "Sivas Kongresi",
+    "Alaşehir Kongresi"
+   ],
+   "cevap": 1,
+   "aciklama": "Erzurum Kongresi doğu illerinin temsilcileriyle toplanmış, bütün yurdu ilgilendiren kararlar almıştır."
+  },
+  {
+   "id": "kpss-tarih-16",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı Hazırlık",
+   "soru": "Toplanış bakımından bölgesel, aldığı kararlar bakımından ulusal olan kongre aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Pozantı Kongresi",
+    "Erzurum Kongresi",
+    "Balıkesir Kongresi",
+    "Sivas Kongresi",
+    "Alaşehir Kongresi"
+   ],
+   "cevap": 1,
+   "aciklama": "Erzurum Kongresi doğu illerinin temsilcileriyle toplanmış, bütün yurdu ilgilendiren kararlar almıştır."
+  },
+  {
+   "id": "aof-inkilap-07",
+   "ders": "aof-inkilap",
+   "konu": "Millî Mücadele'ye Hazırlık",
+   "soru": "Millî cemiyetlerin \"Anadolu ve Rumeli Müdafaa-i Hukuk Cemiyeti\" adıyla birleştirilmesi nerede kararlaştırılmıştır?",
+   "secenekler": [
+    "Sivas Kongresi",
+    "Amasya Genelgesi",
+    "Havza Genelgesi",
+    "Erzurum Kongresi",
+    "Amasya Görüşmeleri"
+   ],
+   "cevap": 0,
+   "aciklama": "4-11 Eylül 1919 tarihli Sivas Kongresi'nde bütün cemiyetler tek çatı altında toplanmıştır."
+  },
+  {
+   "id": "kpss-tarih-17",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı Hazırlık",
+   "soru": "Millî cemiyetlerin \"Anadolu ve Rumeli Müdafaa-i Hukuk Cemiyeti\" adıyla birleştirilmesi nerede kararlaştırılmıştır?",
+   "secenekler": [
+    "Sivas Kongresi",
+    "Amasya Genelgesi",
+    "Havza Genelgesi",
+    "Erzurum Kongresi",
+    "Amasya Görüşmeleri"
+   ],
+   "cevap": 0,
+   "aciklama": "4-11 Eylül 1919 tarihli Sivas Kongresi'nde bütün cemiyetler tek çatı altında toplanmıştır."
+  },
+  {
+   "id": "aof-inkilap-08",
+   "ders": "aof-inkilap",
+   "konu": "Millî Mücadele'ye Hazırlık",
+   "soru": "Misakımillî kararları aşağıdakilerin hangisi tarafından kabul edilmiştir?",
+   "secenekler": [
+    "Son Osmanlı Mebusan Meclisi",
+    "Erzurum Kongresi",
+    "Sivas Kongresi",
+    "Temsil Heyeti",
+    "Birinci TBMM"
+   ],
+   "cevap": 0,
+   "aciklama": "28 Ocak 1920'de Son Osmanlı Mebusan Meclisi kabul etmiş, bunun üzerine İstanbul 16 Mart 1920'de resmen işgal edilmiştir."
+  },
+  {
+   "id": "kpss-tarih-18",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı Hazırlık",
+   "soru": "Misakımillî kararları aşağıdakilerin hangisi tarafından kabul edilmiştir?",
+   "secenekler": [
+    "Son Osmanlı Mebusan Meclisi",
+    "Erzurum Kongresi",
+    "Sivas Kongresi",
+    "Temsil Heyeti",
+    "Birinci TBMM"
+   ],
+   "cevap": 0,
+   "aciklama": "28 Ocak 1920'de Son Osmanlı Mebusan Meclisi kabul etmiş, bunun üzerine İstanbul 16 Mart 1920'de resmen işgal edilmiştir."
+  },
+  {
+   "id": "aof-inkilap-09",
+   "ders": "aof-inkilap",
+   "konu": "Millî Mücadele'ye Hazırlık",
+   "soru": "İstanbul Hükûmetinin Temsil Heyetini resmen tanımış sayıldığı gelişme aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Sivas Kongresi",
+    "Amasya Görüşmeleri",
+    "TBMM'nin açılması",
+    "Amasya Genelgesi",
+    "Erzurum Kongresi"
+   ],
+   "cevap": 1,
+   "aciklama": "20-22 Ekim 1919'da Salih Paşa ile yapılan görüşmeler, Temsil Heyetinin tanındığını gösterir."
+  },
+  {
+   "id": "kpss-tarih-19",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı Hazırlık",
+   "soru": "İstanbul Hükûmetinin Temsil Heyetini resmen tanımış sayıldığı gelişme aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Sivas Kongresi",
+    "Amasya Görüşmeleri",
+    "TBMM'nin açılması",
+    "Amasya Genelgesi",
+    "Erzurum Kongresi"
+   ],
+   "cevap": 1,
+   "aciklama": "20-22 Ekim 1919'da Salih Paşa ile yapılan görüşmeler, Temsil Heyetinin tanındığını gösterir."
+  },
+  {
+   "id": "aof-inkilap-10",
+   "ders": "aof-inkilap",
+   "konu": "TBMM'nin Açılması ve Cepheler",
+   "soru": "TBMM'nin uluslararası alanda imzaladığı ilk antlaşma ve ilk siyasi başarısı aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Kars Antlaşması",
+    "Mudanya Ateşkes Antlaşması",
+    "Moskova Antlaşması",
+    "Ankara Antlaşması",
+    "Gümrü Antlaşması"
+   ],
+   "cevap": 4,
+   "aciklama": "3 Aralık 1920'de Ermenistan ile imzalanmıştır."
+  },
+  {
+   "id": "kpss-tarih-20",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı",
+   "soru": "TBMM'nin uluslararası alanda imzaladığı ilk antlaşma ve ilk siyasi başarısı aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Kars Antlaşması",
+    "Mudanya Ateşkes Antlaşması",
+    "Moskova Antlaşması",
+    "Ankara Antlaşması",
+    "Gümrü Antlaşması"
+   ],
+   "cevap": 4,
+   "aciklama": "3 Aralık 1920'de Ermenistan ile imzalanmıştır."
+  },
+  {
+   "id": "aof-inkilap-11",
+   "ders": "aof-inkilap",
+   "konu": "TBMM'nin Açılması ve Cepheler",
+   "soru": "Aşağıdaki gelişmelerden hangisi I. İnönü Muharebesi'nin sonuçlarından biri değildir?",
+   "secenekler": [
+    "Londra Konferansı'nın toplanması",
+    "1921 Anayasası'nın kabul edilmesi",
+    "Moskova Antlaşması'nın imzalanması",
+    "Afganistan ile dostluk antlaşması yapılması",
+    "Mustafa Kemal'e Mareşallik rütbesi verilmesi"
+   ],
+   "cevap": 4,
+   "aciklama": "Mareşallik rütbesi ve Gazi unvanı Sakarya Meydan Muharebesi'nden sonra verilmiştir."
+  },
+  {
+   "id": "kpss-tarih-21",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı",
+   "soru": "Aşağıdaki gelişmelerden hangisi I. İnönü Muharebesi'nin sonuçlarından biri değildir?",
+   "secenekler": [
+    "Londra Konferansı'nın toplanması",
+    "1921 Anayasası'nın kabul edilmesi",
+    "Moskova Antlaşması'nın imzalanması",
+    "Afganistan ile dostluk antlaşması yapılması",
+    "Mustafa Kemal'e Mareşallik rütbesi verilmesi"
+   ],
+   "cevap": 4,
+   "aciklama": "Mareşallik rütbesi ve Gazi unvanı Sakarya Meydan Muharebesi'nden sonra verilmiştir."
+  },
+  {
+   "id": "aof-inkilap-12",
+   "ders": "aof-inkilap",
+   "konu": "TBMM'nin Açılması ve Cepheler",
+   "soru": "\"Hattımüdafaa yoktur, sathımüdafaa vardır. O satıh bütün vatandır.\" emri hangi savaş sırasında verilmiştir?",
+   "secenekler": [
+    "Büyük Taarruz",
+    "Kütahya-Eskişehir Muharebeleri",
+    "Sakarya Meydan Muharebesi",
+    "I. İnönü Muharebesi",
+    "II. İnönü Muharebesi"
+   ],
+   "cevap": 2,
+   "aciklama": "Mustafa Kemal bu emri Sakarya Meydan Muharebesi'nde vermiştir."
+  },
+  {
+   "id": "kpss-tarih-22",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı",
+   "soru": "\"Hattımüdafaa yoktur, sathımüdafaa vardır. O satıh bütün vatandır.\" emri hangi savaş sırasında verilmiştir?",
+   "secenekler": [
+    "Büyük Taarruz",
+    "Kütahya-Eskişehir Muharebeleri",
+    "Sakarya Meydan Muharebesi",
+    "I. İnönü Muharebesi",
+    "II. İnönü Muharebesi"
+   ],
+   "cevap": 2,
+   "aciklama": "Mustafa Kemal bu emri Sakarya Meydan Muharebesi'nde vermiştir."
+  },
+  {
+   "id": "aof-inkilap-13",
+   "ders": "aof-inkilap",
+   "konu": "TBMM'nin Açılması ve Cepheler",
+   "soru": "Kütahya-Eskişehir Muharebeleri'nden sonra ordunun ihtiyaçlarını karşılamak için Mustafa Kemal'in Başkomutanlık yetkisiyle yayımladığı emirler aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Amasya Genelgesi",
+    "Misak-ı İktisadi",
+    "Misakımillî",
+    "Tekâlifimilliye Emirleri",
+    "Hıyaneti Vataniye Kanunu"
+   ],
+   "cevap": 3,
+   "aciklama": "Ağustos 1921'de yayımlanan Tekâlifimilliye Emirleri'yle halktan ordu için yardım istenmiştir."
+  },
+  {
+   "id": "kpss-tarih-23",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı",
+   "soru": "Kütahya-Eskişehir Muharebeleri'nden sonra ordunun ihtiyaçlarını karşılamak için Mustafa Kemal'in Başkomutanlık yetkisiyle yayımladığı emirler aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Amasya Genelgesi",
+    "Misak-ı İktisadi",
+    "Misakımillî",
+    "Tekâlifimilliye Emirleri",
+    "Hıyaneti Vataniye Kanunu"
+   ],
+   "cevap": 3,
+   "aciklama": "Ağustos 1921'de yayımlanan Tekâlifimilliye Emirleri'yle halktan ordu için yardım istenmiştir."
+  },
+  {
+   "id": "aof-inkilap-14",
+   "ders": "aof-inkilap",
+   "konu": "TBMM'nin Açılması ve Cepheler",
+   "soru": "Fransa'nın TBMM'yi resmen tanıdığı ve Güney Cephesi'nin kapandığı antlaşma aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Ankara Antlaşması (1921)",
+    "Kars Antlaşması",
+    "Lozan Antlaşması",
+    "Moskova Antlaşması",
+    "Gümrü Antlaşması"
+   ],
+   "cevap": 0,
+   "aciklama": "20 Ekim 1921 tarihli Ankara Antlaşması Sakarya zaferinden sonra imzalanmıştır."
+  },
+  {
+   "id": "kpss-tarih-24",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı",
+   "soru": "Fransa'nın TBMM'yi resmen tanıdığı ve Güney Cephesi'nin kapandığı antlaşma aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Ankara Antlaşması (1921)",
+    "Kars Antlaşması",
+    "Lozan Antlaşması",
+    "Moskova Antlaşması",
+    "Gümrü Antlaşması"
+   ],
+   "cevap": 0,
+   "aciklama": "20 Ekim 1921 tarihli Ankara Antlaşması Sakarya zaferinden sonra imzalanmıştır."
+  },
+  {
+   "id": "aof-inkilap-15",
+   "ders": "aof-inkilap",
+   "konu": "TBMM'nin Açılması ve Cepheler",
+   "soru": "TBMM'ye karşı çıkan ayaklanmaları bastırmak için çıkarılan kanun aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Hıyaneti Vataniye Kanunu",
+    "Takriri Sükûn Kanunu",
+    "Aşar Vergisinin Kaldırılması Kanunu",
+    "Teşkilatıesasiye Kanunu",
+    "Tevhidi Tedrisat Kanunu"
+   ],
+   "cevap": 0,
+   "aciklama": "29 Nisan 1920'de çıkarılmıştır. Takriri Sükûn Kanunu 1925'teki Şeyh Sait İsyanı üzerine çıkarılmıştır."
+  },
+  {
+   "id": "kpss-tarih-25",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı",
+   "soru": "TBMM'ye karşı çıkan ayaklanmaları bastırmak için çıkarılan kanun aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Hıyaneti Vataniye Kanunu",
+    "Takriri Sükûn Kanunu",
+    "Aşar Vergisinin Kaldırılması Kanunu",
+    "Teşkilatıesasiye Kanunu",
+    "Tevhidi Tedrisat Kanunu"
+   ],
+   "cevap": 0,
+   "aciklama": "29 Nisan 1920'de çıkarılmıştır. Takriri Sükûn Kanunu 1925'teki Şeyh Sait İsyanı üzerine çıkarılmıştır."
+  },
+  {
+   "id": "aof-inkilap-16",
+   "ders": "aof-inkilap",
+   "konu": "Mudanya'dan Lozan'a",
+   "soru": "Doğu Trakya'nın savaş yapılmadan kurtarılmasını sağlayan gelişme aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Mudanya Ateşkes Antlaşması",
+    "Ankara Antlaşması",
+    "Lozan Barış Antlaşması",
+    "Londra Konferansı",
+    "Büyük Taarruz"
+   ],
+   "cevap": 0,
+   "aciklama": "11 Ekim 1922 tarihli Mudanya Ateşkes Antlaşması'yla Doğu Trakya savaşsız geri alınmıştır."
+  },
+  {
+   "id": "kpss-tarih-26",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Kurtuluş Savaşı",
+   "soru": "Doğu Trakya'nın savaş yapılmadan kurtarılmasını sağlayan gelişme aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Mudanya Ateşkes Antlaşması",
+    "Ankara Antlaşması",
+    "Lozan Barış Antlaşması",
+    "Londra Konferansı",
+    "Büyük Taarruz"
+   ],
+   "cevap": 0,
+   "aciklama": "11 Ekim 1922 tarihli Mudanya Ateşkes Antlaşması'yla Doğu Trakya savaşsız geri alınmıştır."
+  },
+  {
+   "id": "aof-inkilap-17",
+   "ders": "aof-inkilap",
+   "konu": "Mudanya'dan Lozan'a",
+   "soru": "Saltanatın kaldırılmasının hemen öncesinde yaşanan ve kararı hızlandıran gelişme aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Halifeliğin kaldırılması",
+    "Cumhuriyetin ilan edilmesi",
+    "Musul'un kaybedilmesi",
+    "İstanbul Hükûmetinin de Lozan'a çağrılması",
+    "Sevr Antlaşması'nın imzalanması"
+   ],
+   "cevap": 3,
+   "aciklama": "İtilaf Devletleri ikilik çıkarmak için İstanbul Hükûmetini de çağırınca saltanat 1 Kasım 1922'de kaldırılmıştır."
+  },
+  {
+   "id": "kpss-tarih-27",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Atatürk İlke ve İnkılapları",
+   "soru": "Saltanatın kaldırılmasının hemen öncesinde yaşanan ve kararı hızlandıran gelişme aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Halifeliğin kaldırılması",
+    "Cumhuriyetin ilan edilmesi",
+    "Musul'un kaybedilmesi",
+    "İstanbul Hükûmetinin de Lozan'a çağrılması",
+    "Sevr Antlaşması'nın imzalanması"
+   ],
+   "cevap": 3,
+   "aciklama": "İtilaf Devletleri ikilik çıkarmak için İstanbul Hükûmetini de çağırınca saltanat 1 Kasım 1922'de kaldırılmıştır."
+  },
+  {
+   "id": "aof-inkilap-18",
+   "ders": "aof-inkilap",
+   "konu": "Mudanya'dan Lozan'a",
+   "soru": "Lozan Barış Antlaşması'nda çözülemeyip sonraya bırakılan konu aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Doğu Trakya sınırı",
+    "Savaş tazminatı",
+    "Irak sınırı (Musul)",
+    "Kapitülasyonlar",
+    "Azınlıkların statüsü"
+   ],
+   "cevap": 2,
+   "aciklama": "Irak sınırı, İngiltere ile yapılacak görüşmelere bırakılmış ve 1926 Ankara Antlaşması'yla belirlenmiştir."
+  },
+  {
+   "id": "kpss-tarih-28",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Atatürk Dönemi Dış Politika",
+   "soru": "Lozan Barış Antlaşması'nda çözülemeyip sonraya bırakılan konu aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Doğu Trakya sınırı",
+    "Savaş tazminatı",
+    "Irak sınırı (Musul)",
+    "Kapitülasyonlar",
+    "Azınlıkların statüsü"
+   ],
+   "cevap": 2,
+   "aciklama": "Irak sınırı, İngiltere ile yapılacak görüşmelere bırakılmış ve 1926 Ankara Antlaşması'yla belirlenmiştir."
+  },
+  {
+   "id": "aof-inkilap-19",
+   "ders": "aof-inkilap",
+   "konu": "Mudanya'dan Lozan'a",
+   "soru": "Lozan'da Boğazlarla ilgili kabul edilen ve egemenliğimizi sınırlayan düzenleme hangi sözleşmeyle Türkiye lehine değiştirilmiştir?",
+   "secenekler": [
+    "Briand-Kellogg Paktı",
+    "Ankara Antlaşması",
+    "Balkan Antantı",
+    "Montrö Boğazlar Sözleşmesi",
+    "Sadabat Paktı"
+   ],
+   "cevap": 3,
+   "aciklama": "1936 Montrö Boğazlar Sözleşmesi'yle Boğazlar Komisyonu kaldırılmış, Boğazlarda Türk egemenliği sağlanmıştır."
+  },
+  {
+   "id": "kpss-tarih-29",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Atatürk Dönemi Dış Politika",
+   "soru": "Lozan'da Boğazlarla ilgili kabul edilen ve egemenliğimizi sınırlayan düzenleme hangi sözleşmeyle Türkiye lehine değiştirilmiştir?",
+   "secenekler": [
+    "Briand-Kellogg Paktı",
+    "Ankara Antlaşması",
+    "Balkan Antantı",
+    "Montrö Boğazlar Sözleşmesi",
+    "Sadabat Paktı"
+   ],
+   "cevap": 3,
+   "aciklama": "1936 Montrö Boğazlar Sözleşmesi'yle Boğazlar Komisyonu kaldırılmış, Boğazlarda Türk egemenliği sağlanmıştır."
+  },
+  {
+   "id": "aof-inkilap-20",
+   "ders": "aof-inkilap",
+   "konu": "Mudanya'dan Lozan'a",
+   "soru": "Lozan Barış Antlaşması hangi tarihte imzalanmıştır?",
+   "secenekler": [
+    "24 Temmuz 1923",
+    "1 Kasım 1922",
+    "3 Mart 1924",
+    "29 Ekim 1923",
+    "11 Ekim 1922"
+   ],
+   "cevap": 0,
+   "aciklama": "Antlaşma 24 Temmuz 1923'te imzalanmış, TBMM tarafından 23 Ağustos 1923'te onaylanmıştır."
+  },
+  {
+   "id": "kpss-tarih-30",
+   "ders": "kpss-tarih",
+   "konu": "Tarih: Atatürk Dönemi Dış Politika",
+   "soru": "Lozan Barış Antlaşması hangi tarihte imzalanmıştır?",
+   "secenekler": [
+    "24 Temmuz 1923",
+    "1 Kasım 1922",
+    "3 Mart 1924",
+    "29 Ekim 1923",
+    "11 Ekim 1922"
+   ],
+   "cevap": 0,
+   "aciklama": "Antlaşma 24 Temmuz 1923'te imzalanmış, TBMM tarafından 23 Ağustos 1923'te onaylanmıştır."
+  },
+  {
+   "id": "aof-turkdili-01",
+   "ders": "aof-turkdili",
+   "konu": "Dil ve Türkçenin Yeri",
+   "soru": "Türkçe, yapı bakımından hangi dil grubunda yer alır?",
+   "secenekler": [
+    "Önden eklemeli diller",
+    "Çekimli diller",
+    "Sondan eklemeli diller",
+    "Tek heceli diller",
+    "Kaynaştıran diller"
+   ],
+   "cevap": 2,
+   "aciklama": "Türkçede kök değişmez, yeni sözcük ve anlamlar sona gelen eklerle kurulur."
+  },
+  {
+   "id": "aof-turkdili-02",
+   "ders": "aof-turkdili",
+   "konu": "Dil ve Türkçenin Yeri",
+   "soru": "Türk adının geçtiği ve Türkçenin bilinen en eski yazılı metinlerinden sayılan yapıt aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Orhun Yazıtları",
+    "Dede Korkut Kitabı",
+    "Kutadgu Bilig",
+    "Divanu Lugati't-Türk",
+    "Atabetü'l-Hakayık"
+   ],
+   "cevap": 0,
+   "aciklama": "VIII. yüzyılda dikilen Kül Tigin, Bilge Kağan ve Tonyukuk yazıtlarıdır."
+  },
+  {
+   "id": "aof-turkdili-03",
+   "ders": "aof-turkdili",
+   "konu": "Dil ve Türkçenin Yeri",
+   "soru": "Bir dilin, belirli bir bölgede konuşulan ve daha çok söyleyiş farkına dayanan kolu aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Ağız",
+    "Yazı dili",
+    "Argo",
+    "Jargon",
+    "Ölü dil"
+   ],
+   "cevap": 0,
+   "aciklama": "Konya ağzı, Karadeniz ağzı gibi. Argo ve jargon belirli toplulukların kullandığı özel söz varlığıdır."
+  },
+  {
+   "id": "aof-turkdili-04",
+   "ders": "aof-turkdili",
+   "konu": "Türkçenin Tarihî Gelişimi",
+   "soru": "Araplara Türkçeyi öğretmek ve Türkçenin zenginliğini göstermek için yazılan sözlük aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Muhakemetü'l-Lugateyn",
+    "Divan-ı Hikmet",
+    "Divanu Lugati't-Türk",
+    "Kamus-ı Türki",
+    "Kutadgu Bilig"
+   ],
+   "cevap": 2,
+   "aciklama": "Kâşgarlı Mahmud XI. yüzyılda yazmıştır."
+  },
+  {
+   "id": "aof-turkdili-05",
+   "ders": "aof-turkdili",
+   "konu": "Türkçenin Tarihî Gelişimi",
+   "soru": "Türkçe ile Farsçayı karşılaştırıp Türkçenin üstün yönlerini savunan \"Muhakemetü'l-Lugateyn\"in yazarı kimdir?",
+   "secenekler": [
+    "Yusuf Has Hacib",
+    "Kâşgarlı Mahmud",
+    "Ahmet Yesevi",
+    "Şemsettin Sami",
+    "Ali Şir Nevai"
+   ],
+   "cevap": 4,
+   "aciklama": "Çağatay edebiyatının büyük şairi Ali Şir Nevai 1499'da yazmıştır."
+  },
+  {
+   "id": "aof-turkdili-06",
+   "ders": "aof-turkdili",
+   "konu": "Türkçenin Tarihî Gelişimi",
+   "soru": "Yeni Türk harflerinin kabulü ve Türk Dil Kurumunun kuruluşu aşağıdakilerin hangisinde doğru verilmiştir?",
+   "secenekler": [
+    "1928 - 1938",
+    "1926 - 1930",
+    "1923 - 1928",
+    "1928 - 1932",
+    "1932 - 1928"
+   ],
+   "cevap": 3,
+   "aciklama": "Harf inkılabı 1 Kasım 1928, TDK'nin kuruluşu 12 Temmuz 1932'dir."
+  },
+  {
+   "id": "aof-turkdili-07",
+   "ders": "aof-turkdili",
+   "konu": "Türkçenin Tarihî Gelişimi",
+   "soru": "\"Türk dilinin sadeleşmesi\"ni savunan ve Yeni Lisan makalesinin yayımlandığı dergi aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Genç Kalemler",
+    "Varlık",
+    "Tercümanıahval",
+    "Mecmuaifünun",
+    "Servetifünun"
+   ],
+   "cevap": 0,
+   "aciklama": "Ömer Seyfettin'in Yeni Lisan makalesi 1911'de Genç Kalemler'de çıkmıştır."
+  },
+  {
+   "id": "aof-turkdili-08",
+   "ders": "aof-turkdili",
+   "konu": "Ses Bilgisi",
+   "soru": "Aşağıdaki sözcüklerin hangisinde ünsüz yumuşaması vardır?",
+   "secenekler": [
+    "ağaçtan",
+    "kitabı",
+    "sokakta",
+    "sınıfça",
+    "yavaşça"
+   ],
+   "cevap": 1,
+   "aciklama": "\"Kitap\" sözcüğünün sonundaki p, ünlüyle başlayan ek alınca b'ye dönüşmüştür."
+  },
+  {
+   "id": "kpss-turkce-27",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Ses Bilgisi",
+   "soru": "Aşağıdaki sözcüklerin hangisinde ünsüz yumuşaması vardır?",
+   "secenekler": [
+    "ağaçtan",
+    "kitabı",
+    "sokakta",
+    "sınıfça",
+    "yavaşça"
+   ],
+   "cevap": 1,
+   "aciklama": "\"Kitap\" sözcüğünün sonundaki p, ünlüyle başlayan ek alınca b'ye dönüşmüştür."
+  },
+  {
+   "id": "aof-turkdili-09",
+   "ders": "aof-turkdili",
+   "konu": "Ses Bilgisi",
+   "soru": "Aşağıdaki sözcüklerin hangisi büyük ünlü uyumuna uymaz?",
+   "secenekler": [
+    "toprak",
+    "çiçek",
+    "yaprak",
+    "kardeş",
+    "gözlük"
+   ],
+   "cevap": 3,
+   "aciklama": "\"Kardeş\" sözcüğünde kalın \"a\"dan sonra ince \"e\" gelmiştir."
+  },
+  {
+   "id": "kpss-turkce-28",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Ses Bilgisi",
+   "soru": "Aşağıdaki sözcüklerin hangisi büyük ünlü uyumuna uymaz?",
+   "secenekler": [
+    "toprak",
+    "çiçek",
+    "yaprak",
+    "kardeş",
+    "gözlük"
+   ],
+   "cevap": 3,
+   "aciklama": "\"Kardeş\" sözcüğünde kalın \"a\"dan sonra ince \"e\" gelmiştir."
+  },
+  {
+   "id": "aof-turkdili-10",
+   "ders": "aof-turkdili",
+   "konu": "Ses Bilgisi",
+   "soru": "\"Akıl\" sözcüğü \"aklı\" biçimine girerken hangi ses olayı gerçekleşir?",
+   "secenekler": [
+    "Ünlü daralması",
+    "Ünsüz yumuşaması",
+    "Ünsüz türemesi",
+    "Ünlü düşmesi",
+    "Ünsüz benzeşmesi"
+   ],
+   "cevap": 3,
+   "aciklama": "İkinci hecedeki \"ı\" ünlüsü düşmüştür: akıl-ı, aklı."
+  },
+  {
+   "id": "kpss-turkce-29",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Ses Bilgisi",
+   "soru": "\"Akıl\" sözcüğü \"aklı\" biçimine girerken hangi ses olayı gerçekleşir?",
+   "secenekler": [
+    "Ünlü daralması",
+    "Ünsüz yumuşaması",
+    "Ünsüz türemesi",
+    "Ünlü düşmesi",
+    "Ünsüz benzeşmesi"
+   ],
+   "cevap": 3,
+   "aciklama": "İkinci hecedeki \"ı\" ünlüsü düşmüştür: akıl-ı, aklı."
+  },
+  {
+   "id": "aof-turkdili-11",
+   "ders": "aof-turkdili",
+   "konu": "Ses Bilgisi",
+   "soru": "\"Bekliyor\" sözcüğünde görülen ses olayı aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Ünlü düşmesi",
+    "Kaynaştırma",
+    "Ünlü daralması",
+    "Ünsüz türemesi",
+    "Ünsüz düşmesi"
+   ],
+   "cevap": 2,
+   "aciklama": "\"Bekle-\" eyleminin sonundaki geniş \"e\", \"-yor\" ekinin etkisiyle \"i\"ye daralmıştır."
+  },
+  {
+   "id": "kpss-turkce-30",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Ses Bilgisi",
+   "soru": "\"Bekliyor\" sözcüğünde görülen ses olayı aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Ünlü düşmesi",
+    "Kaynaştırma",
+    "Ünlü daralması",
+    "Ünsüz türemesi",
+    "Ünsüz düşmesi"
+   ],
+   "cevap": 2,
+   "aciklama": "\"Bekle-\" eyleminin sonundaki geniş \"e\", \"-yor\" ekinin etkisiyle \"i\"ye daralmıştır."
+  },
+  {
+   "id": "aof-turkdili-12",
+   "ders": "aof-turkdili",
+   "konu": "Yazım Kuralları",
+   "soru": "Aşağıdaki cümlelerin hangisinde yazım yanlışı vardır?",
+   "secenekler": [
+    "Duydum ki şehre dönmüşsün.",
+    "Toplantıya sende katılmalısın.",
+    "Benimki daha eski bir model.",
+    "O da bizimle gelecekmiş.",
+    "Defterim evde kalmış."
+   ],
+   "cevap": 1,
+   "aciklama": "\"Dahi\" anlamındaki \"de\" ayrı yazılır: \"sen de\"."
+  },
+  {
+   "id": "kpss-turkce-31",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Yazım Kuralları",
+   "soru": "Aşağıdaki cümlelerin hangisinde yazım yanlışı vardır?",
+   "secenekler": [
+    "Duydum ki şehre dönmüşsün.",
+    "Toplantıya sende katılmalısın.",
+    "Benimki daha eski bir model.",
+    "O da bizimle gelecekmiş.",
+    "Defterim evde kalmış."
+   ],
+   "cevap": 1,
+   "aciklama": "\"Dahi\" anlamındaki \"de\" ayrı yazılır: \"sen de\"."
+  },
+  {
+   "id": "aof-turkdili-13",
+   "ders": "aof-turkdili",
+   "konu": "Yazım Kuralları",
+   "soru": "Aşağıdaki sözcük gruplarının hangisinde sözcüklerin tümü doğru yazılmıştır?",
+   "secenekler": [
+    "her şey, hiçbir, birçok",
+    "her şey, hiçbir, bir çok",
+    "herşey, hiç bir, bir çok",
+    "her şey, hiç bir, birçok",
+    "herşey, hiçbir, birçok"
+   ],
+   "cevap": 0,
+   "aciklama": "Doğru biçimler: her şey, hiçbir, birçok."
+  },
+  {
+   "id": "kpss-turkce-32",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Yazım Kuralları",
+   "soru": "Aşağıdaki sözcük gruplarının hangisinde sözcüklerin tümü doğru yazılmıştır?",
+   "secenekler": [
+    "her şey, hiçbir, birçok",
+    "her şey, hiçbir, bir çok",
+    "herşey, hiç bir, bir çok",
+    "her şey, hiç bir, birçok",
+    "herşey, hiçbir, birçok"
+   ],
+   "cevap": 0,
+   "aciklama": "Doğru biçimler: her şey, hiçbir, birçok."
+  },
+  {
+   "id": "aof-turkdili-14",
+   "ders": "aof-turkdili",
+   "konu": "Yazım Kuralları",
+   "soru": "Aşağıdaki cümlelerin hangisinde büyük harflerin kullanımıyla ilgili bir yanlışlık vardır?",
+   "secenekler": [
+    "Yaz tatilini Doğu Karadeniz Bölgesi'nde, Teyzemin yanında geçirdik.",
+    "Hasan Bey, Türk Dil Kurumunun üyesiydi.",
+    "Van Gölü'nün suyu sodalıdır.",
+    "Sınav 18 Nisan 2027 Pazar günü yapılacak.",
+    "Türkçe öğretmenimiz Konyalıydı."
+   ],
+   "cevap": 0,
+   "aciklama": "Akrabalık bildiren \"teyzem\" sözcüğü özel ada bağlı değildir, küçük harfle başlar."
+  },
+  {
+   "id": "kpss-turkce-33",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Yazım Kuralları",
+   "soru": "Aşağıdaki cümlelerin hangisinde büyük harflerin kullanımıyla ilgili bir yanlışlık vardır?",
+   "secenekler": [
+    "Yaz tatilini Doğu Karadeniz Bölgesi'nde, Teyzemin yanında geçirdik.",
+    "Hasan Bey, Türk Dil Kurumunun üyesiydi.",
+    "Van Gölü'nün suyu sodalıdır.",
+    "Sınav 18 Nisan 2027 Pazar günü yapılacak.",
+    "Türkçe öğretmenimiz Konyalıydı."
+   ],
+   "cevap": 0,
+   "aciklama": "Akrabalık bildiren \"teyzem\" sözcüğü özel ada bağlı değildir, küçük harfle başlar."
+  },
+  {
+   "id": "aof-turkdili-15",
+   "ders": "aof-turkdili",
+   "konu": "Yazım Kuralları",
+   "soru": "Aşağıdaki cümlelerin hangisinde soru ekinin yazımı yanlıştır?",
+   "secenekler": [
+    "Güzel mi güzel bir evleri vardı.",
+    "Sen de orada mıydın?",
+    "Kitabı okudun mu?",
+    "Yarın yola çıkacak mıyız?",
+    "Bu akşam bize gelirmisin?"
+   ],
+   "cevap": 4,
+   "aciklama": "Soru eki ayrı yazılır, kendisinden sonraki ekler ona bitişir: \"gelir misin\"."
+  },
+  {
+   "id": "kpss-turkce-34",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Yazım Kuralları",
+   "soru": "Aşağıdaki cümlelerin hangisinde soru ekinin yazımı yanlıştır?",
+   "secenekler": [
+    "Güzel mi güzel bir evleri vardı.",
+    "Sen de orada mıydın?",
+    "Kitabı okudun mu?",
+    "Yarın yola çıkacak mıyız?",
+    "Bu akşam bize gelirmisin?"
+   ],
+   "cevap": 4,
+   "aciklama": "Soru eki ayrı yazılır, kendisinden sonraki ekler ona bitişir: \"gelir misin\"."
+  },
+  {
+   "id": "aof-turkdili-16",
+   "ders": "aof-turkdili",
+   "konu": "Noktalama",
+   "soru": "\"Pazardan şunları aldık ( ) elma, domates ve biber.\"\nBu cümlede ayraçla gösterilen yere hangi noktalama işareti getirilmelidir?",
+   "secenekler": [
+    "Noktalı virgül (;)",
+    "Virgül (,)",
+    "İki nokta (:)",
+    "Üç nokta (...)",
+    "Kısa çizgi (-)"
+   ],
+   "cevap": 2,
+   "aciklama": "Kendisinden sonra örnek ya da açıklama verilecek cümlenin sonuna iki nokta konur."
+  },
+  {
+   "id": "kpss-turkce-35",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Noktalama İşaretleri",
+   "soru": "\"Pazardan şunları aldık ( ) elma, domates ve biber.\"\nBu cümlede ayraçla gösterilen yere hangi noktalama işareti getirilmelidir?",
+   "secenekler": [
+    "Noktalı virgül (;)",
+    "Virgül (,)",
+    "İki nokta (:)",
+    "Üç nokta (...)",
+    "Kısa çizgi (-)"
+   ],
+   "cevap": 2,
+   "aciklama": "Kendisinden sonra örnek ya da açıklama verilecek cümlenin sonuna iki nokta konur."
+  },
+  {
+   "id": "aof-turkdili-17",
+   "ders": "aof-turkdili",
+   "konu": "Noktalama",
+   "soru": "Aşağıdaki cümlelerin hangisinde kesme işareti yanlış kullanılmıştır?",
+   "secenekler": [
+    "TBMM'nin açılışı 23 Nisan 1920'dir.",
+    "Başvurular Türk Dil Kurumu'na yapılacak.",
+    "Atatürk'ün Nutuk'unu yeniden okuyorum.",
+    "Sınav 18.30'da bitecek.",
+    "Konya'nın kışı sert geçer."
+   ],
+   "cevap": 1,
+   "aciklama": "Kurum ve kuruluş adlarına gelen ekler kesme işaretiyle ayrılmaz: \"Türk Dil Kurumuna\"."
+  },
+  {
+   "id": "kpss-turkce-36",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Noktalama İşaretleri",
+   "soru": "Aşağıdaki cümlelerin hangisinde kesme işareti yanlış kullanılmıştır?",
+   "secenekler": [
+    "TBMM'nin açılışı 23 Nisan 1920'dir.",
+    "Başvurular Türk Dil Kurumu'na yapılacak.",
+    "Atatürk'ün Nutuk'unu yeniden okuyorum.",
+    "Sınav 18.30'da bitecek.",
+    "Konya'nın kışı sert geçer."
+   ],
+   "cevap": 1,
+   "aciklama": "Kurum ve kuruluş adlarına gelen ekler kesme işaretiyle ayrılmaz: \"Türk Dil Kurumuna\"."
+  },
+  {
+   "id": "aof-turkdili-18",
+   "ders": "aof-turkdili",
+   "konu": "Noktalama",
+   "soru": "\"Sabahları buğday, arpa, yulaf ( ) akşamları saman ve yonca veriyordu.\"\nBu cümlede ayraçla gösterilen yere hangi noktalama işareti getirilmelidir?",
+   "secenekler": [
+    "Noktalı virgül (;)",
+    "Üç nokta (...)",
+    "Nokta (.)",
+    "Ünlem işareti (!)",
+    "İki nokta (:)"
+   ],
+   "cevap": 0,
+   "aciklama": "Kendi içinde virgülle ayrılmış söz öbeklerini birbirinden ayırmak için noktalı virgül kullanılır."
+  },
+  {
+   "id": "kpss-turkce-37",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Noktalama İşaretleri",
+   "soru": "\"Sabahları buğday, arpa, yulaf ( ) akşamları saman ve yonca veriyordu.\"\nBu cümlede ayraçla gösterilen yere hangi noktalama işareti getirilmelidir?",
+   "secenekler": [
+    "Noktalı virgül (;)",
+    "Üç nokta (...)",
+    "Nokta (.)",
+    "Ünlem işareti (!)",
+    "İki nokta (:)"
+   ],
+   "cevap": 0,
+   "aciklama": "Kendi içinde virgülle ayrılmış söz öbeklerini birbirinden ayırmak için noktalı virgül kullanılır."
+  },
+  {
+   "id": "aof-turkdili-19",
+   "ders": "aof-turkdili",
+   "konu": "Noktalama",
+   "soru": "Aşağıdakilerin hangisinde üç noktanın kullanım amacı doğru verilmiştir?",
+   "secenekler": [
+    "Kısaltmaların sonuna konur.",
+    "Soru bildiren cümlelerin sonuna konur.",
+    "Tamamlanmamış cümlelerin sonuna konur.",
+    "Sıralı cümleleri ayırmak için konur.",
+    "Özel adlara gelen ekleri ayırmak için konur."
+   ],
+   "cevap": 2,
+   "aciklama": "Üç nokta, anlatım olarak tamamlanmamış cümlelerin sonuna konur."
+  },
+  {
+   "id": "kpss-turkce-38",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Noktalama İşaretleri",
+   "soru": "Aşağıdakilerin hangisinde üç noktanın kullanım amacı doğru verilmiştir?",
+   "secenekler": [
+    "Kısaltmaların sonuna konur.",
+    "Soru bildiren cümlelerin sonuna konur.",
+    "Tamamlanmamış cümlelerin sonuna konur.",
+    "Sıralı cümleleri ayırmak için konur.",
+    "Özel adlara gelen ekleri ayırmak için konur."
+   ],
+   "cevap": 2,
+   "aciklama": "Üç nokta, anlatım olarak tamamlanmamış cümlelerin sonuna konur."
+  },
+  {
+   "id": "aof-turkdili-20",
+   "ders": "aof-turkdili",
+   "konu": "Ses Bilgisi",
+   "soru": "Aşağıdaki sözcüklerin hangisinde ünsüz benzeşmesi (sertleşme) vardır?",
+   "secenekler": [
+    "gözlük",
+    "simitçi",
+    "yolcu",
+    "evde",
+    "odun"
+   ],
+   "cevap": 1,
+   "aciklama": "\"Simit\" sözcüğü sert ünsüzle bittiği için \"-ci\" eki \"-çi\" olmuştur."
+  },
+  {
+   "id": "kpss-turkce-39",
+   "ders": "kpss-turkce",
+   "konu": "Türkçe: Ses Bilgisi",
+   "soru": "Aşağıdaki sözcüklerin hangisinde ünsüz benzeşmesi (sertleşme) vardır?",
+   "secenekler": [
+    "gözlük",
+    "simitçi",
+    "yolcu",
+    "evde",
+    "odun"
+   ],
+   "cevap": 1,
+   "aciklama": "\"Simit\" sözcüğü sert ünsüzle bittiği için \"-ci\" eki \"-çi\" olmuştur."
+  }
+ ],
+ "denemeler": [
+  {
+   "id": "ales-1",
+   "sinav": "ALES",
+   "ad": "ALES mini deneme 1",
+   "sorular": [
+    "ales-sayisal-33",
+    "ales-sayisal-39",
+    "ales-sayisal-46",
+    "ales-sayisal-23",
+    "ales-sayisal-01",
+    "ales-sayisal-37",
+    "ales-sayisal-29",
+    "ales-sayisal-41",
+    "ales-sayisal-49",
+    "ales-sayisal-19",
+    "ales-sayisal-31",
+    "ales-sayisal-15",
+    "ales-sayisal-18",
+    "ales-sayisal-11",
+    "ales-sayisal-02",
+    "ales-sayisal-07",
+    "ales-sayisal-42",
+    "ales-sayisal-43",
+    "ales-sayisal-45",
+    "ales-sayisal-35",
+    "ales-sozel-20",
+    "ales-sozel-11",
+    "ales-sozel-21",
+    "ales-sozel-15",
+    "ales-sozel-10",
+    "ales-sozel-16",
+    "ales-sozel-05",
+    "ales-sozel-22",
+    "ales-sozel-23",
+    "ales-sozel-19",
+    "ales-sozel-14",
+    "ales-sozel-09",
+    "ales-sozel-03"
+   ]
+  },
+  {
+   "id": "ales-2",
+   "sinav": "ALES",
+   "ad": "ALES mini deneme 2",
+   "sorular": [
+    "ales-sayisal-14",
+    "ales-sayisal-20",
+    "ales-sayisal-05",
+    "ales-sayisal-17",
+    "ales-sayisal-09",
+    "ales-sayisal-38",
+    "ales-sayisal-06",
+    "ales-sayisal-22",
+    "ales-sayisal-21",
+    "ales-sayisal-51",
+    "ales-sayisal-16",
+    "ales-sayisal-08",
+    "ales-sayisal-13",
+    "ales-sayisal-04",
+    "ales-sayisal-24",
+    "ales-sayisal-36",
+    "ales-sayisal-44",
+    "ales-sayisal-28",
+    "ales-sayisal-30",
+    "ales-sayisal-03",
+    "ales-sozel-12",
+    "ales-sozel-07",
+    "ales-sozel-24",
+    "ales-sozel-26",
+    "ales-sozel-04",
+    "ales-sozel-17",
+    "ales-sozel-13",
+    "ales-sozel-08",
+    "ales-sozel-25",
+    "ales-sozel-02",
+    "ales-sozel-06",
+    "ales-sozel-18",
+    "ales-sozel-01"
+   ]
+  },
+  {
+   "id": "kpss-1",
+   "sinav": "KPSS",
+   "ad": "KPSS mini deneme 1",
+   "sorular": [
+    "kpss-turkce-17",
+    "kpss-turkce-24",
+    "kpss-turkce-04",
+    "kpss-turkce-21",
+    "kpss-turkce-29",
+    "kpss-turkce-31",
+    "kpss-turkce-30",
+    "kpss-turkce-08",
+    "kpss-turkce-13",
+    "kpss-turkce-27",
+    "kpss-turkce-11",
+    "kpss-turkce-15",
+    "kpss-matematik-43",
+    "kpss-matematik-04",
+    "kpss-matematik-17",
+    "kpss-matematik-34",
+    "kpss-matematik-13",
+    "kpss-matematik-16",
+    "kpss-matematik-20",
+    "kpss-matematik-39",
+    "kpss-matematik-19",
+    "kpss-matematik-05",
+    "kpss-matematik-37",
+    "kpss-matematik-21",
+    "kpss-tarih-11",
+    "kpss-tarih-25",
+    "kpss-tarih-02",
+    "kpss-tarih-28",
+    "kpss-tarih-30",
+    "kpss-tarih-15",
+    "kpss-tarih-13",
+    "kpss-tarih-20",
+    "kpss-tarih-06",
+    "kpss-tarih-12",
+    "kpss-cografya-01",
+    "kpss-cografya-06",
+    "kpss-cografya-02",
+    "kpss-cografya-04",
+    "kpss-cografya-07",
+    "kpss-vatandaslik-18",
+    "kpss-vatandaslik-06",
+    "kpss-vatandaslik-09",
+    "kpss-vatandaslik-19",
+    "kpss-vatandaslik-01"
+   ]
+  },
+  {
+   "id": "kpss-2",
+   "sinav": "KPSS",
+   "ad": "KPSS mini deneme 2",
+   "sorular": [
+    "kpss-turkce-35",
+    "kpss-turkce-25",
+    "kpss-turkce-20",
+    "kpss-turkce-12",
+    "kpss-turkce-07",
+    "kpss-turkce-10",
+    "kpss-turkce-38",
+    "kpss-turkce-32",
+    "kpss-turkce-02",
+    "kpss-turkce-18",
+    "kpss-turkce-03",
+    "kpss-turkce-26",
+    "kpss-matematik-24",
+    "kpss-matematik-40",
+    "kpss-matematik-30",
+    "kpss-matematik-11",
+    "kpss-matematik-08",
+    "kpss-matematik-01",
+    "kpss-matematik-42",
+    "kpss-matematik-28",
+    "kpss-matematik-02",
+    "kpss-matematik-46",
+    "kpss-matematik-09",
+    "kpss-matematik-15",
+    "kpss-tarih-19",
+    "kpss-tarih-22",
+    "kpss-tarih-27",
+    "kpss-tarih-14",
+    "kpss-tarih-04",
+    "kpss-tarih-10",
+    "kpss-tarih-17",
+    "kpss-tarih-07",
+    "kpss-tarih-24",
+    "kpss-tarih-09",
+    "kpss-cografya-09",
+    "kpss-cografya-05",
+    "kpss-cografya-03",
+    "kpss-cografya-08",
+    "kpss-cografya-10",
+    "kpss-vatandaslik-15",
+    "kpss-vatandaslik-04",
+    "kpss-vatandaslik-12",
+    "kpss-vatandaslik-05",
+    "kpss-vatandaslik-16"
+   ]
+  },
+  {
+   "id": "aof-1",
+   "sinav": "AOF",
+   "ad": "Anayasa Hukuku",
+   "sorular": [
+    "aof-anayasa-06",
+    "aof-anayasa-20",
+    "aof-anayasa-04",
+    "aof-anayasa-10",
+    "aof-anayasa-12",
+    "aof-anayasa-03",
+    "aof-anayasa-19",
+    "aof-anayasa-05",
+    "aof-anayasa-02",
+    "aof-anayasa-09",
+    "aof-anayasa-14",
+    "aof-anayasa-13",
+    "aof-anayasa-01",
+    "aof-anayasa-15",
+    "aof-anayasa-08",
+    "aof-anayasa-17",
+    "aof-anayasa-16",
+    "aof-anayasa-18",
+    "aof-anayasa-11",
+    "aof-anayasa-07"
+   ]
+  },
+  {
+   "id": "aof-2",
+   "sinav": "AOF",
+   "ad": "Ceza Hukuku Bilgisi",
+   "sorular": [
+    "aof-ceza-20",
+    "aof-ceza-10",
+    "aof-ceza-14",
+    "aof-ceza-09",
+    "aof-ceza-03",
+    "aof-ceza-11",
+    "aof-ceza-15",
+    "aof-ceza-17",
+    "aof-ceza-06",
+    "aof-ceza-01",
+    "aof-ceza-08",
+    "aof-ceza-04",
+    "aof-ceza-02",
+    "aof-ceza-12",
+    "aof-ceza-19",
+    "aof-ceza-16",
+    "aof-ceza-05",
+    "aof-ceza-07",
+    "aof-ceza-13",
+    "aof-ceza-18"
+   ]
+  },
+  {
+   "id": "aof-3",
+   "sinav": "AOF",
+   "ad": "Atatürk İlkeleri ve İnkılap Tarihi I",
+   "sorular": [
+    "aof-inkilap-06",
+    "aof-inkilap-20",
+    "aof-inkilap-19",
+    "aof-inkilap-05",
+    "aof-inkilap-10",
+    "aof-inkilap-02",
+    "aof-inkilap-17",
+    "aof-inkilap-14",
+    "aof-inkilap-12",
+    "aof-inkilap-13",
+    "aof-inkilap-08",
+    "aof-inkilap-11",
+    "aof-inkilap-03",
+    "aof-inkilap-18",
+    "aof-inkilap-04",
+    "aof-inkilap-01",
+    "aof-inkilap-15",
+    "aof-inkilap-16",
+    "aof-inkilap-09",
+    "aof-inkilap-07"
+   ]
+  },
+  {
+   "id": "aof-4",
+   "sinav": "AOF",
+   "ad": "Türk Dili I",
+   "sorular": [
+    "aof-turkdili-08",
+    "aof-turkdili-07",
+    "aof-turkdili-10",
+    "aof-turkdili-03",
+    "aof-turkdili-14",
+    "aof-turkdili-15",
+    "aof-turkdili-18",
+    "aof-turkdili-11",
+    "aof-turkdili-02",
+    "aof-turkdili-16",
+    "aof-turkdili-04",
+    "aof-turkdili-20",
+    "aof-turkdili-12",
+    "aof-turkdili-09",
+    "aof-turkdili-17",
+    "aof-turkdili-01",
+    "aof-turkdili-05",
+    "aof-turkdili-19",
+    "aof-turkdili-13",
+    "aof-turkdili-06"
+   ]
+  }
+ ]
+}

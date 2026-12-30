@@ -18,6 +18,10 @@ class DersAyari {
   /// Açık olan öğrencinin sınıfı ve hedef sınavı (hazır kitap listeleri buna göre süzülür).
   static String sinif = '';
   static String hedef = '';
+  static String kpssGrup = '';
+
+  /// Kullanıcının kendi eklediği sınavların adları.
+  static List<String> ozelSinavlar = const [];
   static List<String> secenekler([String? mevcut]) {
     final l = aktif.isEmpty ? subjects : [...aktif, 'Genel / Karma', 'Diğer'];
     return [

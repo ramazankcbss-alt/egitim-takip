@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../models.dart';
+import '../../osym.dart';
 import '../../services/db.dart';
 import '../../widgets/common.dart';
 
@@ -223,7 +224,8 @@ class _AddResultSheetState extends State<_AddResultSheet> {
   final _wrong = TextEditingController();
   final _blank = TextEditingController();
   String? _subject;
-  int _penalty = 0;
+  // ÖSYM sınavlarına (YKS, KPSS, ALES, AGS) hazırlananlarda 4 yanlış 1 doğruyu götürür.
+  int _penalty = sinavGruplari(DersAyari.hedef).isNotEmpty ? 4 : 0;
   DateTime _date = today();
   bool _busy = false;
   TestBook? _kitap;
@@ -393,7 +395,7 @@ class _AddResultSheetState extends State<_AddResultSheet> {
           items: const [
             DropdownMenuItem(value: 0, child: Text('Yanlış doğruyu götürmez')),
             DropdownMenuItem(value: 3, child: Text('3 yanlış 1 doğruyu götürür (LGS)')),
-            DropdownMenuItem(value: 4, child: Text('4 yanlış 1 doğruyu götürür (YKS)')),
+            DropdownMenuItem(value: 4, child: Text('4 yanlış 1 doğruyu götürür (YKS, KPSS, ALES)')),
           ],
           onChanged: (v) => setState(() => _penalty = v ?? 0),
         ),

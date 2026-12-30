@@ -85,7 +85,11 @@ class Student {
     this.kocAdi = '',
     this.kocGrup = '',
     this.ozelSinavlar = const [],
+    this.kpssGrup = '',
   });
+
+  /// KPSS grubu: '' (seçilmedi), 'A', 'B', 'AB'
+  final String kpssGrup;
 
   /// Kullanıcının kendi eklediği sınavlar.
   final List<OzelSinav> ozelSinavlar;
@@ -138,6 +142,7 @@ class Student {
       kocAdi: _str(m['kocAdi']),
       kocGrup: _str(m['kocGrup']),
       ozelSinavlar: OzelSinav.listeden(m['ozelSinavlar']),
+      kpssGrup: _str(m['kpssGrup']),
     );
   }
 }

@@ -20,10 +20,14 @@ class AgsDers {
     required this.sinav,
     required this.ad,
     required this.konular,
+    this.takip = '',
   });
+
+  /// Soru takibindeki ders adı (AÖF derslerinde).
+  final String takip;
   final String id; // sozel, sayisal, tarih, cografya, egitim, mevzuat, pdr
   final String test; // ÖSYM test kimliği (osym.dart)
-  final String sinav; // AGS | OABT
+  final String sinav; // AGS | OABT | ALES | KPSS | AOF
   final String ad;
   final List<AgsKonu> konular;
 }
@@ -83,8 +87,19 @@ class AgsDenemeBilgi {
   final int soru;
 }
 
+/// Uygulamaya gömülü, soruları sabit deneme.
+class HazirDeneme {
+  const HazirDeneme(this.id, this.sinav, this.ad, this.sorular);
+  final String id;
+  final String sinav; // ALES | KPSS | AOF
+  final String ad;
+  final List<AgsSoru> sorular;
+}
+
 class AgsIcerik {
-  AgsIcerik._(this.dersler, this.sorular);
+  AgsIcerik._(this.dersler, this.sorular, [this.denemeler = const []]);
+
+  final List<HazirDeneme> denemeler;
 
   final List<AgsDers> dersler;
   final List<AgsSoru> sorular;
@@ -106,7 +121,17 @@ class AgsIcerik {
   static Future<AgsIcerik> yukle() async {
     final o = _onbellek;
     if (o != null) return o;
-    final m = jsonDecode(await rootBundle.loadString('assets/ags_icerik.json')) as Map;
+    return _onbellek =
+        oku(jsonDecode(await rootBundle.loadString('assets/ags_icerik.json')) as Map);
+  }
+
+  static AgsIcerik? _hazirlik;
+
+  /// ALES, KPSS ve AÖF Adalet içeriği.
+  static Future<AgsIcerik> hazirlik() async => _hazirlik ??=
+      oku(jsonDecode(await rootBundle.loadString('assets/hazirlik_icerik.json')) as Map);
+
+  static AgsIcerik oku(Map m) {
     final dersler = <AgsDers>[
       for (final d in (m['dersler'] as List))
         AgsDers(
@@ -114,11 +139,19 @@ class AgsIcerik {
           test: '${d['test']}',
           sinav: '${d['sinav']}',
           ad: '${d['ad']}',
+          takip: '${d['takip'] ?? ''}',
           konular: [for (final k in (d['konular'] as List)) AgsKonu('${k['ad']}', '${k['ozet']}')],
         ),
     ];
     final sorular = [for (final s in (m['sorular'] as List)) AgsSoru.oku(s)].whereType<AgsSoru>().toList();
-    return _onbellek = AgsIcerik._(dersler, sorular);
+    final kimlik = {for (final s in sorular) s.id: s};
+    return AgsIcerik._(dersler, sorular, [
+      for (final d in (m['denemeler'] as List? ?? const []))
+        HazirDeneme('${d['id']}', '${d['sinav']}', '${d['ad']}', [
+          for (final i in (d['sorular'] as List))
+            if (kimlik['$i'] case final s?) s,
+        ]),
+    ]);
   }
 
   static Future<dynamic> _getir(String yol) async {

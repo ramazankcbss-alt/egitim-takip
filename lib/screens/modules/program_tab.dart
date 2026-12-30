@@ -6,6 +6,7 @@ import '../../services/program_db.dart';
 import '../../services/takip_db.dart';
 import '../../widgets/common.dart';
 import '../../widgets/grafik.dart';
+import 'calisan_program.dart';
 
 const _yesil = Color(0xFF00897B);
 const _calismaRenk = Color(0xFF7E57C2);
@@ -45,7 +46,10 @@ class _ProgramTabState extends State<ProgramTab> {
   String get sid => widget.student.id;
   late final LiveValue<List<ProgramEtkinligi>> _etkinlikler =
       LiveValue(ProgramDb.etkinlikler(sid));
-  late final LiveValue<GunDuzeni> _duzen = LiveValue(ProgramDb.duzen(sid));
+  late final LiveValue<GunDuzeni> _duzen = LiveValue(ProgramDb.duzen(sid, yetiskin: _yetiskin));
+
+  /// Okula gitmeyen (çalışan / mezun) kullanıcı mı?
+  bool get _yetiskin => okulDisi(widget.student.grade);
   late final LiveValue<HaftalikPlan?> _plan =
       LiveValue(TakipDb.plan(sid, haftaAnahtari(DateTime.now())));
   late final LiveValue<List<int>> _musait = LiveValue(TakipDb.musaitlik(sid));
@@ -66,8 +70,19 @@ class _ProgramTabState extends State<ProgramTab> {
     await showDialog<void>(
       context: context,
       builder: (_) => _EtkinlikDialog(
-          sid: sid, me: widget.me, etkinlik: e, sablon: sablon),
+          sid: sid, me: widget.me, etkinlik: e, sablon: sablon, yetiskin: _yetiskin),
     );
+  }
+
+  Future<void> _programiKur() async {
+    await openSheet<void>(
+        context,
+        CalisanProgramSheet(
+          sid: sid,
+          me: widget.me,
+          etkinlikler: _etkinlikler.value ?? const [],
+          duzen: _duzen.value ?? GunDuzeni.yetiskin,
+        ));
   }
 
   Future<void> _duzenDuzenle(GunDuzeni d) async {
@@ -92,7 +107,8 @@ class _ProgramTabState extends State<ProgramTab> {
                 icon: Icons.error_outline, text: errorText(_etkinlikler.error!));
           }
           if (_etkinlikler.loading) return const Loading();
-          final duzen = _duzen.value ?? const GunDuzeni();
+          final duzen =
+              _duzen.value ?? (_yetiskin ? GunDuzeni.yetiskin : const GunDuzeni());
           final motor = ZamanMotoru(_etkinlikler.value!, duzen);
           final hafta = motor.hafta(plan: _plan.value);
           return _govde(context, _etkinlikler.value!, duzen, hafta);
@@ -123,7 +139,10 @@ class _ProgramTabState extends State<ProgramTab> {
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
       children: [
         _bugunKarti(hafta[bugunNo]),
-        if (etk.isEmpty) _hizliBaslangic(),
+        if (_yetiskin)
+          _yetiskinKarti(etk.isEmpty)
+        else if (etk.isEmpty)
+          _hizliBaslangic(),
         // Gün seçici
         SizedBox(
           height: 44,
@@ -194,7 +213,8 @@ class _ProgramTabState extends State<ProgramTab> {
                     for (final t in {...etk.map((e) => e.tur)})
                       _Lejant(_renk(t), etkinlikTuru(t).ad),
                     _Lejant(_bosRenk, 'Boş'),
-                    const _Lejant(_telefonRenk, 'Telefon / ekran'),
+                    if (hafta.any((g) => g.telefonDk > 0))
+                      const _Lejant(_telefonRenk, 'Telefon / ekran'),
                     const _Lejant(_calismaRenk, 'Önerilen çalışma'),
                   ],
                 ),
@@ -260,10 +280,12 @@ class _ProgramTabState extends State<ProgramTab> {
         ),
         SectionTitle('Etkinlikler (${etk.length})'),
         if (etk.isEmpty)
-          const Card(
+          Card(
               child: Padding(
-            padding: EdgeInsets.all(14),
-            child: Text('Okul, dershane, kurs gibi düzenli saatleri ekleyin.'),
+            padding: const EdgeInsets.all(14),
+            child: Text(_yetiskin
+                ? 'İş, tarla, aile, kurs gibi düzenli saatleri ekleyin.'
+                : 'Okul, dershane, kurs gibi düzenli saatleri ekleyin.'),
           ))
         else
           for (final e in etk) _etkinlikKarti(e),
@@ -347,6 +369,34 @@ class _ProgramTabState extends State<ProgramTab> {
     );
   }
 
+  Widget _yetiskinKarti(bool bos) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(bos ? 'Kendi programını kur' : 'Kendi programım',
+                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+            const SizedBox(height: 4),
+            const Text('İş saatlerini, tarla ve aile zamanını gir; ders saatleri '
+                'kalan zamana yerleşsin.'),
+            const SizedBox(height: 10),
+            bos
+                ? FilledButton.icon(
+                    onPressed: _programiKur,
+                    icon: const Icon(Icons.tune),
+                    label: const Text('Programımı kur'))
+                : OutlinedButton.icon(
+                    onPressed: _programiKur,
+                    icon: const Icon(Icons.tune),
+                    label: const Text('Programımı düzenle')),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _hizliBaslangic() {
     return Card(
       child: Padding(
@@ -363,11 +413,6 @@ class _ProgramTabState extends State<ProgramTab> {
               spacing: 8,
               runSpacing: 6,
               children: [
-                if (okulDisi(widget.student.grade))
-                  ActionChip(
-                      avatar: const Icon(Icons.work_outline, size: 18),
-                      label: const Text('İş (Pzt–Cum)'),
-                      onPressed: () => _etkinlikDuzenle(null, 'is')),
                 ActionChip(
                     avatar: const Icon(Icons.school, size: 18),
                     label: const Text('Okul (Pzt–Cum)'),
@@ -576,7 +621,13 @@ class _Lejant extends StatelessWidget {
 // ---------------------------------------------------------------------------
 class _EtkinlikDialog extends StatefulWidget {
   const _EtkinlikDialog(
-      {required this.sid, required this.me, this.etkinlik, this.sablon});
+      {required this.sid,
+      required this.me,
+      this.etkinlik,
+      this.sablon,
+      this.yetiskin = false});
+
+  final bool yetiskin;
 
   final String sid;
   final AppUser me;
@@ -605,12 +656,6 @@ class _EtkinlikDialogState extends State<_EtkinlikDialog> {
         _gunler = {0, 1, 2, 3, 4};
         _bas = 8 * 60 + 20;
         _bit = 15 * 60 + 10;
-      case 'is':
-        _ad = TextEditingController(text: 'İş');
-        _tur = 'is';
-        _gunler = {0, 1, 2, 3, 4};
-        _bas = 8 * 60;
-        _bit = 18 * 60;
       case 'dershane':
         _ad = TextEditingController(text: 'Dershane');
         _tur = 'dershane';
@@ -625,7 +670,7 @@ class _EtkinlikDialogState extends State<_EtkinlikDialog> {
         _bit = 14 * 60;
       default:
         _ad = TextEditingController(text: e?.ad ?? '');
-        _tur = e?.tur ?? 'okul';
+        _tur = e?.tur ?? (widget.yetiskin ? 'diger' : 'okul');
         _gunler = {...?e?.gunler};
         _bas = e?.bas ?? 16 * 60;
         _bit = e?.bit ?? 18 * 60;
@@ -702,6 +747,8 @@ class _EtkinlikDialogState extends State<_EtkinlikDialog> {
                   const InputDecoration(labelText: 'Tür', border: OutlineInputBorder()),
               items: [
                 for (final t in etkinlikTurleri)
+                  if (t.id == _tur ||
+                      (widget.yetiskin ? t.id != 'okul' : t.id != 'is' && t.id != 'tarla'))
                   DropdownMenuItem(
                     value: t.id,
                     child: Row(children: [
@@ -811,8 +858,10 @@ class _DuzenSheet extends StatefulWidget {
 }
 
 class _DuzenSheetState extends State<_DuzenSheet> {
-  late final Map<String, int> _d =
-      widget.duzen.toMap().map((k, v) => MapEntry(k, v as int));
+  late final Map<String, int> _d = {
+    for (final e in widget.duzen.toMap().entries)
+      if (e.value is int) e.key: e.value as int,
+  };
 
   Future<void> _saat(String k) async {
     final v = _d[k]!;
