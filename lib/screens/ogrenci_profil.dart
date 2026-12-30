@@ -27,7 +27,7 @@ List<(String, String)> secilebilirSekmeler(String hedef, String sinif) {
   final lgs = hedef == 'LGS';
   return [
     if (hedef == 'AGS') ('ags', 'AGS Hazırlık'),
-    if (birlesikMi(hedef)) ('hazirlik', 'Hazırlık (deneme ve sorular)'),
+    if (birlesikMi(hedef)) ('hazirlik', 'Ders Çalış'),
     ('oneriler', 'Önerilerim'),
     if (lgs) ('hiz', 'Hız Çalışması'),
     ('odevler', lgs ? 'Dersane Ödev' : 'Ödevler'),
@@ -35,8 +35,11 @@ List<(String, String)> secilebilirSekmeler(String hedef, String sinif) {
     ('program', 'Program'),
     ('soru', 'Soru Takibi'),
     if (!okulDisi(sinif)) ('okul', 'Okul'),
-    ('kitaplar', 'Kitaplar'),
-    ('testkitaplari', 'Test Kitapları'),
+    // ALES, KPSS ve Adalet uygulamadan çalışılır; kitap sekmeleri ayrı anahtarla açılır.
+    if (!birlesikMi(hedef)) ...[
+      ('kitaplar', 'Kitaplar'),
+      ('testkitaplari', 'Test Kitapları'),
+    ],
     ('testler', 'Testler'),
   ];
 }
@@ -99,7 +102,10 @@ class OgrenciAyarlari {
     required this.dersler,
     this.gizli = const [],
     this.kpssGrup = '',
+    this.kitapKullan = false,
   });
+
+  bool kitapKullan;
 
   /// '', 'A', 'B' ya da 'AB'
   String kpssGrup;
@@ -120,6 +126,7 @@ class OgrenciAyarlari {
       dersler: s.dersler.isNotEmpty ? [...s.dersler] : dersOnerisi(s.grade, hedef, s.alan),
       gizli: [...s.gizliSekmeler],
       kpssGrup: s.kpssGrup,
+      kitapKullan: s.kitapKullan,
     );
   }
 
@@ -136,6 +143,7 @@ class OgrenciAyarlari {
         'dersler': dersler,
         'gizliSekmeler': gizli,
         'kpssGrup': _kpssVar(hedef) ? kpssGrubu(alan, kpssGrup) : '',
+        'kitapKullan': kitapKullan,
       };
 }
 
@@ -327,6 +335,15 @@ class _OgrenciAyarFormuState extends State<OgrenciAyarFormu> {
             style: TextStyle(fontSize: 12),
           ),
         ],
+        if (birlesikMi(a.hedef))
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Basılı kitap da kullanıyorum'),
+            subtitle: const Text('Kapalıyken kitap sekmeleri gizlenir; dersler ve testler '
+                'Ders Çalış sekmesindedir.'),
+            value: a.kitapKullan,
+            onChanged: (v) => setState(() => a.kitapKullan = v),
+          ),
         const SizedBox(height: 16),
         DropdownButtonFormField<int?>(
           value: a.dogumYili,

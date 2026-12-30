@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../lgs.dart';
+import '../calisma_durumu.dart';
 import '../models.dart';
 
 DateTime? _ts(dynamic v) => v is Timestamp ? v.toDate() : null;
@@ -318,6 +319,13 @@ class TakipDb {
   static Future<void> hedefKaydet(
           String sid, AppUser me, double? puan, String okul) =>
       _ayarYaz(_ayar(sid, 'lgsHedef'), me, {'puan': puan, 'okul': okul});
+
+  // ---- Ders Çalış: okunan anlatımlar, konu testleri, yanlış sorular ----
+  static Stream<CalismaDurumu> calisma(String sid) =>
+      _ayar(sid, 'dersCalis').snapshots().map((d) => CalismaDurumu.fromMap(d.data()));
+
+  static Future<void> calismaKaydet(String sid, AppUser me, CalismaDurumu d) =>
+      _ayarYaz(_ayar(sid, 'dersCalis'), me, d.toMap());
 
   // ---- SMS aktarımı: işlenen mesajlar ----
   static Future<Set<String>> smsIslenenler(String sid) async {

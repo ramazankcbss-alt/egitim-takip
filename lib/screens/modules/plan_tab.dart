@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import '../../calisma_donemi.dart';
 import '../../lgs.dart';
 import '../../models.dart';
+import '../../osym.dart';
 import '../../services/plan_motoru.dart';
 import '../../services/takip_db.dart';
 import '../../services/takip_dersleri.dart';
 import '../../widgets/common.dart';
+import 'ders_calis.dart' show planDersiAc;
 import '../../widgets/grafik.dart';
 import '../../widgets/sinavlarim.dart';
 
@@ -419,6 +421,10 @@ class _PlanTabState extends State<PlanTab> {
               blok: bloklar[i],
               sira: i + 1,
               degisti: (v) => _tamamDegistir(_gun, i, v),
+              calis: birlesikMi(_takip.profil)
+                  ? () => planDersiAc(context, widget.student, widget.me, _takip.profil,
+                      bloklar[i].ders, bloklar[i].konu)
+                  : null,
               duzenle: () => _blokDuzenle(_gun, i),
               sil: () => _blokSil(_gun, i),
             ),
@@ -594,8 +600,11 @@ class _BlokKarti extends StatelessWidget {
     required this.degisti,
     required this.duzenle,
     required this.sil,
+    this.calis,
   });
 
+  /// Uygulamadaki ders anlatımını açar (anlatımı olan hedeflerde).
+  final VoidCallback? calis;
   final PlanBlok blok;
   final int sira;
   final ValueChanged<bool> degisti;
@@ -640,6 +649,12 @@ class _BlokKarti extends StatelessWidget {
               ),
               Text(sureYaz(blok.dakika),
                   style: TextStyle(fontWeight: FontWeight.w700, color: renk)),
+              if (calis != null)
+                IconButton(
+                  tooltip: 'Dersi aç',
+                  icon: Icon(Icons.play_circle_outline, color: renk),
+                  onPressed: calis,
+                ),
               PopupMenuButton<String>(
                 onSelected: (v) => v == 'd' ? duzenle() : sil(),
                 itemBuilder: (_) => const [

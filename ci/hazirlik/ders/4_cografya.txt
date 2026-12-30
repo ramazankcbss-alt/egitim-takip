@@ -1,0 +1,200 @@
+@ kpss-cografya ; Coğrafya: Coğrafi Konum
+## Mutlak konum
+Türkiye 36-42 derece kuzey enlemleri ile 26-45 derece doğu boylamları arasındadır. Kuzey ve doğu yarım kürededir.
+Sonuçları: orta kuşakta yer alır, dört mevsim belirgin yaşanır. Güneş ışınları hiçbir yere dik gelmez. Güneyden kuzeye gidildikçe sıcaklık azalır, gece-gündüz farkı büyür. Güneye bakan yamaçlar daha sıcaktır. En doğusu ile en batısı arasında 19 boylam, yani 76 dakika yerel saat farkı vardır.
+## Göreceli konum
+Asya, Avrupa ve Afrika'nın birbirine yaklaştığı yerdedir. Üç yanı denizlerle çevrilidir; Boğazlar önemini artırır. Enerji kaynaklarına yakındır, genç dağ kuşağı üzerinde olduğundan depremler sıktır. Ortalama yükselti 1132 metre dolayındadır ve batıdan doğuya artar.
+## Sınırlar
+En uzun kara sınırı Suriye, en kısası Nahçıvan (Azerbaycan) iledir. İran sınırı 1639 Kasr-ı Şirin'e dayanır. Komşular: Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan, İran, Irak, Suriye.
+## Uçlar
+En kuzey Sinop İnceburun, en güney Hatay Topraktutan, en batı Gökçeada Avlaka Burnu, en doğu Iğdır Dilucu'dur.
+## Saat
+Ülke 2016'dan beri bütün yıl 45 derece doğu boylamının saatini kullanır (UTC+3).
+? Türkiye'nin doğusu ile batısı arasındaki 76 dakikalık yerel saat farkının nedeni nedir? | 19 boylam genişliğinde olması | Orta kuşakta bulunması | Üç yanının denizle çevrili olması | Ortalama yükseltisinin fazla olması | Kuzey yarım kürede bulunması | İki boylam arası 4 dakikadır: 19 × 4 = 76.
+? Aşağıdakilerden hangisi Türkiye'nin göreceli konumunun sonucudur? | Enerji yolları üzerinde bulunması | Güneş ışınlarını dik almaması | Dört mevsimin yaşanması | Gece-gündüz süresinin değişmesi | Kuzeye gidildikçe sıcaklığın azalması | Ötekiler enlemin, yani mutlak konumun sonuçlarıdır.
+? Türkiye'nin en uzun kara sınırı hangi ülkeyledir? | Suriye | İran | Irak | Bulgaristan | Gürcistan | Suriye sınırı yaklaşık 911 kilometredir.
+
+@ kpss-cografya ; Coğrafya: Yer Şekilleri
+## Oluşum
+Türkiye arazisi genç oluşumludur. Alp-Himalaya kuşağındadır. Dağlar çoğunlukla doğu-batı uzanır.
+## Dağlar
+- Kıvrım dağlar: Kuzey Anadolu Dağları (Küre, Canik, Giresun, Kaçkar) ve Toroslar.
+- Kırık dağlar: Ege'de Kaz, Madra, Yunt, Bozdağlar, Aydın; arada çöküntü ovaları vardır. Nur (Amanos) Dağları.
+- Volkanik: Ağrı (5137 m, en yüksek), Süphan, Nemrut, Tendürek, Erciyes, Hasan, Karacadağ, Kula konileri.
+## Dağların kıyıya etkisi
+Karadeniz ve Akdeniz'de paralel uzanır: kıyı düz, falez çok, iç kesimle ulaşım geçitlerden (Zigana, Kop, Gülek, Çubuk). Ege'de dik uzanır: girinti çok, deniz etkisi içeri sokulur, limanların art bölgesi geniştir.
+## Ovalar
+Delta ovaları: Bafra (Kızılırmak), Çarşamba (Yeşilırmak), Silifke (Göksu), Çukurova (Seyhan-Ceyhan), Ege'de Gediz, Küçük ve Büyük Menderes. Karstik ova: Elmalı, Tefenni, Muğla. Tektonik ova: Erzurum, Konya, Adapazarı.
+## Platolar
+Karstik: Teke, Taşeli. Volkanik: Erzurum-Kars, Ardahan. Yatay duruşlu: Haymana, Cihanbeyli, Obruk, Uzunyayla, Bozok.
+## Akarsular ve göller
+En uzunu Kızılırmak'tır (yurt içinde doğup dökülen). Fırat ve Dicle Basra'ya, Aras ve Kura Hazar'a gider. En büyük göl Van'dır, volkanik set gölüdür. Tuz Gölü tektoniktir. Beyşehir tektonik-karstik, Tortum heyelan set gölüdür.
+## Depremler
+Kuzey Anadolu, Doğu Anadolu ve Batı Anadolu fay hatları. En az riskli yerler Konya-Karaman çevresi, Taşeli ve Mardin eşiğidir.
+? Ege kıyılarının girintili çıkıntılı olmasının temel nedeni nedir? | Dağların kıyıya dik uzanması | Yağışın fazla olması | Akarsu sayısının az olması | Volkanik arazinin yaygınlığı | Gelgitin güçlü olması | Dağlar arasındaki çukurluklara deniz sokulmuştur.
+? Aşağıdaki ovalardan hangisi delta ovasıdır? | Bafra | Konya | Erzurum | Elmalı | Muş | Kızılırmak'ın Karadeniz'e döküldüğü yerde oluşmuştur.
+? Aşağıdakilerden hangisi volkanik dağdır? | Süphan | Kaçkar | Bozdağlar | Küre | Aladağlar | Kaçkar, Küre ve Aladağlar kıvrım; Bozdağlar kırık dağdır.
+
+@ kpss-cografya ; Coğrafya: İklim ve Bitki Örtüsü
+## İklimi etkileyenler
+Enlem, denize uzaklık, yükselti, dağların uzanışı ve bakı. Balkanlardan ve Sibirya'dan soğuk hava, Basra'dan ve Afrika'dan sıcak hava gelir.
+## Akdeniz iklimi
+Yazlar sıcak ve kurak, kışlar ılık ve yağışlı. En çok yağış kışın. Akdeniz ve Ege kıyıları, Güney Marmara. Bitki örtüsü maki: zeytin, defne, mersin, keçiboynuzu, kocayemiş.
+## Karadeniz iklimi
+Her mevsim yağışlı, yıllık sıcaklık farkı az. En çok yağış sonbaharda. Rize en yağışlı ildir. Orman yaygındır.
+## Karasal iklim
+Yazlar sıcak, kışlar soğuk; en çok yağış ilkbaharda (İç Anadolu, kırkikindi). Bitki örtüsü bozkır. Erzurum-Kars'ta en çok yağış yazın düşer, bitki örtüsü çayırdır; kışın en soğuk yerdir. Güneydoğu Anadolu yazın en sıcak, buharlaşmanın en çok olduğu yerdir.
+## Marmara (geçiş)
+Akdeniz, Karadeniz ve karasal iklimin karışımıdır.
+## Yağış dağılışı
+Yamaç yağışları Karadeniz ve Torosların denize bakan yüzünde, konveksiyonel yağış İç Anadolu'da, cephe yağışları kışın Akdeniz'dedir. Tuz Gölü çevresi en az yağışlı yerdir.
+## Yerel rüzgârlar
+Soğuk: poyraz, yıldız, karayel. Ilık-sıcak: lodos, kıble, keşişleme (samyeli). İmbat gündüz denizden karaya eser, Ege'yi serinletir. Fön Doğu Karadeniz'de çayın ve turunçgilin yetişmesine yardım eder.
+## Topraklar
+Terra rossa (Akdeniz), kahverengi orman, kahverengi bozkır, çernozyom (Erzurum-Kars), laterit benzeri (Doğu Karadeniz), alüvyal.
+? En çok yağışı yaz mevsiminde alan, bitki örtüsü çayır olan yöre hangisidir? | Erzurum-Kars | Konya | Antalya | Şanlıurfa | Edirne | Yükselti nedeniyle konveksiyonel yağışlar yaza kayar.
+? Türkiye'de her mevsim yağış alan iklim hangisidir? | Karadeniz iklimi | Akdeniz iklimi | Karasal iklim | Marmara geçiş iklimi | Bozkır iklimi | Yağış en çok sonbaharda düşer.
+? Aşağıdakilerden hangisi maki bitkilerinden değildir? | Ladin | Defne | Mersin | Keçiboynuzu | Kocayemiş | Ladin, Doğu Karadeniz ormanlarının iğne yapraklı ağacıdır.
+
+@ kpss-cografya ; Coğrafya: Nüfus ve Yerleşme
+## Nüfus sayımları
+Cumhuriyet'in ilk sayımı 1927'de yapıldı. 2007'den beri Adrese Dayalı Nüfus Kayıt Sistemi kullanılır.
+## Dağılış
+Seyrek yerler: Tuz Gölü çevresi, Taşeli, Menteşe, Yıldız Dağları, Hakkâri; neden engebe, kuraklık ya da soğuk. Sık yerler: Marmara, Ege kıyısı, Çukurova. İstanbul en kalabalık il, Bayburt ve Tunceli en az nüfuslu iller arasındadır.
+## Yoğunluk türleri
+- Aritmetik: nüfus / yüz ölçümü.
+- Fizyolojik: nüfus / tarım alanı; Doğu Karadeniz'de yüksektir.
+- Tarımsal: tarımla geçinen nüfus / tarım alanı.
+## Nüfusun özellikleri
+Doğurganlık hızı düşüyor, ortanca yaş yükseliyor, yaşlı nüfus oranı artıyor. Nüfusun büyük bölümü il ve ilçe merkezlerinde yaşar. Çalışanlar en çok hizmet sektöründedir.
+## Göç
+İç göç nedenleri: iş, eğitim, sağlık, tarımda makineleşme, toprağın bölünmesi. 1950'den sonra kırdan kente göç hızlandı. Mevsimlik göç Çukurova'ya pamuk, Karadeniz'e fındık ve çay içindir. Dış göç 1961'de Almanya ile yapılan işçi anlaşmasıyla başladı; Türkiye bugün göç alan ülkedir. Yetişmiş insanın gitmesine beyin göçü denir.
+## Yerleşme
+Toplu yerleşme su kaynağının az, arazinin düz olduğu İç Anadolu ve Güneydoğu'da; dağınık yerleşme Doğu Karadeniz'de görülür. Kır yerleşmeleri: köy, mezra, kom, yayla, oba, divan, dam, ağıl. Meskende kerpiç kurak, taş volkanik ve karstik, ahşap ormanlık yerlerde yaygındır.
+? Dağınık yerleşmenin en yaygın olduğu bölüm hangisidir? | Doğu Karadeniz | Konya | Dicle | Ergene | Yukarı Kızılırmak | Su bol, arazi engebeli ve parçalıdır.
+? Tarım alanı az olduğu için fizyolojik nüfus yoğunluğu yüksek olan yer hangisidir? | Rize | Konya | Şanlıurfa | Yozgat | Tekirdağ | Engebe, ekilebilir alanı daraltır.
+? Cumhuriyet döneminde ilk nüfus sayımı hangi yılda yapılmıştır? | 1927 | 1923 | 1930 | 1935 | 1950 | Sonraki sayım 1935'tedir.
+
+@ kpss-cografya ; Coğrafya: Tarım ve Hayvancılık
+## Tarım yöntemleri
+İntansif (yoğun) tarımda birim alandan yüksek verim alınır; Ekstansif (yaygın) tarım doğa koşullarına bağlıdır, verim yıldan yıla değişir. Nadas, toprağın dinlendirilmesidir; İç Anadolu'da yaygındır, sulama ve nöbetleşe ekimle azalır. Verimi artırmanın en önemli yolu sulamadır.
+## Ürünler ve koşulları
+- Buğday: ilkbahar yağışı ister, yaz kurak olmalı. Konya başta. Doğu Karadeniz kıyısında yetişmez.
+- Arpa: buğdaydan soğuğa dayanıklı.
+- Mısır: yazın su ister; Karadeniz'de yağmurla, Akdeniz ve Güneydoğu'da sulamayla.
+- Çeltik: çok su; Edirne, Samsun, Balıkesir. Sıtma nedeniyle ekimi izne bağlıdır.
+- Pamuk: sıcaklık ve su; hasatta kurak. Şanlıurfa, Aydın, Hatay, Adana.
+- Tütün: kıraç toprak; Ege, Samsun, Adıyaman. Çok işçi ister.
+- Şeker pancarı: fabrikaya yakın ekilir; Konya, Eskişehir. Doğu Karadeniz kıyısı dışında yaygındır.
+- Çay: yalnız Doğu Karadeniz; Rize.
+- Fındık: Ordu, Giresun, Sakarya, Düzce; dünya birinciliği Türkiye'nindir.
+- Zeytin: kış ılıklığı; Ege, Akdeniz, Güney Marmara.
+- Turunçgil: donsuz kıyı; Adana, Mersin, Hatay.
+- Muz: Anamur, Alanya, Gazipaşa. İncir: Aydın. Üzüm: Manisa. Kayısı: Malatya. Antep fıstığı: Şanlıurfa, Gaziantep. Haşhaş: Afyonkarahisar; devlet denetimindedir. Mercimek: Güneydoğu (kırmızı). Ayçiçeği: Trakya, Konya.
+## Hayvancılık
+Mera (otlak) hayvancılığında et ve süt verimi düşüktür. Büyükbaş, yaz yağışı ve gür çayırın olduğu Erzurum-Kars ve Karadeniz'de; küçükbaş, bozkırda yaygındır. Kıl keçisi Akdeniz'de makilikte, tiftik keçisi Ankara çevresinde. Ahır hayvancılığı büyük kentlerin çevresinde gelişti. Arıcılık Muğla ve Ordu'da, ipek böcekçiliği Bursa ve Diyarbakır'da. Balıkçılık en çok Karadeniz'dedir.
+## GAP
+Dokuz ili kapsar: Adıyaman, Batman, Diyarbakır, Gaziantep, Kilis, Mardin, Siirt, Şanlıurfa, Şırnak. Atatürk Barajı en büyüğüdür. Sulamayla pamuk ve mısır arttı; aşırı sulama tuzlanmaya yol açabilir.
+? Hasat döneminde kuraklık isteyen ve GAP ile üretimi artan ürün hangisidir? | Pamuk | Çay | Fındık | Tütün | Haşhaş | Şanlıurfa-Harran sulamaya açılınca üretim yükselmiştir.
+? Ekim alanı devlet denetiminde olan ürün hangisidir? | Haşhaş | Buğday | Ayçiçeği | Kayısı | Zeytin | Uyuşturucu elde edilebildiği için denetlenir.
+? Aşağıdaki ürünlerden hangisinin yetişme alanı en dardır? | Çay | Buğday | Arpa | Şeker pancarı | Üzüm | Bol yağış, bol nem ve kireçsiz toprak ister; yalnız Doğu Karadeniz kıyısında yetişir.
+? Nadas alanlarının daraltılmasında en etkili yol hangisidir? | Sulamanın yaygınlaştırılması | Çiftçi sayısının artırılması | Mera alanlarının sürülmesi | Tarlaların bölünmesi | Hasadın erken yapılması | Nadas, su yetersizliğinden yapılır.
+
+@ kpss-cografya ; Coğrafya: Madenler ve Enerji
+## Madenler
+- Bor: dünya rezervinin en büyük bölümü Türkiye'dedir. Balıkesir (Bigadiç, Bandırma), Kütahya (Emet), Eskişehir (Kırka), Bursa (Kestelek).
+- Demir: Sivas (Divriği), Malatya (Hekimhan). Karabük, Ereğli, İskenderun, işlendiği yerler.
+- Krom: Elazığ (Guleman), Fethiye-Dalaman, Eskişehir. Paslanmaz çelikte kullanılır.
+- Bakır: Artvin (Murgul), Kastamonu (Küre), Elazığ (Maden).
+- Boksit: Seydişehir; alüminyum burada işlenir.
+- Fosfat: Mardin (Mazıdağı), gübre.
+- Kükürt: Isparta (Keçiborlu). Cıva: İzmir, Konya.
+- Mermer: Afyonkarahisar, Marmara Adası. Lüle taşı: Eskişehir. Oltu taşı: Erzurum.
+- Tuz: Tuz Gölü, Çamaltı (İzmir). Altın: Uşak-Kışladağ, Bergama.
+## Enerji kaynakları
+Yenilenemeyenler:
+- Taş kömürü: Zonguldak; demir-çelikte kullanılır.
+- Linyit: en yaygın kömür; Afşin-Elbistan, Soma, Tunçbilek, Yatağan. Termik santrallerde yakılır.
+- Petrol: Batman (Raman), Diyarbakır, Adıyaman, Şırnak (Gabar). Rafineriler: İzmit, Aliağa, Kırıkkale, Batman.
+- Doğal gaz: Trakya, Karadeniz'de Sakarya Gaz Sahası (keşif 2020).
+- Nükleer: Mersin Akkuyu.
+Yenilenebilenler:
+- Hidroelektrik: Fırat üzerinde Atatürk, Karakaya, Keban; Çoruh üzerinde Deriner, Yusufeli.
+- Rüzgâr: Balıkesir, İzmir, Çanakkale.
+- Güneş: Güneydoğu Anadolu ve Akdeniz; Konya Karapınar santrali.
+- Jeotermal: Denizli (Sarayköy), Aydın (Germencik).
+## Boru hatları
+Kerkük-Yumurtalık, Bakü-Tiflis-Ceyhan (petrol); Mavi Akım, TANAP, TürkAkım (doğal gaz).
+? Türkiye'nin dünya rezervinde ilk sırada yer aldığı maden hangisidir? | Bor | Demir | Bakır | Fosfat | Kükürt | Balıkesir, Kütahya, Eskişehir ve Bursa'da çıkarılır.
+? Jeotermal enerjiden elektrik üretiminde öne çıkan il hangisidir? | Denizli | Konya | Zonguldak | Batman | Kırklareli | Sarayköy, ilk jeotermal santralin kurulduğu yerdir.
+? Seydişehir hangi madenin işlenmesiyle tanınır? | Boksit | Krom | Bor | Cıva | Demir | Boksitten alüminyum elde edilir.
+
+@ kpss-cografya ; Coğrafya: Sanayi
+## Kuruluş yerini belirleyenler
+Ham madde, enerji, iş gücü, sermaye, ulaşım ve pazar.
+- Ham maddeye yakın: şeker, çay, konserve, süt; çabuk bozulur ya da ağırdır.
+- Pazara yakın: ekmek, gazete, mobilya.
+- Enerjiye yakın: demir-çelik, alüminyum.
+- Ulaşım kolaylığı: ihracata dönük sanayi, rafineri.
+## Dağılış
+En gelişmiş bölge Marmara'dır: İstanbul, Kocaeli, Bursa, Tekirdağ. Sonra Ege, İç Anadolu (Ankara, Konya, Kayseri, Eskişehir), Çukurova ve Gaziantep gelir. Doğu Anadolu engebe, iklim, ulaşım ve sermaye azlığı nedeniyle geridedir.
+## Sanayi kolları
+- Demir-çelik: Karabük (demir ve kömüre yakın, iç kesimde), Ereğli ve İskenderun (liman kolaylığı).
+- Otomotiv: Bursa, Kocaeli, Sakarya, Aksaray.
+- Dokuma: Denizli, Bursa, Gaziantep, Kahramanmaraş, Adana, Uşak (halı, battaniye).
+- Şeker: ilk fabrika Alpullu ve Uşak (1926). Çay: Rize. Zeytinyağı: Ayvalık, Edremit.
+- Kâğıt: Balıkesir, Çaycuma. Çimento ülke geneline yayılmıştır; ağır olduğundan taşınması pahalıdır.
+- Petrokimya: Aliağa, İzmit. Cam: Mersin, Kırklareli, Denizli.
+- Tarım araçları: Konya, Adapazarı, Ankara.
+- Savunma: Ankara, Kırıkkale.
+## Karabük neden farklı?
+Yurdun ilk büyük demir-çelik tesisidir (1939). Demir Divriği'den, kömür Zonguldak'tan gelir; güvenlik için kıyıdan içeride kuruldu.
+? Şeker fabrikalarının ham maddeye yakın kurulmasının nedeni nedir? | Pancarın taşınmasının güç olması ve çabuk bozulması | Enerji gereksinimi | Pazarın uzak olması | İş gücünün az olması | Şekerin çabuk bozulması | Pancar ağırdır, beklerse şeker oranı düşer.
+? Ereğli ve İskenderun'da demir-çelik fabrikası kurulmasında hangi etken belirleyicidir? | Deniz ulaşımı | Demir yataklarının bulunması | İklimin ılımanlığı | Tarımın gelişmiş olması | Orman varlığı | Ham madde deniz yoluyla getirilir.
+? Türkiye'de sanayinin en gelişmiş olduğu bölge hangisidir? | Marmara | Ege | İç Anadolu | Akdeniz | Karadeniz | Ulaşım, sermaye, iş gücü ve pazar burada toplanmıştır.
+
+@ kpss-cografya ; Coğrafya: Ulaşım, Ticaret, Turizm
+## Ulaşım
+Yolcu ve yükün büyük bölümü kara yoluyla taşınır. Dağların uzanışı kuzey-güney ulaşımını güçleştirir. Geçitler: Zigana (Trabzon-Gümüşhane), Kop (Bayburt-Erzurum), Ovit (Rize-Erzurum), Gülek (Çukurova-İç Anadolu), Sertavul (Karaman-Mersin), Belen (Hatay), Çubuk (Antalya).
+Demir yolu Cumhuriyet'in ilk yıllarında öncelik gördü. Yüksek hızlı tren Ankara-Eskişehir (2009), Ankara-Konya, İstanbul ve Sivas hatlarında çalışır. Bakü-Tiflis-Kars hattı 2017'de açıldı.
+Denizde en ucuz taşımacılık yapılır; Kocaeli, İstanbul (Ambarlı), Mersin, Aliağa ve İskenderun büyük limanlardır. Sinop doğal limandır ama art bölgesi dar olduğu için gelişmemiştir.
+## Limanın gelişmesi
+Art bölge (hinterlant) geniş ve verimliyse liman gelişir: İzmir, Mersin, İstanbul.
+## Ticaret
+Dış satım: motorlu taşıtlar, makine, hazır giyim, demir-çelik, tarım ürünleri. Dış alım: enerji, makine, elektronik, kimya. En çok Avrupa Birliği ülkeleriyle ticaret yapılır; Almanya dış satımda ilk sıradadır. Dış alım dış satımdan fazlaysa dış ticaret açığı doğar.
+## Turizm
+- Deniz: Antalya, Muğla, Aydın.
+- Kış: Uludağ, Palandöken, Erciyes, Kartalkaya, Sarıkamış.
+- İnanç: Selçuk Meryem Ana, Konya, Şanlıurfa.
+- Yayla: Doğu Karadeniz. Termal: Afyonkarahisar, Yalova, Pamukkale.
+- UNESCO listesinden: Göreme, Pamukkale, Nemrut, Hattuşa, Göbeklitepe, Çatalhöyük, Selimiye, Efes, Safranbolu, Divriği Ulu Camisi, Ani, Truva.
+? Sinop'un doğal bir liman olmasına karşın gelişmemesinin nedeni hangisidir? | Art bölgesinin dar olması | Denizin sığ olması | Kışın donması | Yağışın az olması | Nüfusun çok olması | Dağlar iç kesimle bağlantıyı güçleştirir.
+? Çukurova'yı İç Anadolu'ya bağlayan geçit hangisidir? | Gülek | Zigana | Kop | Çubuk | Belen | Zigana ve Kop kuzeydoğuda, Çubuk Antalya'da, Belen Hatay'dadır.
+? Göbeklitepe hangi ilimizdedir? | Şanlıurfa | Konya | Adıyaman | Mardin | Kars | 2018'de UNESCO Dünya Mirası Listesi'ne alınmıştır.
+
+@ kpss-cografya ; Coğrafya: Bölgesel Coğrafya
+## Bölge türleri
+Doğal (dağlık, delta, iklim bölgesi), beşerî (seyrek nüfuslu), ekonomik (sanayi) ve plan bölgeleri vardır. Yedi coğrafi bölge 1941'deki Birinci Coğrafya Kongresi'nde belirlendi.
+## Marmara
+Yükseltisi en az, sanayi ve nüfusu en çok bölgedir. Enerji tüketimi en fazladır. Ayçiçeği, çeltik, zeytin.
+## Ege
+Dağlar dik uzanır. Tütün, zeytin, incir, üzüm. Jeotermal ve linyit zengindir.
+## Akdeniz
+Seracılık ve turunçgil. Karstik şekiller en yaygın bu bölgededir. Göller Yöresi buradadır.
+## İç Anadolu
+Tahıl deposu. Nadas ve bozkır. Yağış en az; küçükbaş hayvancılık yaygın.
+## Karadeniz
+En yağışlı bölge, orman en çok. Heyelan sıktır: eğim, yağış, killi toprak. Çay, fındık, mısır.
+## Doğu Anadolu
+En geniş, en yüksek, nüfus yoğunluğu en düşük bölge. Hidroelektrik üretim gücü ve büyükbaş hayvancılık öne çıkar.
+## Güneydoğu Anadolu
+En küçük bölge. Yazın en sıcak. Petrol, kırmızı mercimek, Antep fıstığı, pamuk. GAP ile değişti.
+## Doğal afetler
+Deprem, heyelan (Doğu Karadeniz), sel, çığ (Doğu Anadolu), erozyon (bitki örtüsü cılız, eğimli yerler), kuraklık ve obruk (Konya).
+## Bölgesel kalkınma projeleri
+- GAP: Güneydoğu Anadolu. DAP: Doğu Anadolu. DOKAP: Doğu Karadeniz.
+- KOP: Konya Ovası; Konya, Karaman, Aksaray, Niğde ve çevresinde sulama. Mavi Tünel, Göksu suyunu Konya'ya taşır.
+- ZBK: Zonguldak, Bartın, Karabük.
+? Karadeniz Bölgesi'nde heyelanın sık görülmesinde aşağıdakilerden hangisi etkili değildir? | Yağışın kış aylarında kar olarak düşmesi | Eğimin fazla olması | Yağışın bol olması | Killi toprakların yaygınlığı | Yol yapımında yamaçların kazılması | Heyelanı eğim, su ve killi yapı doğurur; insan etkisi de artırır.
+? Yüz ölçümü en büyük coğrafi bölge hangisidir? | Doğu Anadolu | İç Anadolu | Karadeniz | Akdeniz | Ege | En küçüğü Güneydoğu Anadolu'dur.
+? KOP hangi projenin kısaltmasıdır? | Konya Ovası Projesi | Karadeniz Orman Projesi | Kuzey Ovaları Projesi | Kıyı Onarım Projesi | Köy Ortak Projesi | Konya ve çevresinde sulama ve kalkınmayı amaçlar.

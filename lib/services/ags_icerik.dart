@@ -8,7 +8,10 @@ import 'package:http/http.dart' as http;
 /// soru bankası (assets/ags_icerik.json) ile depodan her gün yayımlanan yeni
 /// denemeler (icerik/ags/...). Sorular özgündür; ÖSYM sorusu kopyalanmaz.
 class AgsKonu {
-  const AgsKonu(this.ad, this.ozet);
+  const AgsKonu(this.ad, this.ozet, [this.anlatimlar = const []]);
+
+  /// Konunun ders anlatımlarının kimlikleri.
+  final List<String> anlatimlar;
   final String ad;
   final String ozet;
 }
@@ -32,6 +35,34 @@ class AgsDers {
   final List<AgsKonu> konular;
 }
 
+/// Okunan ve dinlenen ders anlatımı. Metin satır satırdır: "## " başlık,
+/// "- " madde, "> " çözümlü örnek, ötekiler düz paragraf.
+class DersAnlatimi {
+  const DersAnlatimi(this.id, this.ad, this.metin);
+  final String id;
+  final String ad;
+  final String metin;
+}
+
+/// Bir dersteki anlatım: hangi ders ve konudan açıldığı bilinir.
+class DersKonusu {
+  const DersKonusu(this.ders, this.konu, this.anlatim);
+  final AgsDers ders;
+  final AgsKonu konu;
+  final DersAnlatimi anlatim;
+
+  String get _onek {
+    final i = konu.ad.indexOf(': ');
+    return i > 0 ? konu.ad.substring(0, i) : '';
+  }
+
+  /// Plan ve soru takibindeki ders adı ("Matematik", "Anayasa Hukuku (AÖF)").
+  String get dersAdi => ders.takip.isNotEmpty ? ders.takip : _onek;
+
+  /// Plan ve soru takibindeki konu adı (ders öneki olmadan).
+  String get konuAdi => _onek.isEmpty ? konu.ad : konu.ad.substring(_onek.length + 2);
+}
+
 class AgsSoru {
   const AgsSoru({
     required this.id,
@@ -41,7 +72,11 @@ class AgsSoru {
     required this.secenekler,
     required this.cevap,
     required this.aciklama,
+    this.anlatim = '',
   });
+
+  /// Bağlı olduğu ders anlatımı; boşsa konunun bütün anlatımlarına aittir.
+  final String anlatim;
   final String id;
   final String ders;
   final String konu;
@@ -65,6 +100,7 @@ class AgsSoru {
       secenekler: secenekler,
       cevap: c.toInt(),
       aciklama: '${m['aciklama'] ?? ''}',
+      anlatim: '${m['anlatim'] ?? ''}',
     );
   }
 }
@@ -97,7 +133,39 @@ class HazirDeneme {
 }
 
 class AgsIcerik {
-  AgsIcerik._(this.dersler, this.sorular, [this.denemeler = const []]);
+  AgsIcerik._(this.dersler, this.sorular,
+      [this.denemeler = const [], this.anlatimlar = const {}]);
+
+  final Map<String, DersAnlatimi> anlatimlar;
+
+  /// Dersin anlatımları, çalışma sırasıyla.
+  List<DersKonusu> dersKonulari(AgsDers d) => [
+        for (final k in d.konular)
+          for (final a in k.anlatimlar)
+            if (anlatimlar[a] case final x?) DersKonusu(d, k, x),
+      ];
+
+  /// Anlatımın testi.
+  List<AgsSoru> konuSorulari(DersKonusu k) => [
+        for (final s in sorular)
+          if (s.ders == k.ders.id &&
+              s.konu == k.konu.ad &&
+              (s.anlatim.isEmpty || s.anlatim == k.anlatim.id))
+            s,
+      ];
+
+  /// Plandaki ders ve konunun anlatımı; konu bulunmazsa dersin ilk anlatımı.
+  DersKonusu? planKonusu(String ders, String konu, Set<String> sinavlar) {
+    DersKonusu? ilk;
+    for (final d in dersler.where((d) => sinavlar.contains(d.sinav))) {
+      for (final k in dersKonulari(d)) {
+        if (k.dersAdi != ders) continue;
+        if (k.konuAdi == konu) return k;
+        ilk ??= k;
+      }
+    }
+    return ilk;
+  }
 
   final List<HazirDeneme> denemeler;
 
@@ -140,7 +208,8 @@ class AgsIcerik {
           sinav: '${d['sinav']}',
           ad: '${d['ad']}',
           takip: '${d['takip'] ?? ''}',
-          konular: [for (final k in (d['konular'] as List)) AgsKonu('${k['ad']}', '${k['ozet']}')],
+          konular: [for (final k in (d['konular'] as List)) AgsKonu('${k['ad']}', '${k['ozet']}',
+                [for (final a in (k['anlatim'] as List? ?? const [])) '$a'])],
         ),
     ];
     final sorular = [for (final s in (m['sorular'] as List)) AgsSoru.oku(s)].whereType<AgsSoru>().toList();
@@ -151,7 +220,10 @@ class AgsIcerik {
           for (final i in (d['sorular'] as List))
             if (kimlik['$i'] case final s?) s,
         ]),
-    ]);
+    ], {
+      for (final a in (m['anlatimlar'] as List? ?? const []))
+        '${a['id']}': DersAnlatimi('${a['id']}', '${a['ad']}', '${a['metin']}'),
+    });
   }
 
   static Future<dynamic> _getir(String yol) async {

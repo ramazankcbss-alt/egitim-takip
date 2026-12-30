@@ -1,0 +1,354 @@
+@ aof-anayasa ; Anayasa Kavramı ve Çeşitleri
+@ kpss-vatandaslik ; Vatandaşlık: Anayasa Hukuku
+## Anayasa nedir?
+Maddi anlamda anayasa, devletin temel organlarını, işleyişini ve kişilerin temel haklarını düzenleyen kuralların bütünüdür. Şeklî anlamda anayasa, normlar hiyerarşisinin en üstünde bulunan ve kanunlardan daha zor değiştirilen metindir.
+## Çeşitleri
+- Yazılı ve teamülî (yazısız): İngiltere teamülî örnektir.
+- Yumuşak ve katı: kanun gibi değişiyorsa yumuşak, zorlaştırılmış usul varsa katıdır. 1982 Anayasası katıdır.
+- Çerçeve ve düzenleyici (kazuistik): kısa olan çerçeve, ayrıntılı olan düzenleyicidir. 1961 ve 1982 ayrıntılıdır.
+## Anayasacılık
+Devlet gücünü sınırlama düşüncesidir. Tarihte ilk yazılı ulusal anayasa 1787 ABD Anayasası, Avrupa'da 1791 Fransız Anayasası'dır. 1215 Magna Carta gücü sınırlayan ilk belgelerdendir.
+## Hükûmet sistemleri
+- Meclis hükûmeti: yasama ve yürütme mecliste birleşir (1921 Anayasası).
+- Parlamenter: yürütme iki başlıdır; hükûmet meclisin güvenine dayanır.
+- Başkanlık: yürütme tek kişidedir, halk seçer; yasama ile yürütme sert ayrılır.
+- Yarı başkanlık: halkın seçtiği cumhurbaşkanı ile meclise sorumlu hükûmet birlikte bulunur (Fransa).
+## Devlet şekilleri
+Üniter (tekli) devlette tek anayasa ve tek yasama organı vardır; Türkiye üniterdir. Federal devlette federe birimlerin de anayasası olur (ABD, Almanya). Egemenliğin kaynağına göre monarşi, oligarşi, teokrasi, cumhuriyet diye ayrılır.
+? Kanunlardan daha zor değiştirilebilen anayasaya ne ad verilir? | Katı anayasa | Yumuşak anayasa | Teamülî anayasa | Çerçeve anayasa | Geçici anayasa | 1982 Anayasası özel çoğunluk aradığı için katıdır.
+? Yazısız (teamülî) anayasaya örnek gösterilen ülke hangisidir? | İngiltere | ABD | Fransa | Almanya | Türkiye | İngiltere'de kurallar gelenek, belge ve kanunlara dağılmıştır.
+? Yürütmenin halkça seçilen tek kişide toplandığı ve kuvvetlerin sert biçimde ayrıldığı sistem hangisidir? | Başkanlık sistemi | Parlamenter sistem | Meclis hükûmeti sistemi | Yarı başkanlık sistemi | Mutlak monarşi | ABD tipik örnektir.
+? Tek anayasası ve tek yasama organı bulunan devlet biçimi hangisidir? | Üniter devlet | Federal devlet | Konfederasyon | Gerçek birlik | Kişisel birlik | Türkiye üniter devlettir.
+
+@ aof-anayasa ; Anayasa Kavramı ve Türk Anayasa Tarihi
+@ kpss-vatandaslik ; Vatandaşlık: Anayasa Hukuku
+## Osmanlı dönemi
+Sened-i İttifak (1808) padişahın yetkisini sınırlayan ilk belgedir. Tanzimat (1839) kanun üstünlüğünü, Islahat (1856) gayrimüslimlerin eşitliğini getirdi. Kanunuesasi (1876) ilk anayasadır; meclis Heyeti Ayan ve Heyeti Mebusan'dan oluşur. 1909 değişikliğiyle hükûmet meclise karşı sorumlu oldu, padişahın sürgün ve fesih yetkileri daraldı.
+## 1921 Anayasası
+En kısa anayasadır, 23 maddeydi. Egemenliğin kayıtsız şartsız millette olduğunu ilk kez yazdı. Güçler birliği ve meclis hükûmeti sistemi vardır. Temel haklara ve yargıya yer vermez. Kurucu meclis yaptı. Yumuşak anayasadır. 29 Ekim 1923 değişikliğiyle Cumhuriyet ilan edildi.
+## 1924 Anayasası
+En uzun süre yürürlükte kalan anayasadır. Güçler birliği, görevler ayrılığı vardır. Çoğunlukçu demokrasi anlayışı egemendir. 1928'de devletin dini hükmü çıktı, 1934'te kadınlara seçme hakkı geldi, 1937'de altı ilke girdi. Kanunların Anayasa'ya uygunluğunu denetleyen mahkeme yoktu.
+## 1961 Anayasası
+27 Mayıs 1960'tan sonra Kurucu Meclis hazırladı, halkoyuyla kabul edildi. Çoğulcu demokrasi, sosyal devlet, güçler ayrılığı. Anayasa Mahkemesi, Millî Güvenlik Kurulu, Devlet Planlama Teşkilatı ve Cumhuriyet Senatosu kuruldu.
+## 1982 Anayasası
+Danışma Meclisi ve Millî Güvenlik Konseyi hazırladı, halkoyuyla kabul edildi. Yürütmeyi güçlendirdi. 2010'da bireysel başvuru ve Kamu Denetçiliği geldi; 2017'de Cumhurbaşkanlığı hükûmet sistemine geçildi, sıkıyönetim ve başbakanlık kaldırıldı.
+## 1961 ile 1982'nin ortak yönü
+İkisi de askerî müdahale sonrası hazırlandı, halkoyuna sunuldu, katı ve ayrıntılıdır.
+
+@ aof-anayasa ; Temel İlkeler ve Değiştirilme
+@ kpss-vatandaslik ; Vatandaşlık: 1982 Anayasası
+## İlk maddeler
+- 1. madde: Türkiye Devleti bir Cumhuriyettir.
+- 2. madde: Cumhuriyet'in nitelikleri: insan haklarına saygılı, Atatürk milliyetçiliğine bağlı, demokratik, laik, sosyal hukuk devleti.
+- 3. madde: ülke ve millet bütünlüğü, dil Türkçe, bayrak, millî marş, başkent Ankara.
+- 4. madde: ilk üç madde değiştirilemez, değiştirilmesi teklif edilemez.
+- 6. madde: egemenlik kayıtsız şartsız milletindir.
+- 10. madde: kanun önünde eşitlik.
+- 11. madde: Anayasa'nın bağlayıcılığı ve üstünlüğü.
+## İlkelerin anlamı
+Hukuk devleti, devletin kendi koyduğu kurallarla bağlı olmasıdır; ölçütleri yargı denetimi, kanuni idare, hâkim bağımsızlığı, geçmişe yürümezliktir. Sosyal devlet, güçsüzleri korur, asgari yaşam düzeyi sağlar. Laik devlet, inançlar karşısında tarafsızdır.
+## Değiştirme usulü (175. madde)
+Teklif: üye tamsayısının en az üçte biri, yani 200 milletvekili, yazılı. Genel Kurulda iki kez görüşülür, oylama gizlidir.
+- 360'tan az: reddedilir.
+- 360-399: Cumhurbaşkanı Meclise geri göndermezse halkoyuna sunulması zorunludur.
+- 400 ve üstü: Cumhurbaşkanı onaylayabilir ya da halkoyuna sunabilir.
+Geri gönderilen değişiklik ancak 400 oyla aynen kabul edilebilir. Halkoylamasında geçerli oyların yarısından fazlası aranır.
+## Denetim
+Anayasa değişiklikleri yalnız şekil bakımından denetlenir: teklif çoğunluğu, oylama çoğunluğu, ivedilikle görüşülmeme koşulu.
+
+@ aof-anayasa ; Temel Hak ve Özgürlükler
+@ kpss-vatandaslik ; Vatandaşlık: Temel Hak ve Özgürlükler
+## Üç grup
+- Kişinin hakları (negatif statü, koruyucu): kişi dokunulmazlığı, zorla çalıştırma yasağı, özel hayat, konut dokunulmazlığı, haberleşme, yerleşme, din ve vicdan, düşünce, basın, dernek, toplantı, mülkiyet, hak arama, ispat hakkı.
+- Sosyal ve ekonomik haklar (pozitif statü, isteme): eğitim, çalışma, dinlenme, sendika, toplu sözleşme, grev, sağlık, konut, sosyal güvenlik, ailenin korunması. Devlet bunları mali kaynaklarının yeterliliği ölçüsünde sağlar (65. madde).
+- Siyasi haklar (aktif statü, katılma): vatandaşlık, seçme ve seçilme, parti kurma, kamu hizmetine girme, dilekçe, bilgi edinme ve kamu denetçisine başvurma. Vatan hizmeti ve vergi ödevi de bu bölümdedir.
+## Sınırlama (13. madde)
+Yalnız Anayasa'da gösterilen nedenle, yalnız kanunla, öze dokunmadan. Demokratik toplum düzenine, laik Cumhuriyet'in gereklerine ve ölçülülüğe aykırı olamaz.
+## Durdurma (15. madde)
+Savaş, seferberlik ve olağanüstü hâlde kullanma durdurulabilir. Ama yaşam hakkı, maddi-manevi bütünlük, inancını açıklamaya zorlanamama, suç ve cezanın geçmişe yürümemesi ve masumiyet karinesi her durumda korunur.
+## Yabancılar
+Haklar, uluslararası hukuka uygun olarak kanunla sınırlanabilir (16. madde).
+## Gözaltı
+Yakalanan kişi, yol süresi dışında en geç 48 saat, toplu suçlarda en çok 4 gün içinde hâkim önüne çıkarılır (19. madde).
+## Koruma yolları
+Yargıya başvuru, dilekçe, Kamu Denetçiliği Kurumu, bireysel başvuru, Avrupa İnsan Hakları Mahkemesi.
+
+@ aof-anayasa ; Yasama
+@ kpss-vatandaslik ; Vatandaşlık: Yasama
+## Yapı ve seçim
+TBMM 600 milletvekilidir. Seçimler 5 yılda bir Cumhurbaşkanı seçimiyle aynı gün yapılır. Savaş nedeniyle seçim olanaksızsa bir yıl ertelenir. Ara seçim, boşalan üyelikler için her dönemde bir kez, genel seçimden 30 ay geçmedikçe yapılmaz; boşalma üye tamsayısının yüzde beşini bulursa üç ay içinde yapılır. Seçimleri Yüksek Seçim Kurulu yönetir, kararları kesindir.
+## Seçilme koşulları
+18 yaşını doldurmuş olmak, en az ilkokul mezunu olmak, kısıtlı ve askerlikle ilişikli olmamak, belirli suçlardan hüküm giymemek.
+## Üyelerin güvenceleri
+- Yasama sorumsuzluğu: Meclis çalışmalarındaki oy ve söz nedeniyle sorumlu olmama. Süreklidir, kaldırılamaz.
+- Yasama dokunulmazlığı: Meclis kararı olmadıkça tutulamama, sorgulanamama, yargılanamama. Geçicidir, Meclis kaldırabilir. Ağır cezayı gerektiren suçüstü hâli ayrıktır.
+## Üyeliğin düşmesi
+İstifa (Genel Kurul kararı), kesin hüküm (okunmakla), bağdaşmayan görevde ısrar, bir ayda beş birleşim devamsızlık (üye tamsayısının salt çoğunluğu), Cumhurbaşkanı seçilme ya da bakan atanma.
+## Görevler
+Kanun koymak, değiştirmek, kaldırmak; bütçe ve kesin hesabı görüşmek; para basılmasına, savaş ilanına karar vermek; antlaşmaların onaylanmasını uygun bulmak; beşte üç çoğunlukla af ilan etmek.
+## Kanun yapımı
+Teklifi yalnız milletvekilleri verir; bütçe teklifini Cumhurbaşkanı sunar. Toplantı yeter sayısı en az üçte bir (200), karar yeter sayısı katılanların salt çoğunluğudur ve 151'den az olamaz. Cumhurbaşkanı 15 günde yayımlar ya da geri gönderir. Geri gönderilen kanunu Meclis üye tamsayısının salt çoğunluğuyla (301) aynen kabul ederse yayımlanır. Bütçe kanunu geri gönderilemez.
+## Bilgi edinme ve denetim
+Meclis araştırması, genel görüşme, meclis soruşturması ve yazılı soru. Yazılı soru Cumhurbaşkanı yardımcılarına ve bakanlara yöneltilir, 15 günde yanıtlanır.
+? Milletvekillerinin Meclis çalışmalarındaki oy ve sözlerinden dolayı sorumlu tutulamamasına ne ad verilir? | Yasama sorumsuzluğu | Yasama dokunulmazlığı | Masumiyet karinesi | Kürsü yasağı | Hâkimlik teminatı | Sürekli bir güvencedir ve Meclis kararıyla kaldırılamaz.
+? Cumhurbaşkanının geri gönderdiği kanunun Mecliste aynen kabulü için gereken çoğunluk hangisidir? | Üye tamsayısının salt çoğunluğu | Üye tamsayısının üçte biri | Üye tamsayısının beşte üçü | Katılanların üçte ikisi | Üye tamsayısının üçte ikisi | 2017 değişikliğinden sonra 301 oy gerekir.
+
+@ aof-anayasa ; Yürütme
+@ kpss-vatandaslik ; Vatandaşlık: Yürütme
+## Cumhurbaşkanı seçimi
+Halk seçer. Geçerli oyların salt çoğunluğu gerekir; sağlanamazsa ikinci pazar günü en çok oy alan iki aday yarışır. Koşullar: 40 yaş, yükseköğrenim, Türk vatandaşlığı ve milletvekili seçilme yeterliği. Aday; siyasi parti grupları, son seçimde tek başına ya da birlikte en az yüzde beş oy alan partiler ya da en az yüz bin seçmence gösterilir. Süre 5 yıldır, en fazla iki kez seçilinir. Partisiyle ilişiği kesilmez.
+## Görev ve yetkiler
+Yardımcılarını ve bakanları atar, görevden alır. Üst düzey yöneticileri atar. Kanunları yayımlar ya da geri gönderir. Kararname ve yönetmelik çıkarır. Millî güvenlik politikasını belirler, Başkomutanlığı temsil eder. Olağanüstü hâl ilan eder. Kişilerin cezasını sürekli hastalık, sakatlık ve kocama nedeniyle hafifletir ya da kaldırır.
+## Cumhurbaşkanlığı kararnamesi
+Yürütme yetkisine ilişkin konularda çıkar. Temel haklar, kişi hakları ve siyasi haklar düzenlenemez. Kanunda açıkça düzenlenen konuda çıkarılamaz. Kanunla çatışırsa kanun uygulanır. Bakanlıkların kurulması ve kaldırılması kararnameyle olur. Denetimi Anayasa Mahkemesindedir.
+## Sorumluluk (105. madde)
+Suç işlediği iddiasıyla soruşturma: salt çoğunlukla (301) önerge, beşte üçle (360) açılma, üçte ikiyle (400) Yüce Divana sevk. Yüce Divan 3 ayda bitirir, bir kez 3 ay uzayabilir.
+## Seçimlerin yenilenmesi
+Meclis beşte üç çoğunlukla (360) ya da Cumhurbaşkanı karar verebilir; ikisi birlikte yenilenir.
+## Olağanüstü hâl
+En çok 6 ay için ilan edilir, Resmî Gazete'de yayımlandığı gün Meclisin onayına sunulur. Meclis her defasında en çok 4 ay uzatabilir; savaşta süre sınırı yoktur. Bu dönemde konu sınırı olmadan kararname çıkarılabilir; kararnameler 3 ay içinde Mecliste görüşülmezse kendiliğinden kalkar.
+## Kurullar
+Millî Güvenlik Kurulu tavsiye kararı alır, başkanı Cumhurbaşkanıdır. Devlet Denetleme Kurulu Cumhurbaşkanlığına bağlıdır.
+? Olağanüstü hâl en çok ne kadar süreyle ilan edilebilir? | 6 ay | 1 ay | 3 ay | 4 ay | 1 yıl | 119. maddeye göre en çok altı ay ilan edilir, Meclis her defasında en çok dört ay uzatabilir.
+? Millî Güvenlik Kurulu kararlarının niteliği hangisidir? | Tavsiye | Kesin hüküm | Kanun | Yönetmelik | İçtihat | Kararlar Cumhurbaşkanınca değerlendirilir.
+
+@ aof-anayasa ; Yargı
+@ kpss-vatandaslik ; Vatandaşlık: Yargı
+## Temel ilkeler
+Yargı yetkisi, Türk milleti adına bağımsız ve tarafsız mahkemelerce kullanılır. Hiçbir organ hâkimlere emir ve talimat veremez. Hâkimler azlolunamaz, kendileri istemedikçe 65 yaşından önce emekliye ayrılamaz. Duruşmalar herkese açıktır; genel ahlak ve kamu güvenliği nedeniyle kapalı yapılabilir. Bütün kararlar gerekçeli yazılır.
+## Yargı kolları
+- Adli yargı: hukuk ve ceza davaları. İlk derece, bölge adliye mahkemesi (istinaf), Yargıtay (temyiz).
+- İdari yargı: idare ve vergi mahkemeleri, bölge idare mahkemesi, Danıştay.
+- Anayasa yargısı: Anayasa Mahkemesi.
+- Uyuşmazlık Mahkemesi: adli ve idari yargı arasındaki görev ve hüküm uyuşmazlıklarını çözer.
+Askerî yargı 2017'de kaldırıldı; yalnız disiplin mahkemeleri kurulabilir, savaşta askerî mahkeme kurulabilir.
+## Yüksek mahkemeler
+Anayasa'da yüksek mahkeme olarak Anayasa Mahkemesi, Yargıtay, Danıştay ve Uyuşmazlık Mahkemesi sayılır. Sayıştay "Yargı" bölümünde düzenlenir ama yüksek mahkemeler başlığında yer almaz; TBMM adına kamu gelir ve giderlerini denetler, sorumluların hesaplarını kesin hükme bağlar.
+## Hâkimler ve Savcılar Kurulu
+13 üyelidir, iki daire olarak çalışır. Başkanı Adalet Bakanıdır, Bakan Yardımcısı tabii üyedir. 4 üyeyi Cumhurbaşkanı, 7 üyeyi TBMM seçer. Üyelik 4 yıldır. Hâkim ve savcıların atama, yükselme ve disiplin işlerini yürütür. Meslekten çıkarma dışındaki kararlarına karşı yargıya başvurulamaz.
+
+@ aof-anayasa ; Anayasa Yargısı
+@ kpss-vatandaslik ; Vatandaşlık: Yargı
+## Kuruluş
+Anayasa Mahkemesi 15 üyedir. 3 üyeyi TBMM, 12 üyeyi Cumhurbaşkanı seçer. Süre 12 yıldır; ikinci kez seçilinemez, 65 yaşında emekli olunur. İki bölüm ve Genel Kurul olarak çalışır.
+## Neyi denetler?
+Kanunları, Cumhurbaşkanlığı kararnamelerini ve TBMM İçtüzüğü'nü şekil ve esas; Anayasa değişikliklerini yalnız şekil bakımından denetler. Meclis kararlarından üyeliğin düşmesi ve dokunulmazlığın kaldırılması denetlenir. Olağanüstü hâl kararnameleri, uluslararası antlaşmalar ve inkılap kanunları denetim dışıdır.
+## İptal davası (soyut denetim)
+Cumhurbaşkanı, en fazla üyesi olan iki siyasi parti grubu ve üye tamsayısının en az beşte biri (120) açabilir. Süre Resmî Gazete'de yayımdan sonra 60 gündür; şekil bakımından 10 gündür.
+## İtiraz yolu (somut denetim)
+Davaya bakan mahkeme, uygulanacak kuralı Anayasa'ya aykırı görür ya da ileri sürülen iddiayı ciddi bulursa başvurur. Anayasa Mahkemesi 5 ay içinde karar verir; vermezse mahkeme yürürlükteki kanuna göre bitirir. İşin esasına girilerek ret kararı verilmişse 10 yıl geçmedikçe aynı hüküm için başvurulamaz.
+## Bireysel başvuru
+Anayasa'daki hakkı, Avrupa İnsan Hakları Sözleşmesi kapsamında da olan ve kamu gücünce ihlal edilen herkes başvurabilir. Önce olağan yollar tüketilmelidir. Süre 30 gündür.
+## Kararlar
+Kesindir. Gerekçesi yazılmadan açıklanamaz. İptal kararı geriye yürümez; yürürlüğe girişi en çok 1 yıl ertelenebilir. Anayasa değişikliğinin iptali ve parti kapatma için katılanların üçte iki çoğunluğu gerekir.
+## Öteki görevler
+Yüce Divan sıfatıyla Cumhurbaşkanını, yardımcılarını, bakanları, yüksek mahkeme başkan ve üyelerini, kuvvet komutanlarını yargılar. Siyasi partilerin kapatma davalarına ve mali denetimine bakar.
+? Kanunlara karşı esas bakımından iptal davası açma süresi Resmî Gazete'de yayımdan başlayarak kaç gündür? | 60 | 10 | 15 | 30 | 90 | Şekil bozukluğunda 10 gündür.
+? Bakılmakta olan bir davada mahkemenin uygulanacak kanunu Anayasa Mahkemesine göndermesine ne ad verilir? | İtiraz yolu (somut norm denetimi) | İptal davası | Bireysel başvuru | Temyiz | İstinaf | Anayasa Mahkemesi beş ay içinde karar verir.
+? Anayasa değişiklikleri Anayasa Mahkemesince hangi bakımdan denetlenir? | Yalnız şekil | Yalnız esas | Şekil ve esas | Yerindelik | Hiç denetlenmez | 148. madde denetimi şekille sınırlamıştır.
+
+@ kpss-vatandaslik ; Vatandaşlık: Hukuka Giriş
+## Toplumu düzenleyen kurallar
+Din, ahlak, görgü ve hukuk kuralları. Hukuku ayıran, yaptırımının devlet gücüyle uygulanmasıdır (maddi yaptırım).
+## Yaptırım türleri
+Ceza, cebrî icra, tazminat, geçersizlik (yokluk, butlan) ve iptal.
+## Normlar hiyerarşisi
+Anayasa; kanun, usulüne uygun milletlerarası antlaşma ve Cumhurbaşkanlığı kararnamesi; yönetmelik; adsız düzenleyici işlemler (genelge, yönerge). Alt norm üst norma aykırı olamaz. Temel haklara ilişkin antlaşma ile kanun çatışırsa antlaşma uygulanır (90. madde).
+## Kaynaklar
+Yazılı kaynaklar; yazısız kaynak örf ve âdet; yardımcı kaynaklar öğreti ve yargı kararlarıdır. İçtihadı birleştirme kararları bağlayıcıdır.
+## Dallar
+- Kamu hukuku: anayasa, idare, ceza, vergi, yargılama, icra-iflas, devletler genel hukuku.
+- Özel hukuk: medeni, borçlar, ticaret, devletler özel hukuku.
+- Karma: iş, toprak, çevre, fikrî haklar.
+## Kişilik ve ehliyet
+Gerçek kişilik, tam ve sağ doğumla başlar, ölümle sona erer. Erginlik 18 yaşta; evlenmeyle ya da 15 yaşını dolduran için mahkeme kararıyla kazanılır. Hak ehliyeti herkeste vardır. Fiil ehliyeti için ayırt etme gücü, erginlik ve kısıtlı olmamak gerekir.
+Tam ehliyetli, sınırlı ehliyetli, sınırlı ehliyetsiz (ayırt etme gücü olan küçük), tam ehliyetsiz (ayırt etme gücü olmayan).
+## Hak türleri
+Mutlak hak herkese karşı ileri sürülür (mülkiyet, kişilik). Nispi hak belirli kişiye karşı ileri sürülür (alacak).
+## Miras ve aile
+Zümre (derece) sistemi vardır: önce altsoy, sonra ana-baba, sonra büyük ana-baba. Eş her zümreyle birlikte mirasçıdır; altsoyla dörtte bir alır. Yasal mal rejimi edinilmiş mallara katılmadır.
+? Aşağıdakilerden hangisi kamu hukuku dallarındandır? | Vergi hukuku | Borçlar hukuku | Medeni hukuk | Ticaret hukuku | Devletler özel hukuku | Devletin üstün güçle taraf olduğu ilişkiyi düzenler.
+? Fiil ehliyetinin koşulları arasında aşağıdakilerden hangisi yer almaz? | Evli olmak | Ergin olmak | Ayırt etme gücüne sahip olmak | Kısıtlı olmamak | Hepsi koşuldur | Erginlik, ayırt etme gücü ve kısıtlı olmama aranır.
+? Herkese karşı ileri sürülebilen hak hangisidir? | Mülkiyet hakkı | Alacak hakkı | Kira alacağı | Tazminat alacağı | Ücret alacağı | Mülkiyet mutlak haktır; ötekiler nispi haktır.
+? Hukuk kurallarını öteki toplumsal kurallardan ayıran özellik hangisidir? | Devlet gücüyle desteklenen yaptırımı olması | Yazılı olması | Toplumu düzenlemesi | Manevi yaptırımı olması | Herkesçe bilinmesi | Din, ahlak ve görgü kurallarının yaptırımı manevidir.
+
+@ kpss-vatandaslik ; Vatandaşlık: İdare Hukuku
+## İdarenin kuruluşu
+İdare kuruluş ve görevleriyle bir bütündür; merkezden yönetim ve yerinden yönetim esaslarına dayanır (123. madde).
+## Merkezî idare
+Başkent teşkilatı: Cumhurbaşkanı, yardımcıları, bakanlıklar; yardımcı kuruluşlar Danıştay, Sayıştay, Millî Güvenlik Kurulu, Devlet Denetleme Kurulu.
+Taşra teşkilatı: il (vali), ilçe (kaymakam). İllerin idaresi yetki genişliğine dayanır; vali merkeze sormadan devlet adına karar alabilir. Bölge valiliği bugün yoktur. İl ve ilçe kanunla kurulur.
+## Yerinden yönetim
+- Yer yönünden: il özel idaresi (il genel meclisi, il encümeni, vali), belediye (meclis, encümen, başkan), köy (köy derneği, ihtiyar meclisi, muhtar).
+- Hizmet yönünden: üniversite, TRT, SGK, KİT'ler; meslek kuruluşları (barolar, odalar).
+Hepsinin kamu tüzel kişiliği vardır. Köyün en yetkili organı köy derneğidir; muhtar 5 yıl için seçilir ve köyde devletin de temsilcisidir. Büyükşehir olan illerde il özel idaresi ve köyler kaldırıldı, köyler mahalleye dönüştü. Mahalle muhtarlığının tüzel kişiliği yoktur.
+## Hiyerarşi ve idari vesayet
+Hiyerarşi aynı tüzel kişi içindeki ast-üst ilişkisidir; emir verme, işlemi değiştirme, geri alma yetkisi içerir. İdari vesayet, merkezin yerinden yönetimler üzerindeki kanunla sınırlı denetimidir; onama, iptal, izin.
+## İdari işlem
+Tek yanlı ve icraidir. Unsurları: yetki, şekil, sebep, konu, amaç. İptal davası bu unsurlardaki sakatlığa dayanır; tam yargı davası zararın giderilmesini ister. Dava süresi idare mahkemesinde ve Danıştayda 60, vergi mahkemesinde 30 gündür. İdarenin eylem ve işlemlerine karşı yargı yolu açıktır (125. madde); yargı yerindelik denetimi yapamaz.
+## Memurlar
+657 sayılı Kanun: memur, sözleşmeli personel, işçi. Disiplin cezaları: uyarma, kınama, aylıktan kesme, kademe ilerlemesinin durdurulması, devlet memurluğundan çıkarma. İlkeler: sınıflandırma, kariyer, liyakat.
+## Kamu malları
+Sahipsiz mallar (deniz, dağ), orta mallar (mera, yol), hizmet malları (okul, kışla). Kamulaştırmada bedel peşin ödenir; tarım reformu, büyük enerji ve sulama projeleri ile iskân gibi durumlarda taksit yapılabilir.
+? Valinin, merkeze danışmadan devlet adına karar alabilmesini sağlayan ilke hangisidir? | Yetki genişliği | İdari vesayet | Yerinden yönetim | Hiyerarşi | Yetki devri | Anayasa'nın 126. maddesine göre illerin idaresi yetki genişliğine dayanır.
+? Merkezî idarenin belediyeler üzerindeki kanunla sınırlı denetim yetkisine ne ad verilir? | İdari vesayet | Hiyerarşi | Yetki genişliği | Yargı denetimi | Meclis araştırması | Belediye ayrı tüzel kişidir; aralarında ast-üst ilişkisi yoktur.
+? Aşağıdakilerden hangisi idari işlemin unsurlarından değildir? | Kusur | Yetki | Sebep | Konu | Amaç | Unsurlar yetki, şekil, sebep, konu ve amaçtır.
+? Aşağıdakilerden hangisi 657 sayılı Kanun'daki en ağır disiplin cezasıdır? | Devlet memurluğundan çıkarma | Kınama | Uyarma | Aylıktan kesme | Kademe ilerlemesinin durdurulması | Bir daha memurluğa atanmamak üzere çıkarmadır.
+? Köyün en yetkili karar organı hangisidir? | Köy derneği | İhtiyar meclisi | Muhtar | İl genel meclisi | Belediye encümeni | Köyde seçme hakkı olan kadın ve erkeklerden oluşur.
+
+@ aof-ceza ; Temel İlkeler
+## Ceza hukukunun amacı
+Kişi hak ve özgürlüklerini, kamu düzenini, hukuk devletini korumak ve suç işlenmesini önlemektir (TCK 1. madde). Temel kaynağı 5237 sayılı Türk Ceza Kanunu'dur; 1 Haziran 2005'te yürürlüğe girdi. Genel hükümler özel ceza kanunlarında da uygulanır (5. madde).
+## Kanunilik (2. madde)
+Kanunun açıkça suç saymadığı fiile ceza verilemez. Sonuçları:
+- İdarenin düzenleyici işlemleriyle suç ve ceza konulamaz.
+- Suç ve ceza hükümlerinde kıyas yapılamaz; kıyasa yol açacak biçimde geniş yorum da yasaktır.
+- Örf ve âdetle suç yaratılamaz.
+- Suç tanımı belirli olmalıdır.
+- Aleyhe kanun geçmişe yürümez.
+## Adalet ve eşitlik (3. madde)
+Ceza, fiilin ağırlığıyla orantılı olur; ırk, dil, din, cinsiyet gibi nedenlerle ayrım yapılamaz.
+## Kanunun bağlayıcılığı (4. madde)
+Ceza kanunlarını bilmemek mazeret sayılmaz.
+## Şahsilik ve kusur
+Ceza sorumluluğu şahsidir; kimse başkasının fiilinden sorumlu tutulamaz. Tüzel kişilere ceza verilemez, güvenlik tedbiri uygulanabilir (20. madde). Kusursuz ceza olmaz.
+## Öteki ilkeler
+Masumiyet karinesi, insan onuruna aykırı ceza yasağı, ölüm cezası ve genel müsadere yasağı.
+
+@ aof-ceza ; Kanunun Uygulama Alanı
+## Zaman bakımından (7. madde)
+İşlendiği zamanın kanununda suç olmayan fiil cezalandırılmaz. Sonraki kanun fiili suç olmaktan çıkardıysa ceza verilmez, hüküm varsa infaz kendiliğinden kalkar. Kanunlar farklıysa failin lehine olan uygulanır. İnfaz rejimi hükümleri kural olarak derhâl uygulanır; hapis cezasının ertelenmesi, koşullu salıverilme ve tekerrür bundan ayrıktır. Geçici ve süreli kanunlar, yürürlükte oldukları sürede işlenen suçlara sonra da uygulanır.
+## Yer bakımından (8. madde)
+Kural mülkiliktir: Türkiye'de işlenen suçlara Türk kanunu uygulanır. Fiil kısmen ya da tamamen Türkiye'de işlenir ya da sonuç Türkiye'de gerçekleşirse suç Türkiye'de işlenmiş sayılır.
+Türkiye sayılan yerler: kara, hava sahası, Türk karasuları; açık denizde Türk deniz ve hava araçları; Türk savaş gemi ve uçakları her yerde; kıta sahanlığındaki sabit platformlar.
+## Yurt dışında işlenen suçlar
+- Vatandaş (11. madde): Türk kanununa göre alt sınırı 1 yıldan az olmayan hapis gerektiren suçu yabancı ülkede işler ve Türkiye'de bulunursa, o ülkede hüküm verilmemiş ve kovuşturma olanağı varsa burada cezalandırılır.
+- Yabancı (12. madde): Türkiye'nin, Türk vatandaşının ya da Türk tüzel kişisinin zararına işlerse, koşullarıyla yargılanır.
+- Evrensellik (13. madde): soykırım, insanlığa karşı suçlar, işkence, uyuşturucu ticareti, parada sahtecilik gibi suçlarda kimin nerede işlediğine bakılmaz.
+## Geri verme (iade)
+Vatandaş, Uluslararası Ceza Divanı'na taraf olmanın gerektirdiği yükümlülükler dışında yabancı ülkeye verilemez. Düşünce suçları, siyasi ve askerî suçlar iade nedeni olmaz.
+## Kişi bakımından
+Kural eşitliktir. Ayrıklar: yasama sorumsuzluğu ve dokunulmazlığı, diplomatik dokunulmazlık.
+? Türk ceza hukukunda yer bakımından uygulamanın temel kuralı hangisidir? | Mülkilik | Evrensellik | Şahsilik | Karşılıklılık | Lehe kanun | Türkiye'de işlenen suça failin uyruğuna bakılmadan Türk kanunu uygulanır.
+? Suç işlendikten sonra çıkan kanun fiili suç olmaktan çıkarmışsa ne olur? | Faile ceza verilmez, varsa infaz sona erer. | Eski kanun uygulanır. | Ceza yarı oranında indirilir. | Yalnız para cezası verilir. | Mağdurun isteğine bakılır. | 7. maddeye göre hüküm ve sonuçları kendiliğinden kalkar.
+? Açık denizde bir Türk gemisinde işlenen suç nerede işlenmiş sayılır? | Türkiye'de | Geminin gideceği ülkede | En yakın kıyı devletinde | Failin ülkesinde | Hiçbir ülkede | 8. madde bu araçları Türkiye ülkesinden sayar.
+
+@ aof-ceza ; Suçun Unsurları ve Kusurluluk
+## Suçun unsurları
+Tipiklik (kanundaki tanıma uygunluk), hukuka aykırılık ve kusurluluk. Tipikliğin maddi ve manevi yönü vardır.
+## Maddi unsurlar
+- Fiil: icrai (yapma) ya da ihmali (yapmama).
+- Fail: her gerçek kişi olabilir; özgü suçlarda belirli sıfat gerekir (zimmette kamu görevlisi).
+- Mağdur: hakkı ihlal edilen gerçek kişi.
+- Konu: üzerinde suçun işlendiği şey.
+- Netice ve nedensellik bağı: neticeli suçlarda aranır.
+- Nitelikli hâller: cezayı artıran ya da azaltan durumlar.
+Tehlike suçlarında zarar gerekmez; somut ve soyut diye ayrılır. Kesintisiz suçta (hürriyetten yoksun bırakma) fiil sürer.
+## Manevi unsur: kast
+Doğrudan kast bilerek ve isteyerek gerçekleştirmedir. Olası kastta fail sonucu öngörür, "olursa olsun" der; cezası indirilir.
+## Taksir
+Dikkat ve özen yükümlülüğüne aykırılıkla sonucun öngörülmeden gerçekleşmesidir. Yalnız kanunda yazılıysa cezalandırılır. Bilinçli taksirde fail öngörür ama istemez; ceza üçte birden yarıya kadar artırılır.
+## Netice sebebiyle ağırlaşmış suç (23. madde)
+Fail, kastettiğinden ağır sonuçtan en az taksirle hareket etmişse sorumlu olur.
+## Hata (30. madde)
+Maddi unsurlarda hata kastı kaldırır; taksir sorumluluğu saklıdır. Örnek: başkasının ceketini kendisininki sanıp alan kişide hırsızlık kastı yoktur.
+
+@ aof-ceza ; Hukuka Uygunluk Nedenleri
+## Anlamı
+Tipik fiili baştan hukuka uygun kılar. Suç oluşmaz, beraat verilir, tazminat da doğmaz. Yardım eden de sorumlu olmaz.
+## Kanun hükmünü yerine getirme (24. madde)
+Kanunun gereğini yapan kişiye ceza verilmez: tutuklama kararını uygulayan polis gibi. Yetkili merciin bağlayıcı emrini yerine getiren sorumlu olmaz; ama konusu suç oluşturan emir hiçbir durumda yerine getirilemez, getiren ve emri veren sorumlu olur.
+## Meşru savunma (25. madde)
+Saldırı koşulları: haksız, kişinin kendisine ya da başkasına ait bir hakka yönelik, gerçekleşen ya da gerçekleşmesi veya tekrarı muhakkak. Savunma koşulları: zorunlu, saldırıyla eş zamanlı, orantılı, saldırana yönelik.
+Bitmiş saldırıya karşı savunma olmaz. Sınırın heyecan, korku ya da telaşla aşılmasında ceza verilmez (27. madde).
+## Hakkın kullanılması (26. madde)
+Basının haber verme hakkı, hekimin mesleği, spor karşılaşması, iddia ve savunma hakkı.
+## İlgilinin rızası
+Kişinin üzerinde mutlak biçimde tasarruf edebileceği bir hakka ilişkin olmalı, fiilden önce ya da fiil sırasında açıklanmalıdır. Yaşam hakkında rıza geçersizdir.
+## Zorunluluk hâli
+25. maddenin ikinci fıkrasındadır. Ağır ve muhakkak bir tehlikeden kurtulmak için üçüncü kişinin hakkına zarar verilir; tehlikeye bilerek neden olunmamalı, başka yol bulunmamalıdır. Örnek: yangından kaçarken komşunun kapısını kırmak. Öğretide çoğunlukla kusurluluğu kaldıran neden sayılır.
+? Konusu suç oluşturan emir hakkında aşağıdakilerden hangisi doğrudur? | Hiçbir durumda yerine getirilemez. | Yazılıysa yerine getirilir. | Üst ısrar ederse yerine getirilir. | Yalnız emri veren sorumlu olur. | Savaşta her emir geçerlidir. | Yerine getiren de emri veren de sorumlu olur.
+? Aşağıdakilerden hangisi meşru savunmada saldırıya ilişkin koşullardandır? | Saldırının haksız olması | Saldırının sona ermiş olması | Saldırganın tanınması | Saldırının mutlaka yaşam hakkına yönelmesi | Saldırının silahla yapılması | Her türlü hakka yönelen haksız ve güncel saldırı yeterlidir.
+? Yangından kaçmak için komşusunun kapısını kıran kişinin durumu hangi kavramla açıklanır? | Zorunluluk hâli | Meşru savunma | Haksız tahrik | İlgilinin rızası | Kanunun hükmünü yerine getirme | Zarar gören komşu saldırgan değildir; tehlikeden kurtulmak için üçüncü kişinin hakkı zarar görmüştür.
+
+@ aof-ceza ; Ceza Sorumluluğunu Etkileyen Nedenler
+## Kusurluluk
+Failin, haksızlığı anlayıp davranışını ona göre yönlendirebilecek durumdayken suçu işlemesidir. Aşağıdaki nedenler kusurluluğu kaldırır ya da azaltır.
+## Yaş (31. madde)
+- 12 yaşını doldurmamış: sorumluluk yok, güvenlik tedbiri uygulanabilir.
+- 12-15: algılama ve yönlendirme yeteneği araştırılır; yoksa ceza yok, varsa indirimli ceza.
+- 15-18: sorumludur, ceza indirilir.
+Yaş, suçun işlendiği tarihe göre belirlenir.
+## Akıl hastalığı (32. madde)
+Fiilin anlamını algılayamayan ya da davranışlarını yönlendirme yeteneği önemli ölçüde azalmış kişiye ceza verilmez, güvenlik tedbirine hükmolunur. Azalma bu derecede değilse ceza indirilir.
+## Sağır ve dilsizlik (33. madde)
+Yaş sınırları üç yıl ileri alınır: 15, 18, 21.
+## Geçici nedenler, alkol ve uyuşturucu (34. madde)
+İrade dışında alınan alkol ya da maddenin etkisiyle algılayamayana ceza verilmez. İradesiyle alan bu hükümden yararlanamaz.
+## Haksız tahrik (29. madde)
+Haksız fiilin doğurduğu öfke ya da şiddetli elem altında işleyenin cezası indirilir. Tahrik haksız fiilden doğmalı, tepki tahrik edene yönelmelidir.
+## Cebir ve tehdit (28. madde)
+Karşı koyamayacağı cebir ya da muhakkak ve ağır korkutma altında suç işleyene ceza verilmez; cebri ve tehdidi kullanan fail sayılır.
+## Haksızlık yanılgısı (30. madde)
+Fiilinin haksızlık oluşturduğu konusunda kaçınılmaz hataya düşen cezalandırılmaz.
+
+@ aof-ceza ; Teşebbüs, İştirak ve İçtima
+## Teşebbüs (35. madde)
+Kişi, kastettiği suçu elverişli hareketlerle doğrudan doğruya icraya başlayıp elinde olmayan nedenlerle tamamlayamazsa teşebbüsten sorumludur. Meydana gelen zarar ya da tehlikenin ağırlığına göre ceza indirilir. Hazırlık hareketleri kural olarak cezalandırılmaz. Taksirli suça teşebbüs olmaz.
+## Gönüllü vazgeçme (36. madde)
+Fail icradan gönüllü vazgeçer ya da çabasıyla sonucu önlerse teşebbüsten ceza almaz; tamamlanan kısım ayrı suçsa ondan sorumlu olur. Etkin pişmanlık ise suç tamamlandıktan sonra, kanunda öngörülen suçlarda cezayı azaltır.
+## İştirak
+- Müşterek fail (37. madde): fiili birlikte gerçekleştirenlerin her biri.
+- Dolaylı fail: suçta başkasını araç olarak kullanan.
+- Azmettiren (38. madde): suç işleme kararı verdiren; işlenen suçun cezasıyla cezalandırılır.
+- Yardım eden (39. madde): teşvik eden, araç sağlayan, gözcülük yapan; cezası indirilir.
+Bağlılık kuralı (40. madde): kasten ve hukuka aykırı bir fiil yeterlidir; herkes kendi kusuruna göre cezalandırılır. İştirak için suçun en az teşebbüs aşamasına varması gerekir.
+## İçtima
+Kural: kaç fiil varsa o kadar suç, kaç suç varsa o kadar ceza.
+- Bileşik suç (42. madde): biri ötekinin unsuru ya da ağırlaştırıcı nedeni; yağma, hırsızlık ile cebir ya da tehdidi içerir. Tek suç sayılır.
+- Zincirleme suç (43. madde): aynı kararla, aynı kişiye karşı, değişik zamanlarda aynı suç. Tek ceza, dörtte birden dörtte üçe kadar artırılır. Kasten öldürme, kasten yaralama, işkence ve yağmada uygulanmaz.
+- Fikri içtima (44. madde): tek fiille birden çok farklı suç; en ağır ceza verilir.
+
+@ aof-ceza ; Yaptırımlar
+## Cezalar (45. madde)
+Hapis ve adli para cezası.
+- Ağırlaştırılmış müebbet: yaşam boyu, sıkı güvenlik rejimi.
+- Müebbet: yaşam boyu.
+- Süreli hapis: aksi yazmıyorsa 1 ay ile 20 yıl arası. 1 yıl ve altı kısa sürelidir.
+Adli para cezası gün üzerinden hesaplanır: belirlenen gün sayısı, bir gün karşılığı takdir edilen miktarla çarpılır. Ödenmezse hapse çevrilebilir. İdari para cezasından farklıdır; onu idare verir.
+## Kısa süreli hapse seçenekler (50. madde)
+Adli para cezası, zararın giderilmesi, eğitim kurumuna devam, belirli yerlere gitme yasağı, ehliyetin geri alınması, kamuya yararlı işte çalışma.
+## Erteleme (51. madde)
+2 yıl ve altı hapis ertelenebilir; 18 yaşını doldurmamış ve 65 yaşını bitirmişlerde sınır 3 yıldır. Daha önce kasıtlı suçtan 3 aydan fazla hapse mahkûm olmamak ve yeniden suç işlemeyeceği kanaati gerekir. Denetim süresi 1 ile 3 yıl arasındadır.
+## Güvenlik tedbirleri
+Belirli haklardan yoksun bırakma, eşya müsaderesi, kazanç müsaderesi, çocuklara ve akıl hastalarına özgü tedbirler, suçta tekerrür, sınır dışı etme, tüzel kişilere özgü tedbirler.
+## Tekerrür (58. madde)
+Kesinleşmiş hükümden sonra yeniden suç işlenmesidir. Önceki cezanın infazı gerekmez. Ceza artmaz, infaz rejimi ağırlaşır. Kasıtlı suçla taksirli suç arasında uygulanmaz.
+## Dava ve cezayı düşüren nedenler
+Sanığın ya da hükümlünün ölümü, af, zamanaşımı, şikâyetten vazgeçme, ön ödeme. Genel af kamu davasını ve cezayı bütün sonuçlarıyla kaldırır; özel af yalnız hapis cezasının infazını etkiler. Şikâyet süresi, fiili ve faili öğrenmeden başlayarak 6 aydır.
+
+@ aof-ceza ; Kişilere Karşı Suçlar
+## Yaşama karşı
+- Kasten öldürme (81. madde): müebbet hapis.
+- Nitelikli hâller (82. madde): tasarlayarak, canavarca hisle, üstsoya, altsoya, eşe ya da boşandığı eşe, kardeşe, çocuğa, kadına, kan gütme ya da töre saikiyle; ağırlaştırılmış müebbet.
+- İhmali davranışla öldürme (83. madde): bakmakla yükümlü olduğu kişiyi aç bırakma gibi.
+- İntihara yönlendirme (84. madde).
+- Taksirle öldürme (85. madde): trafik ve iş kazaları.
+## Vücut dokunulmazlığına karşı
+Kasten yaralama (86. madde): vücuda acı verme, sağlığın ya da algılama yeteneğinin bozulması. Hafif olanında şikâyet aranır. Ağır sonuç doğarsa ceza artar (87. madde). Taksirle yaralama (89. madde) kural olarak şikâyete bağlıdır. İşkence, kamu görevlisinin işlediği özgü suçtur (94. madde); zamanaşımı işlemez.
+## Hürriyete karşı
+Tehdit, şantaj, cebir, kişiyi hürriyetinden yoksun kılma, konut dokunulmazlığının ihlali, kişilerin huzurunu bozma, ısrarlı takip (2022'de eklendi).
+## Şerefe karşı
+Hakaret (125. madde): onur, şeref ve saygınlığı rencide edecek somut fiil isnadı ya da sövme. Kişinin yokluğunda işlenmişse en az üç kişiyle ihtilat gerekir.
+## Malvarlığına karşı
+- Hırsızlık (141. madde): taşınır malı zilyedinin rızası olmadan alma.
+- Yağma (148. madde): malı cebir ya da tehditle alma.
+- Güveni kötüye kullanma (155. madde): teslim edilen malı amacı dışında kullanma ya da inkâr.
+- Dolandırıcılık (157. madde): hileyle aldatıp yarar sağlama.
+- Mala zarar verme (151. madde).
+## Özel hayata karşı
+Haberleşmenin gizliliğini ihlal, konuşmaların dinlenmesi ve kayda alınması, kişisel verilerin hukuka aykırı kaydedilmesi ve verilmesi.
+? Bir malın cebir ya da tehdit kullanılarak alınması hangi suçu oluşturur? | Yağma | Hırsızlık | Dolandırıcılık | Güveni kötüye kullanma | Zimmet | Cebir ya da tehdit, hırsızlığı yağmadan ayıran unsurdur.
+? Kendisine onarım için bırakılan makineyi satan kişinin işlediği suç hangisidir? | Güveni kötüye kullanma | Hırsızlık | Yağma | Dolandırıcılık | Mala zarar verme | Mal rızayla teslim edilmiştir; amacı dışında tasarrufta bulunulmuştur.
+? Sahte ilanla kandırdığı kişiden para alan kimsenin suçu hangisidir? | Dolandırıcılık | Hırsızlık | Yağma | Şantaj | Hakaret | Hileli davranışla aldatma vardır.
+? Kasten öldürme suçunda aşağıdakilerden hangisi cezayı ağırlaştıran nitelikli hâldir? | Fiilin tasarlanarak işlenmesi | Fiilin gece işlenmesi | Failin alkollü olması | Failin işsiz olması | Mağdurun failin komşusu olması | 82. maddede sayılan nitelikli hâllerdendir.

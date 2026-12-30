@@ -86,7 +86,12 @@ class Student {
     this.kocGrup = '',
     this.ozelSinavlar = const [],
     this.kpssGrup = '',
+    this.kitapKullan = false,
   });
+
+  /// Uygulamadan çalışan (ALES, KPSS, Adalet) kullanıcı basılı kitap da
+  /// takip etsin mi?
+  final bool kitapKullan;
 
   /// KPSS grubu: '' (seçilmedi), 'A', 'B', 'AB'
   final String kpssGrup;
@@ -143,6 +148,7 @@ class Student {
       kocGrup: _str(m['kocGrup']),
       ozelSinavlar: OzelSinav.listeden(m['ozelSinavlar']),
       kpssGrup: _str(m['kpssGrup']),
+      kitapKullan: m['kitapKullan'] == true,
     );
   }
 }

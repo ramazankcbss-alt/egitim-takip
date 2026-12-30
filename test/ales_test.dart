@@ -8,6 +8,8 @@ import 'package:egitim_takip/services/osym_ayristirici.dart';
 import 'package:egitim_takip/services/ags_icerik.dart';
 import 'package:egitim_takip/services/plan_motoru.dart';
 import 'package:egitim_takip/services/program_db.dart';
+import 'package:egitim_takip/services/seslendirme.dart' show okunus;
+import 'package:egitim_takip/calisma_durumu.dart';
 import 'package:egitim_takip/widgets/common.dart' show DersAyari;
 import 'package:egitim_takip/widgets/kitap_bulucu.dart' show hazirListeKapsami;
 import 'package:egitim_takip/services/takip_dersleri.dart';
@@ -80,7 +82,7 @@ void main() {
       for (final d in dersler) {
         expect(takip.konular[d], isNotEmpty, reason: d);
       }
-      expect(takip.konular['Anayasa Hukuku (AÖF)']!.first, 'Ünite 1');
+      expect(takip.konular['Anayasa Hukuku (AÖF)']!, contains('Yasama'));
       expect(takip.konular['Tarih'], contains('Kurtuluş Savaşı'));
       for (final g in [DateTime(2027, 1, 4), DateTime(2027, 6, 7), DateTime(2027, 8, 30)]) {
         for (final d in calismaDonemi(h, g)!.agirliklar.keys) {
@@ -120,6 +122,7 @@ void main() {
     expect(ben, containsAll(['plan', 'program', 'soru', 'oneriler']));
     expect(ids('AGS', 'Üniversite Mezunu'), contains('ags'));
     expect(ben, contains('hazirlik'));
+    expect(ben, isNot(contains('kitaplar')));
     expect(ids('YKS', 'Mezun'), isNot(contains('hazirlik')));
     expect(ids('LGS', '8. Sınıf'), containsAll(['hiz', 'okul']));
   });
@@ -274,6 +277,62 @@ void main() {
       expect(d.toMap(), GunDuzeni.yetiskin.toMap());
       expect(GunDuzeni.fromMap(null).toMap(), const GunDuzeni().toMap());
       expect(const GunDuzeni().calismaZamani, '');
+    });
+  });
+
+  group('Ders Çalış', () {
+    final ic = AgsIcerik.oku(
+        jsonDecode(File('assets/hazirlik_icerik.json').readAsStringSync()) as Map);
+
+    test('her konunun anlatımı ve testi var', () {
+      for (final d in ic.dersler) {
+        final l = ic.dersKonulari(d);
+        expect(l.map((k) => k.konu.ad).toSet(), d.konular.map((k) => k.ad).toSet());
+        for (final k in l) {
+          expect(k.anlatim.metin.split(' ').length, greaterThan(80), reason: k.anlatim.id);
+          expect(ic.konuSorulari(k).length, greaterThanOrEqualTo(3), reason: k.anlatim.id);
+        }
+        if (d.sinav == 'AOF') {
+          expect([for (final k in d.konular) k.ad, 'Çıkmış sorular'],
+              [...aofDersKonulari[d.takip]!, if (!aofDersKonulari[d.takip]!.contains('Çıkmış sorular')) 'Çıkmış sorular']);
+        }
+      }
+    });
+
+    test('plandaki konular anlatıma bağlanır', () {
+      const h = 'ALES_KPSS_ADL';
+      final t = TakipDersleri.ayarlardan(h, 'Mezun', 'Lisans', dersOnerisi('Mezun', h, 'Lisans'));
+      for (final e in t.konular.entries) {
+        if (e.key == 'Güncel Bilgiler') continue;
+        var tam = 0;
+        for (final k in e.value) {
+          final b = ic.planKonusu(e.key, k, {'ALES', 'KPSS', 'AOF'});
+          expect(b, isNotNull, reason: e.key);
+          if (b!.konuAdi == k) tam++;
+        }
+        expect(tam / e.value.length, greaterThan(0.75), reason: e.key);
+      }
+      expect(ic.planKonusu('Tarih', 'Kurtuluş Savaşı', {'KPSS'})!.anlatim.metin, contains('Sakarya'));
+      expect(ic.planKonusu('Fizik', 'Optik', {'KPSS'}), isNull);
+    });
+
+    test('ilerleme kaydı', () {
+      var d = const CalismaDurumu().okundu('a').cozuldu({'1': true, '2': false}, anlatim: 'a');
+      expect(d.yanlislar, {'2'});
+      expect(d.testler['a'], (1, 2));
+      d = CalismaDurumu.fromMap(d.toMap()).cozuldu({'2': true});
+      expect(d.yanlislar, isEmpty);
+      expect(d.okunan, {'a'});
+      expect(d.testler['a'], (1, 2));
+      expect(CalismaDurumu.fromMap(null).okunan, isEmpty);
+    });
+
+    test('okunuş', () {
+      expect(okunus('I. İnönü'), 'birinci İnönü');
+      expect(okunus('72 = 2³ × 3²'), '72 eşittir 2 küp çarpı 3 kare');
+      expect(okunus('%20 artar'), 'yüzde 20 artar');
+      expect(okunus('1/2 + 1/3'), '1 bölü 2 artı 1 bölü 3');
+      expect(okunus('23 Temmuz - 7 Ağustos'), '23 Temmuz - 7 Ağustos');
     });
   });
 }

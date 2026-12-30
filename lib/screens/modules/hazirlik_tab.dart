@@ -1,5 +1,9 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
+import '../../calisma_donemi.dart';
+import '../../calisma_durumu.dart';
 import '../../lgs.dart' show Dyb;
 import '../../models.dart';
 import '../../osym.dart';
@@ -7,7 +11,8 @@ import '../../services/ags_icerik.dart';
 import '../../services/osym_db.dart';
 import '../../services/takip_db.dart';
 import '../../widgets/common.dart';
-import 'ags_tab.dart' show CozumEkrani, DersEkrani, WebSayfa, dersIkonlari;
+import 'ags_tab.dart' show CozumEkrani, WebSayfa, dersIkonlari;
+import 'ders_calis.dart';
 
 const _kaynak = 'hazirlik';
 const _osym = 'https://www.osym.gov.tr';
@@ -39,8 +44,8 @@ const cikmisSorular = <String, List<(String, String, String)>>{
 
 const _sinavAdi = {'ALES': 'ALES', 'KPSS': 'KPSS', 'AOF': 'Adalet (AÖF)'};
 
-/// HAZIRLIK: seçilen sınavların (ALES, KPSS, AÖF Adalet) denemeleri, ders ders
-/// soru bankası ve resmî çıkmış soru sayfaları.
+/// DERS ÇALIŞ: seçilen sınavların (ALES, KPSS, AÖF Adalet) sesli ders
+/// anlatımları, konu testleri, denemeleri ve resmî çıkmış soru sayfaları.
 class HazirlikTab extends StatefulWidget {
   const HazirlikTab(
       {super.key, required this.student, required this.me, required this.hedef});
@@ -60,9 +65,19 @@ class _HazirlikTabState extends State<HazirlikTab> {
   late final List<String> _sinavlar = [
     for (final p in hedefParcalari(widget.hedef)) p == 'ADL' ? 'AOF' : p,
   ];
-  late String _sinav = _sinavlar.first;
+  late final _durum = LiveValue(TakipDb.calisma(sid));
+  late String _sinav = _ilkSinav();
   AgsIcerik? _icerik;
   String? _hata;
+
+  /// Takvimde sırası gelen sınav (ALES, sonra Adalet, sonra KPSS).
+  String _ilkSinav() {
+    final ad = calismaDonemi(widget.hedef, DateTime.now())?.ad ?? '';
+    for (final s in _sinavlar) {
+      if (ad.startsWith(s == 'AOF' ? 'Adalet' : s)) return s;
+    }
+    return _sinavlar.first;
+  }
 
   @override
   void initState() {
@@ -78,6 +93,7 @@ class _HazirlikTabState extends State<HazirlikTab> {
   void dispose() {
     _sonuclar.dispose();
     _girisler.dispose();
+    _durum.dispose();
     super.dispose();
   }
 
@@ -142,6 +158,65 @@ class _HazirlikTabState extends State<HazirlikTab> {
     );
   }
 
+  Future<void> _anlatimAc(AgsIcerik ic, DersKonusu k, {bool dinle = false}) {
+    final l = ic.dersKonulari(k.ders);
+    return Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => AnlatimEkrani(
+        student: widget.student,
+        me: widget.me,
+        icerik: ic,
+        konular: l,
+        ilk: l.indexWhere((x) => x.anlatim.id == k.anlatim.id),
+        dinle: dinle,
+      ),
+    ));
+  }
+
+  /// En az ilerlenen dersin sıradaki konusu; hepsi bittiyse null.
+  DersKonusu? _siradaki(AgsIcerik ic, List<AgsDers> dersler, Set<String> okunan) {
+    DersKonusu? en;
+    var enAz = 2.0;
+    for (final d in dersler) {
+      final l = ic.dersKonulari(d);
+      final kalan = l.where((k) => !okunan.contains(k.anlatim.id)).toList();
+      if (kalan.isEmpty) continue;
+      final oran = 1 - kalan.length / l.length;
+      if (oran < enAz) {
+        enAz = oran;
+        en = kalan.first;
+      }
+    }
+    return en;
+  }
+
+  /// Bitirilen konulardan (yoksa hepsinden) güne göre değişen 10 soru.
+  List<AgsSoru> _gununSorulari(AgsIcerik ic, List<AgsDers> dersler, Set<String> okunan) {
+    final hepsi = <AgsSoru>[], bitenler = <AgsSoru>[];
+    for (final k in dersler.expand(ic.dersKonulari)) {
+      final l = ic.konuSorulari(k);
+      hepsi.addAll(l);
+      if (okunan.contains(k.anlatim.id)) bitenler.addAll(l);
+    }
+    final g = DateTime.now();
+    final kaynak = {for (final s in bitenler.length >= 10 ? bitenler : hepsi) s.id: s}.values.toList()
+      ..shuffle(Random(g.year * 1000 + g.month * 50 + g.day));
+    return kaynak.take(10).toList();
+  }
+
+  Future<void> _karisikCoz(AgsIcerik ic, String baslik, List<AgsSoru> sorular) =>
+      Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => CozumEkrani(
+          baslik: baslik,
+          sorular: sorular,
+          icerik: ic,
+          pratik: true,
+          bolen: _sinav == 'AOF' ? 0 : 4,
+          kayitMesaji: 'Kaydedildi',
+          kaydet: (c) =>
+              cozumKaydet(sid, widget.me, _durum.value ?? const CalismaDurumu(), sorular, c),
+        ),
+      ));
+
   void _denemeAc(HazirDeneme d, AgsIcerik ic) {
     final aof = d.sinav == 'AOF';
     Navigator.of(context).push(MaterialPageRoute(
@@ -154,7 +229,11 @@ class _HazirlikTabState extends State<HazirlikTab> {
         kayitMesaji: aof
             ? 'Sonuç Soru Takibi\'ne kaydedildi'
             : 'Sonuç ÖSYM Sınavları sekmesine kaydedildi',
-        kaydet: (c) => _kaydet(d, c, ic),
+        kaydet: (c) async {
+          await _kaydet(d, c, ic);
+          await cozumKaydet(
+              sid, widget.me, _durum.value ?? const CalismaDurumu(), d.sorular, c);
+        },
       ),
     ));
   }
@@ -167,8 +246,16 @@ class _HazirlikTabState extends State<HazirlikTab> {
     final aof = _sinav == 'AOF';
     final dersler = ic.dersler.where((d) => d.sinav == _sinav).toList();
     return ListenableBuilder(
-      listenable: Listenable.merge([_sonuclar, _girisler]),
-      builder: (context, _) => ListView(
+      listenable: Listenable.merge([_sonuclar, _girisler, _durum]),
+      builder: (context, _) {
+        final durum = _durum.value ?? const CalismaDurumu();
+        final siradaki = _siradaki(ic, dersler, durum.okunan);
+        final dersIdleri = {for (final d in dersler) d.id};
+        final yanlislar = ic.sorular
+            .where((s) => durum.yanlislar.contains(s.id) && dersIdleri.contains(s.ders))
+            .take(30)
+            .toList();
+        return ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
           if (_sinavlar.length > 1)
@@ -183,6 +270,29 @@ class _HazirlikTabState extends State<HazirlikTab> {
                   ),
               ],
             ),
+          _siradakiKart(ic, siradaki),
+          Card(
+            child: Column(children: [
+              ListTile(
+                leading: const Icon(Icons.today_outlined),
+                title: const Text('Günün 10 sorusu'),
+                subtitle: const Text('Bitirdiğin konulardan karışık'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _karisikCoz(
+                    ic, 'Günün 10 sorusu', _gununSorulari(ic, dersler, durum.okunan)),
+              ),
+              if (yanlislar.isNotEmpty)
+                ListTile(
+                  leading: const Icon(Icons.replay, color: Colors.red),
+                  title: Text('Yanlışlarım (${yanlislar.length}${yanlislar.length == 30 ? '+' : ''})'),
+                  subtitle: const Text('Doğru çözünce listeden çıkar'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => _karisikCoz(ic, 'Yanlışlarım', yanlislar),
+                ),
+            ]),
+          ),
+          const SectionTitle('Dersler'),
+          for (final d in dersler) _dersKarti(ic, d, durum),
           SectionTitle(aof ? 'Ders denemeleri' : 'Denemeler'),
           for (final d in ic.denemeler.where((d) => d.sinav == _sinav))
             Card(
@@ -195,20 +305,6 @@ class _HazirlikTabState extends State<HazirlikTab> {
                     '${_sonuc(d) == null ? '' : ' • ${_sonuc(d)}'}'),
                 trailing: const Icon(Icons.play_arrow),
                 onTap: () => _denemeAc(d, ic),
-              ),
-            ),
-          const SectionTitle('Ders ders soru bankası'),
-          for (final d in dersler)
-            Card(
-              child: ListTile(
-                leading: CircleAvatar(child: Icon(dersIkonlari[d.id] ?? Icons.book_outlined)),
-                title: Text(d.ad),
-                subtitle:
-                    Text('${d.konular.length} konu • ${ic.dersSorulari(d.id).length} soru'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                  builder: (_) => DersEkrani(ders: d, icerik: ic, bolen: aof ? 0 : 4),
-                )),
               ),
             ),
           const SectionTitle('Çıkmış sorular (resmî sayfa)'),
@@ -230,14 +326,103 @@ class _HazirlikTabState extends State<HazirlikTab> {
             padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
             child: Text(
               aof
-                  ? 'Sorular genel konulara göre özgün hazırlandı. Sınavda eKampüs\'teki güncel '
-                      'ders kitabından sorumlusun; asıl kaynağın o kitap olsun.'
-                  : 'Sorular özgündür, ÖSYM\'ye ait değildir. Mini deneme gerçek sınavdan kısadır. '
+                  ? 'Anlatım ve sorular genel konulara göre özgün hazırlandı, bir uzman denetiminden '
+                      'geçmedi. Sınavda eKampüs\'teki güncel ders kitabından sorumlusun; sınavdan '
+                      'önce oradaki ünite özetleri ve çıkmış sorularla karşılaştır.'
+                  : 'Anlatım ve sorular özgündür, ÖSYM\'ye ait değildir ve bir uzman denetiminden '
+                      'geçmedi. Denemeler gerçek sınavdan kısadır. '
                       'ÖSYM son yıllarda soruların yalnız bir bölümünü yayımlıyor. '
                       'Hatalı gördüğün soruyu bildir.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
+        ],
+      );
+      },
+    );
+  }
+
+  Widget _siradakiKart(AgsIcerik ic, DersKonusu? k) {
+    final cs = Theme.of(context).colorScheme;
+    return Card(
+      color: cs.primaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(k == null ? 'Bütün konuları bitirdin' : 'Sıradaki konu',
+                style: TextStyle(color: cs.onPrimaryContainer)),
+            if (k == null)
+              Text('Deneme çöz, yanlışlarını tekrar et.',
+                  style: TextStyle(color: cs.onPrimaryContainer))
+            else ...[
+              Text(k.anlatim.ad,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800, color: cs.onPrimaryContainer)),
+              Text('${k.ders.ad} • ${ic.konuSorulari(k).length} soruluk test',
+                  style: TextStyle(color: cs.onPrimaryContainer)),
+              const SizedBox(height: 12),
+              Row(children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () => _anlatimAc(ic, k),
+                    icon: const Icon(Icons.menu_book_outlined),
+                    label: const Text('Oku'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    onPressed: () => _anlatimAc(ic, k, dinle: true),
+                    icon: const Icon(Icons.headphones_outlined),
+                    label: const Text('Dinle'),
+                  ),
+                ),
+              ]),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _dersKarti(AgsIcerik ic, AgsDers d, CalismaDurumu durum) {
+    final l = ic.dersKonulari(d);
+    final biten = l.where((k) => durum.okunan.contains(k.anlatim.id)).length;
+    return Card(
+      child: ExpansionTile(
+        key: PageStorageKey('ders-${d.id}'),
+        leading: CircleAvatar(child: Icon(dersIkonlari[d.id] ?? Icons.book_outlined)),
+        title: Text(d.ad, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('$biten / ${l.length} konu'),
+            const SizedBox(height: 4),
+            LinearProgressIndicator(value: l.isEmpty ? 0 : biten / l.length),
+          ],
+        ),
+        children: [
+          for (final k in l)
+            ListTile(
+              dense: true,
+              leading: Icon(
+                  durum.okunan.contains(k.anlatim.id)
+                      ? Icons.check_circle
+                      : Icons.radio_button_unchecked,
+                  color: durum.okunan.contains(k.anlatim.id) ? Colors.green : null),
+              title: Text(k.anlatim.ad),
+              subtitle: Text(durum.testler[k.anlatim.id] == null
+                  ? '${ic.konuSorulari(k).length} soru'
+                  : 'Son test: ${durum.testler[k.anlatim.id]!.$1} / ${durum.testler[k.anlatim.id]!.$2} doğru'),
+              trailing: IconButton(
+                tooltip: 'Dinle',
+                icon: const Icon(Icons.headphones_outlined),
+                onPressed: () => _anlatimAc(ic, k, dinle: true),
+              ),
+              onTap: () => _anlatimAc(ic, k),
+            ),
         ],
       ),
     );

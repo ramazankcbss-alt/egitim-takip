@@ -50,6 +50,14 @@ if "android.hardware.camera" not in m:
 if eklenecek:
     m = re.sub(r"(<manifest[^>]*>\n)", lambda x: x.group(1) + eklenecek, m, count=1)
 
+# Sesli ders: telefonun metin okuma (TTS) motoru görünür olsun
+if "TTS_SERVICE" not in m:
+    tts = '<intent>\n            <action android:name="android.intent.action.TTS_SERVICE"/>\n        </intent>\n    '
+    if "<queries>" in m:
+        m = m.replace("</queries>", "    " + tts + "</queries>", 1)
+    else:
+        m = m.replace("</manifest>", "    <queries>\n        " + tts + "</queries>\n</manifest>", 1)
+
 if "ScheduledNotificationReceiver" not in m:
     alicilar = """        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">

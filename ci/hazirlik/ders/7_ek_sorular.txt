@@ -1,0 +1,138 @@
+@ aof-anayasa ; Anayasa Kavramı ve Çeşitleri
+@ kpss-vatandaslik ; Vatandaşlık: Anayasa Hukuku
+? Hükûmetin meclisin güvenine dayandığı, yürütmenin iki başlı olduğu sistem hangisidir? | Parlamenter sistem | Başkanlık sistemi | Meclis hükûmeti sistemi | Mutlak monarşi | Konfederasyon | Devlet başkanı ve hükûmet yürütmenin iki kanadıdır; hükûmet meclise karşı sorumludur.
+? Dünyada bugün de yürürlükte olan ilk yazılı ulusal anayasa hangi ülkeye aittir? | ABD | Fransa | İngiltere | Almanya | İtalya | 1787 tarihlidir. Avrupa'nın ilki 1791 Fransız Anayasası'dır.
+@ aof-anayasa ; Anayasa Kavramı ve Türk Anayasa Tarihi
+@ kpss-vatandaslik ; Vatandaşlık: Anayasa Hukuku
+? Osmanlı-Türk tarihinde ilk yazılı anayasa hangisidir? | Kanunuesasi | Sened-i İttifak | Tanzimat Fermanı | 1921 Anayasası | Islahat Fermanı | 1876'da II. Abdülhamit döneminde ilan edilmiştir.
+? Egemenliğin kayıtsız şartsız millete ait olduğu ilk kez hangi anayasada yer almıştır? | 1921 | 1876 | 1924 | 1961 | 1982 | 1921 Anayasası'nın ilk maddesidir ve sonraki anayasalarda korunmuştur.
+? Aşağıdaki kurumlardan hangisi 1961 Anayasası ile kurulmamıştır? | Kamu Denetçiliği Kurumu | Anayasa Mahkemesi | Millî Güvenlik Kurulu | Devlet Planlama Teşkilatı | Cumhuriyet Senatosu | Kamu Denetçiliği 2010 Anayasa değişikliğiyle getirilmiştir.
+@ aof-anayasa ; Temel İlkeler ve Değiştirilme
+@ kpss-vatandaslik ; Vatandaşlık: 1982 Anayasası
+? Anayasa değişikliği teklifi Mecliste 370 oyla kabul edilirse ve Cumhurbaşkanı geri göndermezse ne olur? | Halkoyuna sunulması zorunludur. | Doğrudan yürürlüğe girer. | Reddedilmiş sayılır. | Anayasa Mahkemesi onaylar. | Danıştay görüşü alınır. | 360-399 oy arasında halkoylaması zorunludur.
+? Devletin, kişilere asgari yaşam düzeyi sağlamayı ve güçsüzleri korumayı görev bilmesi hangi ilkenin gereğidir? | Sosyal devlet | Laik devlet | Üniter devlet | Cumhuriyetçilik | Güçler ayrılığı | 2. maddede sayılan niteliklerden biridir.
+? Devletin bütün işlemlerinin yargı denetimine açık olması öncelikle hangi ilkeyle ilgilidir? | Hukuk devleti | Sosyal devlet | Laiklik | Demokratik devlet | Milliyetçilik | Hukuk devletinde yönetenler de hukuk kurallarıyla bağlıdır.
+@ aof-anayasa ; Temel Hak ve Özgürlükler
+@ kpss-vatandaslik ; Vatandaşlık: Temel Hak ve Özgürlükler
+? Aşağıdakilerden hangisi siyasi haklar arasında yer alır? | Dilekçe hakkı | Eğitim hakkı | Mülkiyet hakkı | Sağlık hakkı | Konut dokunulmazlığı | Eğitim ve sağlık sosyal, mülkiyet ve konut dokunulmazlığı kişi haklarındandır.
+? Toplu olarak işlenen suçlarda gözaltı süresi, yol hariç en çok kaç gündür? | 4 | 1 | 2 | 7 | 10 | Bireysel suçlarda 48 saattir (19. madde).
+? Temel hakların sınırlanmasında "amaç ile araç arasında denge bulunması" hangi ilkeyi anlatır? | Ölçülülük | Kanunilik | Eşitlik | Laiklik | Belirlilik | Elverişlilik, gereklilik ve orantılılık alt ölçütleridir.
+@ aof-anayasa ; Yargı
+@ kpss-vatandaslik ; Vatandaşlık: Yargı
+? İdari yargının en yüksek mahkemesi hangisidir? | Danıştay | Yargıtay | Sayıştay | Uyuşmazlık Mahkemesi | Anayasa Mahkemesi | Yargıtay adli yargının son inceleme merciidir.
+? Adli ve idari yargı mercileri arasındaki görev uyuşmazlıklarını hangi mahkeme çözer? | Uyuşmazlık Mahkemesi | Anayasa Mahkemesi | Yargıtay | Danıştay | Sayıştay | 158. maddede düzenlenen yüksek mahkemedir.
+@ aof-anayasa ; Anayasa Yargısı
+@ kpss-vatandaslik ; Vatandaşlık: Yargı
+? Cumhurbaşkanını görevinden doğan suçlardan dolayı hangi organ yargılar? | Anayasa Mahkemesi (Yüce Divan) | Yargıtay | Danıştay | TBMM | Ağır ceza mahkemesi | Yüce Divan sıfatı Anayasa Mahkemesinindir.
+? Anayasa Mahkemesine bireysel başvuru süresi kaç gündür? | 30 | 10 | 15 | 60 | 90 | Başvuru yollarının tüketildiği ya da ihlalin öğrenildiği tarihten başlar.
+? Aşağıdakilerden hangisi Anayasa Mahkemesinin denetimi dışındadır? | Milletlerarası antlaşmalar | Kanunlar | Cumhurbaşkanlığı kararnameleri | TBMM İçtüzüğü | Dokunulmazlığın kaldırılması kararı | 90. maddeye göre antlaşmalar hakkında Anayasa'ya aykırılık iddiasıyla başvurulamaz.
+@ kpss-vatandaslik ; Vatandaşlık: Hukuka Giriş
+? Aşağıdaki normlardan hangisi hiyerarşide en altta yer alır? | Yönetmelik | Anayasa | Kanun | Milletlerarası antlaşma | Cumhurbaşkanlığı kararnamesi | Yönetmelik kanuna ve kararnameye aykırı olamaz.
+? Ayırt etme gücü bulunan 16 yaşındaki bir kişi fiil ehliyeti bakımından hangi gruptadır? | Sınırlı ehliyetsiz | Tam ehliyetli | Tam ehliyetsiz | Sınırlı ehliyetli | Hak ehliyetsiz | Ergin değildir; yasal temsilcinin rızasıyla işlem yapar.
+@ aof-ceza ; Temel İlkeler
+? Tüzel kişilerle ilgili aşağıdakilerden hangisi doğrudur? | Ceza verilemez, güvenlik tedbiri uygulanabilir. | Hapis cezası verilebilir. | Hiçbir yaptırım uygulanamaz. | Gerçek kişi gibi yargılanır. | Yalnız tekerrür uygulanır. | 20. maddeye göre ceza yaptırımı uygulanamaz.
+? "Ceza kanunlarını bilmemek mazeret sayılmaz." hükmü TCK'nin hangi başlığı altındadır? | Kanunun bağlayıcılığı | Kanunilik ilkesi | Adalet ve eşitlik | Özel kanunlarla ilişki | Tanımlar | 4. maddedir. Kaçınılmaz haksızlık yanılgısı ise 30. maddede ayrıca düzenlenir.
+@ aof-ceza ; Kanunun Uygulama Alanı
+? Yer ve fail gözetilmeden Türk kanunlarının uygulandığı suçlara örnek hangisidir? | Soykırım | Hırsızlık | Hakaret | Mala zarar verme | Taksirle yaralama | Evrensellik ilkesi 13. maddededir.
+? Yürürlükten kalkan süreli bir kanun döneminde işlenen suç hakkında ne yapılır? | Süreli kanun uygulanmaya devam eder. | Dava düşer. | Ceza yarıya iner. | Fail affedilir. | Yalnız genel hüküm uygulanır. | 7. maddenin son fıkrası geçici ve süreli kanunlar için ayrık kural koyar.
+? Suçta ve cezada geçmişe yürümenin kabul edildiği durum hangisidir? | Yeni kanunun failin lehine olması | Yeni kanunun daha ağır olması | Mağdurun istemesi | Suçun kasten işlenmesi | Savcının istemesi | Lehe kanun geçmişe yürür, aleyhe kanun yürümez.
+@ aof-ceza ; Suçun Unsurları ve Kusurluluk
+? Yalnız belirli sıfatı taşıyanların işleyebildiği suçlara ne ad verilir? | Özgü suç | Kesintisiz suç | Tehlike suçu | Bileşik suç | Zincirleme suç | Zimmet, yalnız kamu görevlisince işlenebilir.
+? Başkasının şemsiyesini kendisininki sanarak alan kişi hırsızlıktan niçin cezalandırılmaz? | Maddi unsurda hata kastı kaldırır. | Şemsiye değersizdir. | Mağdur razıdır. | Meşru savunma vardır. | Yaşı küçüktür. | Hırsızlığın taksirli hâli de suç değildir.
+@ aof-ceza ; Hukuka Uygunluk Nedenleri
+? Boksörün, kurallara uygun maçta rakibini yaralamasının suç oluşturmaması hangi nedenle açıklanır? | Hakkın kullanılması ve ilgilinin rızası | Haksız tahrik | Zorunluluk hâli | Akıl hastalığı | Kanunun hükmü | Spor kurallarına uygun davranış hukuka uygundur.
+? Meşru savunmada sınır, mazur görülebilecek korku ya da telaşla aşılırsa ne olur? | Faile ceza verilmez. | Ceza artırılır. | Tam ceza verilir. | Yalnız para cezası verilir. | Fail müşterek fail sayılır. | 27. maddenin ikinci fıkrasıdır.
+? Saldırı bittikten sonra kaçan saldırganı yaralayan kişi için aşağıdakilerden hangisi söylenir? | Meşru savunmadan yararlanamaz, koşulları varsa haksız tahrik uygulanır. | Meşru savunma tamdır. | Hiçbir indirim uygulanamaz. | Zorunluluk hâlindedir. | Hakkını kullanmıştır. | Savunma, saldırıyla eş zamanlı olmalıdır.
+@ aof-ceza ; Ceza Sorumluluğunu Etkileyen Nedenler
+? Kendi isteğiyle alkol alıp suç işleyen kişi hakkında ne uygulanır? | Sorumluluğu etkilenmez, tam ceza verilir. | Ceza verilmez. | Ceza yarıya indirilir. | Yalnız tedaviye hükmolunur. | Haksız tahrik uygulanır. | 34. madde yalnız irade dışı alınan alkol ve maddeyi korur.
+? Sağır ve dilsizlerde ceza sorumluluğunun hiç bulunmadığı yaş sınırı kaçtır? | 15 | 12 | 14 | 18 | 21 | 33. maddeye göre 12 yaş sınırı onlar için 15 olarak uygulanır.
+@ aof-ceza ; Yaptırımlar
+? Hapis cezasının ertelenebilmesi için ceza, kural olarak en çok kaç yıl olmalıdır? | 2 | 1 | 3 | 4 | 5 | 18 yaşını doldurmamış ve 65 yaşını bitirmişlerde sınır üç yıldır.
+? Şikâyete bağlı suçlarda şikâyet süresi ne kadardır? | 6 ay | 1 ay | 3 ay | 1 yıl | 2 yıl | Fiilin ve failin öğrenildiği günden başlar.
+? Tekerrürün sonucu aşağıdakilerden hangisidir? | İnfaz rejiminin ağırlaşması | Cezanın iki katına çıkması | Yeni bir suç oluşması | Davanın düşmesi | Cezanın ertelenmesi | 58. maddeye göre ceza mükerrirlere özgü infaz rejimine göre çektirilir.
+@ aof-ceza ; Kişilere Karşı Suçlar
+? Mağdurun yokluğunda işlenen hakaretin cezalandırılması için en az kaç kişiyle ihtilat gerekir? | 3 | 1 | 2 | 5 | 7 | 125. maddede en az üç kişi aranır.
+? İşkence suçu kimin tarafından işlenebilir? | Kamu görevlisi | Yalnız hâkim | Yalnız asker | Herkes | Yalnız hekim | Özgü suçtur; kamu görevlisi olmayanlar iştirak ederse onlar da aynı şekilde sorumlu olur.
+@ aof-inkilap ; Osmanlı'da Yenileşme Hareketleri
+? Avrupa'da ilk sürekli elçilikleri açan padişah kimdir? | III. Selim | II. Mahmut | III. Ahmet | Abdülmecit | II. Abdülhamit | Lale Devri'nde ise geçici elçiler gönderilmiştir.
+? II. Abdülhamit'in Mebusan Meclisini kapatırken gösterdiği gerekçe nedir? | 93 Harbi | Balkan Savaşları | 31 Mart Olayı | Trablusgarp Savaşı | Kırım Savaşı | 1877-1878 Osmanlı-Rus Savaşı'dır.
+@ aof-inkilap ; Fikir Akımları ve İttihat Terakki
+? II. Abdülhamit'in devlet siyaseti olarak izlediği düşünce akımı hangisidir? | İslamcılık | Türkçülük | Batıcılık | Osmanlıcılık | Âdemimerkeziyetçilik | Halifelik gücüyle Müslümanları birleştirmeyi amaçladı.
+? İttihat ve Terakki'nin yönetimi bütünüyle ele geçirdiği olay hangisidir? | Babıali Baskını | 31 Mart Olayı | Vakayıhayriye | Kabakçı Mustafa İsyanı | Kuleli Vakası | 23 Ocak 1913'te gerçekleşmiştir.
+@ aof-inkilap ; Osmanlı'nın Son Dönemi
+@ kpss-tarih ; Tarih: XX. Yüzyıl Osmanlı
+? Osmanlı Devleti'nin I. Dünya Savaşı'na girmesine yol açan olay hangisidir? | Yavuz ve Midilli gemilerinin Rus limanlarını bombalaması | Avusturya veliahdının öldürülmesi | Sarıkamış Harekâtı | İzmir'in işgali | Lusitania'nın batırılması | Goeben ve Breslau, Osmanlı'ya katılınca bu adları almıştır.
+? I. Dünya Savaşı'nda İngiliz birliklerinin Türk ordusuna teslim olduğu başarı hangisidir? | Kutülamare | Sarıkamış | Kanal Harekâtı | Nablus | Gazze | Nisan 1916'da Irak Cephesi'nde yaşanmıştır.
+? Balkan Savaşları sonunda Osmanlı'nın geri aldığı kent hangisidir? | Edirne | Selanik | Manastır | Üsküp | Yanya | II. Balkan Savaşı sırasında geri alınmıştır.
+@ aof-inkilap ; Cemiyetler ve İşgaller
+? Paris Barış Konferansı'nda İzmir'in İtalya yerine verildiği devlet hangisidir? | Yunanistan | Fransa | İngiltere | Bulgaristan | Ermenistan | İngiltere, bölgede güçlü bir İtalya istememiştir.
+? Aşağıdakilerden hangisi millî varlığa düşman cemiyetlerdendir? | İngiliz Muhipleri Cemiyeti | Reddiilhak Cemiyeti | Kilikyalılar Cemiyeti | Millî Kongre Cemiyeti | İzmir Müdafaa-i Hukuk Cemiyeti | İngiliz himayesini savunmuştur.
+@ aof-inkilap ; Osmanlı'dan Cumhuriyet'e Ekonomi
+? Türk karasularında gemi işletme hakkını Türk vatandaşlarına veren düzenleme hangisidir? | Kabotaj Kanunu | Teşvikisanayi Kanunu | Medeni Kanun | Misakıiktisadi | Tevhidi Tedrisat Kanunu | 1 Temmuz 1926'da yürürlüğe girmiştir.
+? 1838 Balta Limanı Antlaşması'nın en önemli sonucu nedir? | Yerli üretimin Avrupa malları karşısında çökmesi | Osmanlı sanayisinin gelişmesi | Kapitülasyonların kaldırılması | Dış borcun bitmesi | Tarımda makineleşme | İngiliz tüccarlara düşük gümrük ayrıcalığı tanınmıştır.
+@ aof-turkdili ; Yazım Kuralları
+@ kpss-turkce ; Türkçe: Yazım Kuralları
+? Aşağıdaki birleşik sözcüklerden hangisinin yazımı yanlıştır? | farketmek | hissetmek | kaybolmak | terk etmek | arz etmek | Ses düşmesi ya da türemesi yoktur; "fark etmek" ayrı yazılır.
+? Aşağıdaki cümlelerin hangisinde "ki"nin yazımı yanlıştır? | Masada ki kalem kimin? | Sanki beni hiç görmedi. | Anladım ki geç kalmışız. | Seninki daha yeni. | Oysaki her şey hazırdı. | Sıfat yapan "-ki" bitişik yazılır: masadaki.
+? Aşağıdakilerin hangisinde sayıların yazımı doğrudur? | Toplantıya yirmi beş kişi geldi. | Toplantıya yirmibeş kişi geldi. | Yarışta 3.üncü oldu. | Herkese 2'şer elma verdi. | Yüzotuz sayfa okudu. | Birden çok sözcükten oluşan sayılar ayrı yazılır; üleştirme sayıları yazıyla gösterilir.
+@ aof-turkdili ; Noktalama
+@ kpss-turkce ; Türkçe: Noktalama İşaretleri
+? Aşağıdaki cümlelerin hangisinde virgül yanlış kullanılmıştır? | Annem ve, babam yarın gelecek. | Evet, bunu ben söyledim. | Elma, armut, ayva aldık. | Geldi, gördü, gitti. | Arkadaşlar, biraz sessiz olalım. | Bağlaçlardan önce ve sonra virgül konmaz.
+? "Hava karardı mı herkes evine çekilir" cümlesinin sonuna hangi işaret konmalıdır? | Nokta | Soru işareti | Ünlem | Üç nokta | İki nokta | "Mı" burada zaman anlamı katar, soru bildirmez.
+@ aof-turkdili ; Dil ve Türkçenin Yeri
+? Kökenlerine göre Türkçe hangi dil topluluğunda gösterilir? | Ural-Altay | Hint-Avrupa | Hami-Sami | Çin-Tibet | Bantu | Altay kolunda Moğolca ve Mançuca ile birlikte anılır.
+? Aşağıdaki dillerden hangisi yapı bakımından Türkçe gibi eklemelidir? | Macarca | Arapça | Çince | Almanca | Farsça | Arapça, Almanca, Farsça çekimli; Çince tek hecelidir.
+? Bir dilin bilinen dönemlerden önce ayrılmış, ses ve biçimce çok farklılaşmış koluna ne ad verilir? | Lehçe | Ağız | Argo | Jargon | Yazı dili | Çuvaşça ve Yakutça örnektir.
+@ aof-turkdili ; Türkçenin Tarihî Gelişimi
+? Türkçenin devlet dili olarak kullanılmasını buyuran beylik yöneticisi kimdir? | Karamanoğlu Mehmet Bey | Süleyman Şah | Aydınoğlu Umur Bey | Çaka Bey | Osman Bey | 1277 tarihli buyruğuyla tanınır.
+? Kutadgu Bilig hangi Türk devleti döneminde yazılmıştır? | Karahanlılar | Uygurlar | Gazneliler | Köktürkler | Osmanlılar | Yusuf Has Hacib 1069-1070'te tamamlamıştır.
+@ aof-turkdili ; Biçim Bilgisi
+? "Yazdır-" eyleminde "-dır" ekinin görevi nedir? | Eylemden eylem yapmak | Addan ad yapmak | Addan eylem yapmak | Kişi bildirmek | Zaman bildirmek | Ettirgenlik katan çatı ekidir.
+? Aşağıdaki sözcüklerden hangisi "eylemden ad" yapan ek almıştır? | bilgi | gözlük | evli | sulamak | kitaplar | "Bil-" eylemine "-gi" eklenmiştir.
+@ aof-turkdili ; Söz Varlığı
+? "Bilgisayar" sözcüğü söz varlığına hangi yolla kazandırılmıştır? | Türkçe kök ve eklerle türetip birleştirme | Tarama | Derleme | Ödünçleme | Ses değişimi | "Bilgi" ve "sayar" sözcüklerinden oluşturulmuştur.
+? Aşağıdakilerden hangisi atasözüdür? | Ayağını yorganına göre uzat. | Etekleri zil çalmak | Kulak misafiri olmak | Pire için yorgan yakmak | İpe un sermek | Öğüt verir, genel yargı bildirir; ötekiler deyimdir.
+@ aof-turkdili ; Türkçenin Güncel Sorunları
+? "Bu öneriyi check edip size döneceğim." cümlesindeki dil yanlışı hangisidir? | Türkçe karşılığı varken yabancı sözcük kullanma | Ses düşmesi | Eksik özne | Noktalama eksikliği | Yöresel söyleyiş | "Denetleyip" ya da "inceleyip" denebilir.
+? Aşağıdakilerden hangisi dilin gelişmesine katkı sağlamaz? | Karşılığı olan sözcüklerin yabancısını yeğlemek | Terim üretmek | Bilimsel yayınları Türkçe yapmak | Okuma alışkanlığı kazandırmak | Sözlük ve kılavuz kullanmak | Gereksiz alıntı, var olan sözcüğü unutturur.
+? "Selam, nasılsın?" yerine "slm nslsn" yazılması hangi sorunun örneğidir? | Yazımın bozulması | Terim yetersizliği | Lehçe ayrılığı | Kurum adlarının değişmesi | Çeviri yanlışı | Ünlülerin atılması yazım alışkanlığını bozar.
+@ kpss-turkce ; Türkçe: Sözcük Türleri
+? Aşağıdaki cümlelerin hangisinde "bir" sözcüğü belgisiz sıfat olarak kullanılmıştır? | Bir gün mutlaka döneceğim. | Kasadan yalnız bir elma aldı. | Yarışı bir numaralı atlet kazandı. | Bir ile iki toplanınca üç eder. | Sınıfta tek bir öğrenci kaldı. | "Herhangi bir gün" anlamındadır; ötekilerde sayı bildirir.
+? "Akşama kadar tarlada çalıştık." cümlesindeki "kadar" sözcüğünün türü nedir? | Edat | Bağlaç | Zarf | Sıfat | Zamir | Tek başına anlamı yoktur, yönelme ekli sözle zaman ilgisi kurar.
+@ kpss-turkce ; Türkçe: Sözcükte Yapı
+? "Çiçekçilik" sözcüğünde kaç yapım eki vardır? | 2 | 0 | 1 | 3 | 4 | çiçek-çi-lik: "-çi" ve "-lik" yapım ekidir.
+? "Onun yazısı güzeldi." cümlesindeki "yazısı" sözcüğüyle ilgili hangisi doğrudur? | Hem yapım hem çekim eki almıştır. | Yapıca basittir. | Birleşik sözcüktür. | Yalnız çekim eki almıştır. | Kökü ad köküdür. | yaz- (eylem), -ı yapım eki; -sı iyelik ekidir.
+@ kpss-turkce ; Türkçe: Cümlenin Ögeleri
+? "Bahçedeki yaşlı ceviz ağacı geçen kış devrildi." cümlesinin öznesi hangisidir? | Bahçedeki yaşlı ceviz ağacı | Bahçedeki | Ceviz ağacı | Yaşlı ceviz | Geçen kış | Sıfat ve ad tamlamaları bölünmez, bütünüyle özne olur.
+? Aşağıdaki cümlelerin hangisinde belirtisiz nesne vardır? | Babam her sabah gazete okur. | Gazeteyi masaya bıraktı. | Çocuklar okula gitti. | Dün seni aradım. | Akşam erken yattık. | "Ne okur?" sorusunun yanıtı "gazete"dir ve belirtme eki almamıştır.
+? "Bu haberi dün bana Ayla söyledi." cümlesinde vurgulanan öge hangisidir? | Özne | Nesne | Dolaylı tümleç | Zarf tümleci | Yüklem | Yüklemden hemen önce "Ayla" vardır, o da öznedir.
+@ kpss-turkce ; Türkçe: Cümle Türleri
+? Aşağıdaki cümlelerin hangisi ad cümlesidir? | Bu yolun sonu denizdi. | Yağmur bütün gün sürdü. | Çocuklar erkenden uyudu. | Kitabı masada unutmuş. | Yarın köye gideceğiz. | Yüklem "deniz" adıdır, ek eylem almıştır.
+? "Kapıyı çaldı, içeri girdi, bir köşeye oturdu." cümlesi yapısına göre nasıldır? | Sıralı cümle | Basit cümle | Bağlı cümle | Şartlı birleşik cümle | Girişik birleşik cümle | Üç yargı virgülle sıralanmıştır; özneleri ortaktır.
+? Aşağıdaki cümlelerin hangisi devrik cümledir? | Bir türlü dinmedi bu yağmur. | Yağmur sabaha dek yağdı. | Bahçe yemyeşil olmuş. | Bu yıl ürün bol. | Köyün yolları onarıldı. | Yüklem ("dinmedi") sonda değildir.
+@ kpss-turkce ; Türkçe: Fiilimsiler
+? Aşağıdaki cümlelerin hangisinde ad-fiil vardır? | Erken kalkmayı severim. | Çakmağı cebine koydu. | Sıcak bir ekmek aldı. | Kapının girişinde bekledi. | Dolmadan bir tabak ver. | "Kalkma-yı": eylem anlamı sürer. Çakmak, ekmek, dolma kalıcı addır.
+? "Yağmur başlayınca koşarak eve dönen çocuk ıslandı." cümlesinde kaç fiilimsi vardır? | 3 | 1 | 2 | 4 | 0 | Başlayınca, koşarak (zarf-fiil) ve dönen (sıfat-fiil).
+? Aşağıdaki sözcüklerden hangisi kalıcı ad olduğu için fiilimsi sayılmaz? | dondurma | gülme | gelen | okuyup | görünce | "Dondurma" bir yiyecek adı olmuştur.
+@ kpss-turkce ; Türkçe: Anlatım Bozukluğu
+? "Kendisine her zaman güvendim ve destekledim." cümlesindeki bozukluğun nedeni nedir? | Nesne eksikliği | Gereksiz sözcük | Özne-yüklem uyumsuzluğu | Çelişen sözler | Deyim yanlışı | "Destekledim" için "onu" nesnesi gerekir: kendisine desteklenmez.
+? "Kesinlikle yarın gelebilir." cümlesindeki bozukluğun nedeni nedir? | Anlamca çelişen sözlerin birlikte kullanılması | Tamlama yanlışı | Öge eksikliği | Ek eylem eksikliği | Gereksiz yardımcı eylem | "Kesinlikle" kesinlik, "-ebilir" olasılık bildirir.
+@ aof-inkilap ; Mudanya'dan Lozan'a
+@ kpss-tarih ; Tarih: Atatürk Dönemi Dış Politika
+? 1934'te Türkiye, Yunanistan, Yugoslavya ve Romanya arasında imzalanan antlaşma hangisidir? | Balkan Antantı | Sadabat Paktı | Montrö Sözleşmesi | Bağdat Paktı | Locarno Antlaşması | Batı sınırının güvenliği amaçlanmıştır.
+? Hatay hangi yılda Türkiye'ye katılmıştır? | 1939 | 1923 | 1926 | 1936 | 1938 | 1938'de önce bağımsız Hatay Cumhuriyeti kurulmuştur.
+@ kpss-cografya ; Coğrafya: Coğrafi Konum
+? Türkiye'nin en kısa kara sınırı hangi ülkeyledir? | Azerbaycan (Nahçıvan) | Yunanistan | Ermenistan | Gürcistan | Bulgaristan | Yaklaşık 18 kilometredir.
+? Aynı anda Iğdır'da güneşin İzmir'den önce doğmasının nedeni nedir? | Daha doğuda bulunması | Daha yüksekte bulunması | Daha kuzeyde bulunması | Denizden uzak olması | Nüfusunun az olması | Dünya batıdan doğuya döndüğü için doğudaki yer güneşi önce görür.
+@ kpss-cografya ; Coğrafya: Nüfus ve Yerleşme
+? Türkiye'den dışarıya işçi göçü ilk olarak hangi ülkeyle yapılan anlaşmayla başlamıştır? | Almanya | Fransa | Hollanda | Avusturya | Belçika | 1961 tarihlidir.
+? Aşağıdakilerden hangisi mevsimlik işçi göçü alan yerlerdendir? | Çukurova | Hakkâri | Tunceli | Bayburt | Ardahan | Pamuk ve narenciye tarımı mevsimlik işçi ister.
+@ kpss-cografya ; Coğrafya: Sanayi
+? Karabük'te demir-çelik fabrikası kurulmasında aşağıdakilerden hangisi etkili olmuştur? | Taş kömürüne yakınlık | Limana yakınlık | Pazara yakınlık | İklimin sıcaklığı | Pamuk üretimi | Zonguldak kömürü yakındır; demir Divriği'den demir yoluyla gelir.
+? Aşağıdaki kentlerden hangisi otomotiv sanayisiyle öne çıkar? | Bursa | Rize | Batman | Afyonkarahisar | Kars | Kocaeli ve Sakarya da bu alanda gelişmiştir.
+@ kpss-cografya ; Coğrafya: Ulaşım, Ticaret, Turizm
+? Trabzon'u Gümüşhane'ye bağlayan geçit hangisidir? | Zigana | Gülek | Sertavul | Belen | Çubuk | Kuzey Anadolu Dağları'nı aşar.
+? Türkiye'nin dış alımında en büyük paya sahip ürün gruplarından biri hangisidir? | Enerji kaynakları | Fındık | Hazır giyim | Kuru üzüm | Mermer | Petrol ve doğal gazın büyük bölümü dışarıdan alınır.
+@ kpss-cografya ; Coğrafya: Bölgesel Coğrafya
+? GAP hangi bölgede uygulanmaktadır? | Güneydoğu Anadolu | Doğu Anadolu | İç Anadolu | Akdeniz | Karadeniz | Fırat ve Dicle havzalarında sulama ve enerji amaçlanır.
+? Aşağıdaki afetlerden hangisi son yıllarda Konya Ovası'nda yaygınlaşmıştır? | Obruk oluşumu | Heyelan | Çığ | Tsunami | Volkanik patlama | Yer altı suyunun aşırı çekilmesi karstik boşlukların çökmesine yol açar.

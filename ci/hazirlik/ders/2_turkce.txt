@@ -1,0 +1,414 @@
+@ ales-sozel,kpss-turkce ; Türkçe: Sözcükte Anlam
+## Anlam katmanları
+Gerçek anlam, sözcüğün akla ilk gelen anlamıdır: "Kapı ağır." Yan anlam ona bağlı yeni anlamdır: "masanın gözü". Mecaz anlam gerçek anlamdan bütünüyle uzaklaşır: "Bana soğuk davrandı." Terim, bir alana özgü sözcüktür: "üçgen, hücre, ekvator".
+## Söz sanatlarına yakın kullanımlar
+Ad aktarmasında benzetme yoktur, ilgi vardır: "Bütün köy ayağa kalktı" sözünde köy, köylüdür. Deyim aktarmasında benzerlik vardır: "Rüzgâr fısıldıyordu."
+## Sözcükler arası ilişki
+- Eş anlam: yanıt, cevap.
+- Yakın anlam: göndermek, yollamak. Her cümlede birbirinin yerini tutmaz.
+- Karşıt anlam: "gelmek" sözünün karşıtı "gitmek"tir; "gelmemek" yalnız olumsuzudur.
+- Eş seslilik: yüz (sayı), yüz (surat).
+- Nitel sözcük ölçülemez, nicel ölçülebilir: "ince kumaş" nicel, "ince davranış" niteldir.
+## Deyim ve atasözü
+Deyim durum bildirir, atasözü öğüt verir. Deyimin sözcükleri değiştirilemez.
+## Soru çözerken
+Sözcüğe sözlükteki anlamını değil, cümledeki görevini sor. Yerine seçenekleri koy; cümlenin anlamı bozulmuyorsa yanıt odur.
+? "Bu yazarın son kitabı, okurda buruk bir tat bırakıyor." cümlesindeki "buruk" sözcüğünün kullanımı aşağıdakilerden hangisinde vardır? | Bayram sabahı içinde buruk bir sevinç vardı. | Ayva ağzımda buruk bir tat bıraktı. | Çay fazla demlenince buruk olmuş. | Bu zeytin henüz buruk, biraz beklesin. | Olgunlaşmamış hurma buruk olur. | Cümlede sözcük mecaz anlamda, "hüzünlü" anlamındadır. Öteki seçeneklerde tat bildirir.
+? Aşağıdaki cümlelerin hangisinde ad aktarması vardır? | Tribünler uzun süre takımı alkışladı. | Çocuk çiçekleri tek tek suladı. | Yolun iki yanı kavaklarla doluydu. | Akşama doğru yağmur dindi. | Toprak suyu hızla emdi. | "Tribünler" sözüyle tribündeki seyirciler anlatılmıştır; benzetme yoktur, yer-insan ilgisi vardır.
+
+@ ales-sozel,kpss-turkce ; Türkçe: Cümlede Anlam
+## Cümleler arası ilişki
+- Neden-sonuç: "Yağmur yağmadığı için ürün zayıf kaldı." Eylem gerçekleşmiştir.
+- Amaç-sonuç: "Erken bitirmek için hızlı çalıştı." Yerine "amacıyla" konabilir.
+- Koşul: "Sulama yaparsan verim artar."
+- Karşılaştırma: "Bu yıl geçen yıldan daha kurak."
+## Öznel ve nesnel
+Nesnel yargı kanıtlanabilir: "Roman 320 sayfadır." Öznel yargı kişiye göre değişir: "Roman sürükleyicidir."
+## Üslup ve içerik
+Üslup, nasıl anlatıldığıdır: "Kısa, yalın cümleler kuruyor." İçerik, ne anlatıldığıdır: "Köyden kente göçü işliyor."
+## Kesinlik
+"Olabilir, sanırım, belki" olasılık; "kesinlikle, her zaman" kesinlik bildirir. "Bile, dahi, sadece, artık" sözcükleri örtülü anlam taşır. "Artık sigara içmiyor" cümlesinden eskiden içtiği çıkar.
+## Yakın anlamlı cümle
+İki cümleyi aynı düşünceye indirge. Birindeki yargının kapsamı daralıyor ya da genişliyorsa yakın anlamlı değildir.
+## Kesin çıkarılacak yargı
+Yalnız cümlede yazana bak. Mantıklı görünen ama yazmayan bilgi yanıt olamaz.
+? "Kardeşim de bu yıl sınava girecek." cümlesinden kesin olarak çıkarılabilecek yargı aşağıdakilerden hangisidir? | Kardeşi dışında da sınava girecek biri vardır. | Kardeşi sınava ilk kez girecektir. | Kardeşi sınava iyi hazırlanmıştır. | Konuşan kişi sınavı daha önce kazanmıştır. | Sınav bu yıl son kez yapılacaktır. | "De" bağlacı, başka birinin de aynı işi yapacağını bildirir. Öteki bilgiler cümlede yoktur.
+? "Verim artsın diye tarlayı üç yıldır dinlendiriyor." cümlesindeki anlam ilişkisi hangisidir? | Amaç-sonuç | Neden-sonuç | Koşul-sonuç | Karşılaştırma | Olasılık | "Verimi artırmak amacıyla" denebilir; amaç gerçekleşmiş bir neden değildir.
+
+@ ales-sozel ; Türkçe: Cümle Tamamlama
+## Ne istenir?
+Boş bırakılan yere anlamca ve bağlaç bakımından uyan söz ya da cümle bulunur. Yanıt cümlenin içinde gizlidir; önce ilişkinin türünü bul.
+## Bağlaç ipuçları
+- "Ama, ancak, oysa, buna karşın": düşünce yön değiştirir.
+- "Üstelik, ayrıca, hatta": aynı yönde eklenir.
+- "Çünkü, zira": neden gelir.
+- "Bu nedenle, dolayısıyla": sonuç gelir.
+- "Yani, başka bir deyişle": aynı düşünce yeniden söylenir.
+- "Örneğin": genelden özele inilir.
+## Çift boşluk
+Önce kolay boşluğu çöz, uymayan seçenekleri ele. Sonra kalanlarda ikinci boşluğa bak. Böylece beş seçenek genellikle ikiye iner.
+## Olumlu-olumsuz uyumu
+"Yalnızca ... değil, aynı zamanda ..." kalıbı ikinci bir özellik ister. "Ne ... ne ..." kalıbında yüklem olumlu olur ama anlam olumsuzdur.
+## Yöntem
+Seçeneklere bakmadan önce boşluğu kendi sözünle doldur. Sonra ona en yakın seçeneği ara. Yerleştirince cümleyi baştan sona bir kez oku.
+? "Bölgede yağış azaldı; ---- çiftçiler suyu daha az tüketen ürünlere yöneldi." cümlesindeki boşluğa hangisi getirilmelidir? | bu nedenle | oysa | buna karşın | örneğin | ne var ki | İkinci cümle birincinin sonucudur; sonuç bildiren bağlaç gerekir.
+? "Eleştirmen, yapıtı yalnızca övmekle kalmaz, ----." cümlesi aşağıdakilerin hangisiyle tamamlanmalıdır? | eksiklerini de gösterir | yapıtı hiç okumaz | yalnızca onu beğenir | övgüyü yeterli bulur | yazarı tanımaz | "Yalnızca ... kalmaz" kalıbı, övgünün yanına ikinci bir iş eklenmesini ister.
+
+@ ales-sozel ; Türkçe: Anlatım Akışı ve Cümle Sıralama
+## Giriş cümlesini bul
+Paragrafın ilk cümlesinde "bu, o, böylece, ancak, çünkü, ayrıca" gibi önceki cümleye bağlanan sözler olmaz. Konuyu ilk kez tanıtan, genel cümle öne gelir.
+## Bağ kur
+- Zamir ve işaret sözü, adını önceki cümlede arar.
+- "Bu yöntem" diyen cümle, yöntemi tanıtan cümleden sonra gelir.
+- Zaman sırası varsa ona uy: önce, sonra, sonunda.
+- Genel yargı önce, örnek sonra gelir.
+## Akışı bozan cümle
+Her cümlenin konusunu iki sözcükle not et. Aynı sözcük geçse bile bakış açısı değişen cümle akışı bozar. Çıkarınca iki yanındaki cümleler doğal bağlanıyorsa doğru bulmuşsundur.
+## İkiye bölme
+Paragraf, konunun ya da bakışın değiştiği cümleden bölünür. İkinci parçanın ilk cümlesi de giriş cümlesi özelliği taşımalıdır.
+## Yer değiştirme
+İki cümlenin yeri değişecekse önce kesin sırası belli olanları sabitle, kalanları dene. Bitince bağlaçları kontrol et.
+? Aşağıdaki cümlelerden hangisi bir paragrafın ilk cümlesi olmaya en uygundur? | Zeytin, Akdeniz ikliminin en tanınmış ağaçlarından biridir. | Bu yüzden budama her yıl düzenli yapılmalıdır. | Oysa aynı ağaç soğuğa karşı dayanıksızdır. | Onun meyvesinden yağ da elde edilir. | Böylece verim iki yılda bir düşer. | Öteki cümlelerde önceki cümleye bağlanan sözler vardır: bu yüzden, oysa, onun, böylece.
+? (I) Arılar bitkilerin tozlaşmasını sağlar. (II) Tozlaşma olmadan birçok meyve oluşmaz. (III) Balın besin değeri yüksektir. (IV) Bu yüzden arı sayısındaki azalma tarımı doğrudan etkiler. (V) Üreticiler arıları korumak için ilaçlama saatlerini değiştiriyor.\nBu parçada düşüncenin akışını bozan cümle hangisidir? | III | I | II | IV | V | Parça arıların tozlaşmadaki rolünü anlatır; III. cümle balın besin değerine geçmiştir. !sira
+
+@ ales-sozel ; Türkçe: Paragrafta Ana Düşünce
+@ kpss-turkce ; Türkçe: Paragraf
+## Ana düşünce nedir?
+Yazarın paragrafı yazma nedenidir; bütün cümlelerin desteklediği yargıdır. Konu "ne anlatılıyor", ana düşünce "ne denmek isteniyor" sorusunun yanıtıdır.
+## Nerede bulunur?
+Çoğunlukla son cümlede, bazen ilk cümlededir. "Kısacası, asıl önemli olan, demek ki, ama bence" sözlerinden sonrasına dikkat et. Yazılı değilse cümlelerin ortak noktasından çıkarılır.
+## Yanlış seçenekler
+- Çok dar: yalnız bir cümleyi anlatır.
+- Çok geniş: parçada olmayan bir genelleme yapar.
+- Doğru ama ilgisiz: gerçek hayatta doğrudur, parçada geçmez.
+## Yardımcı düşünce soruları
+"Değinilmemiştir" denince seçenekleri tek tek parçada ara ve üstünü çiz. Kalan yanıttır. Parçadaki söz seçenekte başka sözcükle anlatılır.
+## Soru köküyle başla
+Önce kökü oku, sonra parçayı. Olumsuz kökteki "değildir, çıkarılamaz" sözünü zihninde vurgula.
+## Süre
+Kısa parçaya bir dakika ayır. İki seçenek arasında kalırsan parçadan kanıt gösterebildiğini seç.
+## Anlatım biçimleri
+Açıklama bilgi verir. Tartışma bir görüşü çürütür. Öyküleme olayı zaman içinde anlatır. Betimleme gözde canlandırır. Tanımlama, örnekleme, karşılaştırma, tanık gösterme ve sayısal veri düşünceyi geliştirme yollarıdır.
+? "İyi bir öğretmen, bilgiyi olduğu gibi aktarmaz. Öğrencinin merakını uyandırır, soru sormasına alan açar. Bilgi zamanla unutulur; ama sorgulama alışkanlığı insanla kalır."\nBu parçada asıl anlatılmak istenen aşağıdakilerden hangisidir? | Öğretimde kalıcı olan, sorgulama alışkanlığı kazandırmaktır. | Öğretmenler çok bilgili olmalıdır. | Öğrenciler bilgileri çabuk unutur. | Okullarda ders saatleri yetersizdir. | Her öğrenci aynı hızda öğrenir. | Bütün cümleler sorgulamanın değerini destekler. "Çabuk unutur" yalnız bir yardımcı ayrıntıdır.
+? "Göl kıyısındaki sazlar rüzgârla eğiliyor, suyun üstünde gümüş rengi bir ışık titriyordu. Uzaktaki dağların doruklarında hâlâ kar vardı."\nBu parçada ağır basan anlatım biçimi hangisidir? | Betimleme | Tartışma | Açıklama | Tanımlama | Karşılaştırma | Görünüş, okurun gözünde canlandırılacak biçimde anlatılmıştır.
+
+@ ales-sozel ; Türkçe: Paragrafta Yardımcı Düşünce
+## Yardımcı düşünce
+Ana düşünceyi açan, kanıtlayan ayrıntılardır. Sorular "değinilmiştir", "çıkarılamaz", "söylenemez" diye gelir.
+## Tarama yöntemi
+Seçenekteki anahtar sözcüğü al, parçada karşılığını ara. ÖSYM aynı sözcüğü kullanmaz; "az yağış" yerine "kuraklık" der. Bulduğun her seçeneğin yanına cümle numarasını yaz.
+## Sık tuzaklar
+- "Her, hiç, yalnız, en" gibi kesinlik sözleri eklenmiş seçenek.
+- Neden ile sonucun yeri değiştirilmiş seçenek.
+- Parçadaki kişinin görüşü yerine yazarın görüşü gibi verilen seçenek.
+## Paragrafta soru sorma
+"Bu parça hangi soruya karşılık söylenmiştir?" sorusunda yanıtın bütün parçayı kapsaması gerekir. Yalnız ilk cümleyi karşılayan soru yanlıştır.
+## Kişilik ve tutum
+"Bu sözleri söyleyen kişi nasıl biridir?" sorusunda kanıtı davranıştan çıkar. Uzun yıllar aynı konuda çalışan biri sabırlıdır; başkasının görüşünü soran biri iş birliğine açıktır.
+? "Kasabada her perşembe kurulan pazar, yalnız alışverişin değil, haberleşmenin de yeridir. Çevre köylerden gelenler burada tanışır, iş bulur, düğün gününü burada duyurur."\nBu parçada pazarla ilgili aşağıdakilerin hangisine değinilmemiştir? | Ürünlerin fiyatlarına | Kurulduğu güne | Toplumsal işlevine | Gelenlerin nereden geldiğine | İletişim sağladığına | Fiyattan hiç söz edilmemiştir; ötekilerin parçada karşılığı vardır.
+
+@ ales-sozel ; Türkçe: Uzun Paragraf Soruları
+## Yapısı
+Bir metne üç ya da daha çok soru bağlanır. Metin uzundur ama sorular belli cümlelere bakar; bir kez iyi okumak kazandırır.
+## Üç adım
+- Önce soru köklerini hızla oku: ana düşünce mi, sözün anlamı mı, çıkarım mı?
+- Metni okurken her paragrafın yanına üç sözcüklük not düş.
+- Sonra soruya dön, ilgili yeri bul ve yalnız orayı yeniden oku.
+## Sözün anlamı sorulursa
+Altı çizili sözün önceki ve sonraki cümlesine bak. Yazar anlamı genellikle orada açar.
+## Çıkarım sorusu
+Metinde açık yazmaz ama yazılandan zorunlu olarak çıkar. "Olabilir" düzeyindeki yorum yanıt değildir.
+## Sırayla çözme
+Ayrıntı sorularını önce, ana düşünce sorusunu en son çöz; o zamana kadar metni iyice tanımış olursun.
+## Zaman
+Üç soruluk metne toplam dört-beş dakika ayır. Takıldığın soruda işaret bırak, metindeki öbür sorulara geç.
+? Uzun bir metne bağlı sorularda, metnin tamamını kapsayan ana düşünce sorusunu en sona bırakmanın yararı aşağıdakilerden hangisidir? | Ayrıntı soruları çözülürken metnin bütünü daha iyi kavranır. | Ana düşünce sorusu puan getirmez. | Ana düşünce hep ilk cümlededir. | Ayrıntı soruları metne bakmadan çözülür. | Metni okumaya gerek kalmaz. | Ayrıntılar için metne her dönüş, bütünü anlamayı güçlendirir.
+
+@ ales-sozel,kpss-turkce ; Türkçe: Sözel Mantık
+## Ne sorulur?
+Kişiler, günler, renkler ve sıralar verilir; koşullara göre kimin nerede olduğu bulunur. Türkçe bilgisi değil, düzenli çalışma ister.
+## Tablo kur
+Değişmeyen unsuru üste yaz: günler, sıra numaraları, katlar. Altına kişileri yerleştir.
+## Koşulları sırala
+- Önce kesin bilgi: "Can üçüncü sıradadır."
+- Sonra bağlı bilgi: "Ece, Can'ın hemen arkasındadır."
+- En son olumsuz bilgi: "Efe birinci değildir."
+Koşullar yetmiyorsa iki olasılığı ayrı ayrı çiz.
+## Dili dikkatli oku
+"Hemen önce" bitişik demektir, "önce" ise arada başkası olabilir. "En az" ve "en çok" sınır bildirir.
+> Beş kişi sırada. Ali, Banu'nun hemen önünde; Cem en sonda; Derya, Ali'nin önünde ama birinci değil. O hâlde ilk sırada kalan Ece vardır: Ece, Derya, Ali, Banu, Cem.
+## "Kesinlikle doğru" ve "doğru olabilir"
+Kesinlikle doğru olan, bütün olasılıklarda geçerlidir. Doğru olabilir ise tek bir olasılık yeter. Yanlışlamak için tek karşı örnek bulman yeterlidir.
+## Sorular bağımsızdır
+Bir sorudaki ek koşul ("Ali birinciyse") ötekinde geçerli değildir. Ana tabloyu bozma, yanına kopyala.
+? Dört kitap üst üste duruyor. Roman, şiirin hemen üstünde; sözlük en altta; öykü en üstte değil.\nBuna göre en üstteki kitap hangisidir? | Roman | Şiir | Sözlük | Öykü | Kesin olarak bilinemez | Sözlük altta. Öykü en üstte değil; roman-şiir bitişik ve roman üstte. Üstten alta roman, şiir, öykü, sözlük olur.
+
+@ kpss-turkce ; Türkçe: Ses Bilgisi
+@ aof-turkdili ; Ses Bilgisi
+## Ünlüler
+Sekiz ünlü vardır. Kalınlar a, ı, o, u; inceler e, i, ö, ü. Düzler a, e, ı, i; yuvarlaklar o, ö, u, ü. Genişler a, e, o, ö; darlar ı, i, u, ü.
+## Uyumlar
+Büyük ünlü uyumu: kalından sonra kalın, inceden sonra ince gelir. "Kitap, kardeş, anne, elma" uymaz. "-yor, -ken, -leyin, -ki, -mtırak, -gil" ekleri uyumu bozar.
+Küçük ünlü uyumu: düzden sonra düz gelir; yuvarlaktan sonra ya dar yuvarlak ya düz geniş gelir.
+## Ünsüz olayları
+- Benzeşme (sertleşme): "Fıstıkçı Şahap" ünsüzleriyle biten sözcüğe gelen c, d, g; ç, t, k olur: sınıfta, ağaçta, sütçü.
+- Yumuşama: p, ç, t, k iki ünlü arasında b, c, d, g ya da ğ olur: kitabı, ağacı, rengi.
+- Düşme: küçük-cük, küçücük; yüksek-l-mek, yükselmek.
+- Türeme: hissetmek, affı.
+- n-b çatışması: saklambaç, çarşamba.
+## Ünlü olayları
+- Düşme: akıl-ı, aklı; burun-u, burnu; kayıp olmak, kaybolmak.
+- Daralma: "-yor" ekinden önce a ve e daralır: bekle-yor, bekliyor. "De-" ve "ye-" eylemleri de daralır: diyen, yiyen.
+- Türeme: azıcık, daracık.
+## Kaynaştırma
+y, ş, s, n: kapı-y-ı, altı-ş-ar, araba-s-ı, kapısı-n-ı.
+## Ulama
+Ünsüzle biten sözcükten sonra ünlüyle başlayan gelirse bağlanır. Arada noktalama varsa ulama olmaz.
+
+@ kpss-turkce ; Türkçe: Yazım Kuralları
+@ aof-turkdili ; Yazım Kuralları
+## "De" ve "ki"
+Bağlaç olan "de" ayrı yazılır, cümleden çıkarınca anlam daralır ama bozulmaz: "Sen de gel." Bulunma eki bitişiktir, çıkarınca cümle bozulur: "Evde kaldı."
+Bağlaç olan "ki" ayrıdır: "Baktım ki gitmiş." Kalıplaşanlar bitişiktir: belki, çünkü, hâlbuki, mademki, meğerki, oysaki, sanki.
+"Mı" soru eki her zaman ayrı yazılır, sonraki ekler ona bitişir: "Gelir misin?"
+## Birleşik sözcükler
+- Anlam kaybı ya da ses olayı varsa bitişik: hanımeli, kaynana, hissetmek, kaybolmak.
+- "Etmek, olmak" ile ses olayı yoksa ayrı: terk etmek, fark etmek.
+- Şey sözcüğü hep ayrıdır: her şey, bir şey.
+- Bitişik: birçok, hiçbir, birkaç, biraz, herhangi, birtakım, pek çok ise ayrıdır.
+## Büyük harf
+- Özel adlar ve onlara bağlı unvanlar: Mehmet Bey, Doktor Aylin.
+- Belirli tarihlerde ay ve gün: 29 Mayıs 1453 Salı. Belirsizse küçük: "her mayıs".
+- Yer adlarında ikinci sözcük: Van Gölü, Konya Ovası. "Güneydoğu Anadolu" büyük, "Anadolu'nun doğusu" küçüktür.
+- Dünya, güneş, ay yalnız gök bilimi terimi olarak büyük yazılır.
+## Sayılar
+Sayılar ayrı yazılır: yirmi beş. Çek ve senette bitişik yazılır. Üleştirme yazıyla olur: ikişer. Sıra sayısı: 5'inci ya da 5.
+## Kısaltma
+Büyük harfli kısaltmada ek okunuşa göre gelir: TDK'nin, TBMM'ye.
+
+@ kpss-turkce ; Türkçe: Noktalama İşaretleri
+@ aof-turkdili ; Noktalama
+## Nokta ve virgül
+Nokta cümle sonuna, kısaltmalara (Prof., vb.), sıra sayılarına, saat ve tarihlere konur: 18.30, 23.04.1920.
+Virgül eş görevli sözleri, sıralı cümleleri, uzun cümlede özneyi ayırır; seslenişten sonra gelir. "Ve, veya, ya da" bağlaçlarının önüne ve arkasına virgül konmaz. Tekrarlı bağlaçlarda (hem hem, ne ne) da konmaz.
+## Noktalı virgül
+Virgülle ayrılmış türleri ve ögeleri arasında virgül bulunan sıralı cümleleri ayırır: "Erkeklere Kaan, Ali; kızlara Ece, Su adı verilir."
+## İki nokta
+Kendisinden sonra örnek ya da açıklama verilecek cümlenin sonuna konur. Konuşma çizgisinden önce de gelir.
+## Üç nokta
+Tamamlanmamış cümleye, söylenmek istenmeyen söze, alıntıda atlanan yere konur.
+## Kesme
+Özel adlara gelen çekim eklerini ayırır: Konya'da, Atatürk'ün. Yapım eki ve çokluk eki ayrılmaz: Konyalı, Türkler, Türkçe. Kurum adlarında kullanılmaz: Türk Dil Kurumuna.
+## Tırnak, ayraç, çizgi
+Tırnak alıntıyı ve vurgulanan sözü gösterir. Ayraç ek açıklamaya konur. Kısa çizgi ara sözde ve satır sonunda, uzun çizgi konuşmada kullanılır.
+## Soru ve ünlem
+"Mi" eki zaman bildiriyorsa soru işareti konmaz: "Bahar geldi mi her yer yeşerir."
+
+@ kpss-turkce ; Türkçe: Sözcük Türleri
+## Ad ve sıfat
+Ad, varlığı karşılar. Sıfat adın önüne gelir, onu niteler ya da belirtir: "sarı yaprak", "üç ağaç", "bu köy". Sıfat ad olmadan kalırsa adlaşır: "Yaşlılar oturdu."
+## Zamir
+Adın yerini tutar: ben, bu, kimse, herkes, hepsi. "Bu ev" sözünde bu sıfat, "Bunu aldım" sözünde zamirdir. Sonra ad gelip gelmediğine bak.
+## Zarf
+Eylemi, sıfatı ya da başka zarfı etkiler: "Hızlı koştu", "çok güzel", "dün geldi". Eyleme nasıl, ne zaman, ne kadar, nereye diye sor.
+## Edat, bağlaç, ünlem
+Edat tek başına anlam taşımaz, ilgi kurar: gibi, kadar, için, ile, göre. Çıkarılırsa anlam bozulur.
+Bağlaç eş görevli sözleri ya da cümleleri bağlar: ve, ama, de, ki, çünkü. "İle" yerine "ve" konabiliyorsa bağlaç, konamıyorsa edattır.
+Ünlem duygu bildirir: ey, eyvah.
+## Eylem ve ek eylem
+Eylem iş, oluş, durum bildirir; -mek alabilir. Ek eylem ad soylu sözü yüklem yapar: "Hava soğuktu."
+Kip eki haber (geçmiş, şimdiki, geniş, gelecek) ya da dilek (gereklilik, şart, istek, emir) bildirir.
+? "Güzel" sözcüğü aşağıdaki cümlelerin hangisinde zarf olarak kullanılmıştır? | Bugün çok güzel konuştun. | Güzel bir bahçeleri vardı. | Güzeli herkes sever. | Köyün güzel evleri yıkıldı. | En güzel yolu biz bulduk. | Eylemin nasıl yapıldığını bildirir: nasıl konuştun? Güzel.
+? Aşağıdaki cümlelerin hangisinde "ile" bağlaç görevindedir? | Ablam ile annem pazara gitti. | Köye otobüs ile döndük. | Ekmeği bıçak ile kesti. | Bizi sevgi ile karşıladı. | Mektubu kalem ile yazdı. | Yerine "ve" konabilir: ablam ve annem. Ötekilerde araç ya da durum ilgisi kuran edattır.
+? "O, bu işi hepsinden iyi bilir." cümlesinde kaç zamir vardır? | 2 | 0 | 1 | 3 | 4 | "O" ve "hepsinden" zamirdir. "Bu", "iş" adını belirttiği için sıfattır.
+
+@ kpss-turkce ; Türkçe: Sözcükte Yapı
+## Kök ve ek
+Kök, sözcüğün anlamlı en küçük parçasıdır. Ad kökü ve eylem kökü vardır. Bazı kökler ikisi birden olabilir: boya, güven, eski.
+## Yapım eki
+Yeni sözcük türetir: göz-lük, yaz-ı, su-la, bil-gi. Yapım eki alan sözcüğe gövde, türemiş sözcük denir.
+## Çekim eki
+Anlamı değiştirmez, sözcüğü cümleye bağlar.
+- Adlarda: çokluk (-ler), hâl (-i, -e, -de, -den), iyelik (-im, -in, -i), ilgi (-in).
+- Eylemlerde: kip ve kişi ekleri.
+Yapım eki çekim ekinden önce gelir: göz-lük-çü-ler-e.
+## Yapı bakımından
+- Basit: yapım eki almamış. "Evlerimizden" basittir, çünkü bütün ekleri çekimdir.
+- Türemiş: en az bir yapım eki almış.
+- Birleşik: iki sözcükten oluşmuş: buzdolabı, hanımeli, gidebilmek.
+## Karışan ekler
+"-i" üç görevde görülür: "Evi gördüm" belirtme hâli, "Onun evi" iyelik, "yazı" yapım eki.
+"-ler" çokluktur; ama "Aliler geldi" sözünde aile anlamı katar.
+## Çözüm yolu
+Sözcüğü köke kadar soy, ekleri sırayla yaz. Kök ile sözcük arasında anlam bağı olmalıdır; "balık" sözcüğünün kökü "bal" değildir.
+? Aşağıdaki sözcüklerin hangisi yapıca basittir? | kitaplarımızdan | gözlükçü | sulak | yazıt | bilgisiz | "Kitap" yalnız çekim eki almıştır: çokluk, iyelik, ayrılma. Ötekiler yapım eki almıştır.
+? "Bağlantı, sevgi, yolcu, uçak, denizde" sözcüklerinden hangisi yapım eki almamıştır? | denizde | bağlantı | sevgi | yolcu | uçak | "-de" bulunma hâli ekidir, çekim ekidir.
+? Aşağıdaki sözcüklerin hangisi birleşik sözcüktür? | gökyüzü | gökler | göksel | gözlem | gözcü | "Gök" ve "yüz" sözcüklerinden oluşmuştur.
+
+@ kpss-turkce ; Türkçe: Cümlenin Ögeleri
+## Yüklem ve özne
+Önce yüklemi bul: iş, oluş ya da yargı bildiren söz. Devrik cümlede sonda olmayabilir. Sonra "Kim? Ne?" diye sor, özneyi bul.
+Gerçek özne işi yapan, sözde özne edilgen eylemde işten etkilenendir: "Tarla sürüldü." Yazılmamışsa gizli öznedir: "(Ben) Geldim."
+## Nesne
+Yükleme "neyi, kimi" diye sorarsan belirtili, "ne" diye sorarsan belirtisiz nesne bulunur. "Kitabı okudu" belirtili, "Kitap okudu" belirtisizdir. Nesne alan eylem geçişlidir.
+## Dolaylı tümleç
+Yönelme, bulunma, ayrılma ekiyle yer bildirir: nereye, nerede, nereden, kime, kimden.
+## Zarf tümleci
+Nasıl, ne zaman, ne kadar, niçin sorularına yanıt verir: "Akşama doğru yavaşça yürüdü." "Aşağı indi" zarf tümlecidir, "Aşağıya indi" dolaylı tümleçtir.
+## Bölünmeyen öbekler
+Ad tamlaması, sıfat tamlaması, deyim, eylemsi öbeği tek ögedir. "Bahçedeki yaşlı ağacın dalları" bütünüyle öznedir.
+## Vurgu
+Kurallı cümlede vurgulanan öge, yüklemden hemen öncekidir. Soru cümlesinde soru sözcüğü vurgulanır.
+? "Dün akşam köyün girişinde eski arkadaşımı gördüm." cümlesinin öge sıralanışı hangisidir? | Zarf tümleci - dolaylı tümleç - nesne - yüklem | Özne - dolaylı tümleç - nesne - yüklem | Zarf tümleci - nesne - dolaylı tümleç - yüklem | Dolaylı tümleç - özne - yüklem | Özne - zarf tümleci - nesne - yüklem | Dün akşam (ne zaman), köyün girişinde (nerede), eski arkadaşımı (kimi), gördüm. Özne gizlidir: ben.
+? Aşağıdaki cümlelerin hangisinde sözde özne vardır? | Yollar sabaha kadar temizlendi. | Çocuklar bahçede oynadı. | Rüzgâr dalları kırdı. | Annem erken uyandı. | Köylüler ürünü topladı. | Eylem edilgendir; yolları temizleyen belli değildir, "yollar" işten etkilenendir.
+
+@ kpss-turkce ; Türkçe: Cümle Türleri
+## Yüklemin türüne göre
+Yüklemi eylemse eylem cümlesi: "Yağmur başladı." Ad soyluysa ad cümlesi: "Hava bulutluydu." Eylemsi yüklem olursa yine ad cümlesidir: "Amacım kazanmaktı."
+## Yüklemin yerine göre
+Yüklem sondaysa kurallı, değilse devrik. Yüklem hiç yoksa eksiltili cümledir: "Karşıda uzun bir yol..."
+## Anlamına göre
+Olumlu, olumsuz, soru, ünlem. Biçimce olumsuz, anlamca olumlu olabilir: "Seni sevmez miyim?" severim demektir. "Ne aradı ne sordu" biçimce olumlu, anlamca olumsuzdur.
+## Yapısına göre
+- Basit: tek yargı, eylemsi yok.
+- Birleşik: bir ana cümle ve yan cümle: eylemsiyle (girişik), "-se" ile (şartlı), "ki" ile ya da iç içe.
+- Sıralı: virgül ya da noktalı virgülle bağlanan yargılar: "Geldi, oturdu, sustu." Ortak ögesi varsa bağımlı, yoksa bağımsız sıralıdır.
+- Bağlı: bağlaçla bağlanan yargılar: "Çalıştı ama yetişemedi."
+## Kontrol
+Kaç yüklem var, say. Tek yüklem ve eylemsi yoksa basittir. Eylemsi varsa girişik birleşiktir.
+? "Kapıyı açan çocuk bize gülümsedi." cümlesi yapısına göre nasıl bir cümledir? | Girişik birleşik cümle | Basit cümle | Sıralı cümle | Bağlı cümle | Şartlı birleşik cümle | "Açan" sıfat-fiildir ve yan cümle kurar; yüklem tektir.
+? Aşağıdaki cümlelerin hangisi biçimce olumlu, anlamca olumsuzdur? | Ne telefon etti ne mektup yazdı. | Bu işi o da biliyordu. | Yarın gelmeyecek. | Onu tanımaz olur muyum? | Hava bugün açıktı. | "Ne ... ne" bağlacı, olumlu yüklemi anlamca olumsuz yapar.
+
+@ kpss-turkce ; Türkçe: Fiilimsiler
+## Tanım
+Fiilimsi (eylemsi), eylemden türeyip cümlede ad, sıfat ya da zarf olan sözcüktür. Kip ve kişi eki almaz, yan cümle kurar, olumsuzu yapılabilir.
+## Ad-fiil: -ma, -ış, -mak
+"Okumak güzeldir. Yürüyüşünü sevdim. Gelmeni istiyorum." Kalıcı ad olmuşlar fiilimsi değildir: dondurma, çakmak, ekmek, dolma, giriş (kapı).
+Olumsuzluk eki "-ma" ile karıştırma: "Gelme!" emirdir, "Gelmen gerek" ad-fiildir.
+## Sıfat-fiil: -an, -ası, -mez, -ar, -dik, -ecek, -miş
+"Gülen çocuk, öpülesi el, çıkmaz sokak, koşar adım, tanıdık yüz, gelecek yıl, solmuş çiçek." Sonrasında ad vardır ya da ad düşmüştür: "Gelenler oturdu."
+Aynı ek yüklemdeyse kip ekidir: "Çiçek solmuş" yüklemdir.
+## Zarf-fiil
+-ınca, -ken, -ıp, -arak, -madan, -dıkça, -alı, -r -maz, -a -a, -dığında, -casına: "Gelince ara. Gülerek anlattı. Gider gitmez yattı."
+## Soruda
+Fiilimsi sayısı sorulursa her cümlede yüklemi ayır, kalan eylem kökenli sözcüklere bak. Kalıcı adları ele.
+? Aşağıdaki cümlelerin hangisinde zarf-fiil vardır? | Yağmur dinince tarlaya çıktık. | Koşan atları izledik. | Okumak insanı geliştirir. | Yıkık duvarı onardılar. | Beklenen haber geldi. | "Dinince" sözcüğündeki "-ince" zarf-fiil ekidir, zaman bildirir.
+? Aşağıdakilerden hangisi "Gelecek hafta köye gidecek, bekleyen işleri bitireceğiz." cümlesinde sıfat-fiil değildir? | gidecek | gelecek | bekleyen | Hepsi sıfat-fiildir. | Hiçbiri sıfat-fiil değildir. | "Gidecek" burada yüklemdir; ek eylem ortak kullanılmıştır (gideceğiz). "Gelecek hafta" ve "bekleyen işler" sıfat-fiillidir. !sira
+
+@ kpss-turkce ; Türkçe: Anlatım Bozukluğu
+## Anlama dayalı bozukluklar
+- Gereksiz sözcük: "Yaklaşık üç dört kişi", "geri iade etmek".
+- Çelişen sözler: "Kesinlikle gelebilir", "tam bir saate yakın".
+- Yanlış anlamda kullanma: "Bu olay onun ölümünü sağladı"; doğrusu "neden oldu". "Sağlamak" olumlu, "yol açmak" olumsuz sonuç içindir.
+- Yanlış yerde kullanma: "Yeni eve gelmiştim ki" ile "Eve yeni gelmiştim ki" farklıdır.
+- Deyim yanlışı ve mantık hatası: "Bırakın çay demlemeyi, yemek bile yapamaz"; kolay olan sona gelmelidir.
+## Yapıya dayalı bozukluklar
+- Özne-yüklem uyumu: "Herkes geldi, oturmadı" sözünde ikinci yargıya "kimse" gerekir.
+- Öge eksikliği: "Ona inanır ve severim"; "onu severim" olmalı.
+- Ek eylem eksikliği: "Bilgili ama deneyimli değildi"; "bilgiliydi" olmalı.
+- Tamlama yanlışı: "Siyasi ve ekonomi sorunları"; "siyasi ve ekonomik sorunlar" olmalı.
+- Çatı uyuşmazlığı: "Kapı açılıp içeri girdi"; "açılıp girildi" ya da "açıp girdi" olmalı.
+## Çözüm yolu
+Cümleyi yüklem sayısına böl, her yüklem için özne, nesne ve tümleci ayrı ayrı sor. Ortak kullanılan öge ikisine de uyuyor mu, bak.
+? Aşağıdaki cümlelerin hangisinde anlatım bozukluğu vardır? | Bu kitabı çok beğendim ve etkilendim. | Kitabı bir solukta okuyup bitirdim. | Yazar kısa cümlelerle anlatmış. | Roman, göçü konu alıyor. | Sonunu tahmin edememiştim. | "Etkilendim" yüklemi "bu kitaptan" tümlecini ister; "kitabı etkilendim" denemez.
+? "Dikkatsizlik, yangının çıkmasını sağladı." cümlesindeki anlatım bozukluğunun nedeni hangisidir? | Sözcüğün yanlış anlamda kullanılması | Öge eksikliği | Gereksiz sözcük kullanılması | Tamlama yanlışlığı | Özne-yüklem uyumsuzluğu | "Sağlamak" istenen sonuçlar için kullanılır; "neden oldu" ya da "yol açtı" denmeliydi.
+? Aşağıdaki cümlelerin hangisinde gereksiz sözcük kullanılmıştır? | İki ülke karşılıklı olarak birbirine yardım etti. | Sabahları erkenden yürüyüşe çıkar. | Kitabı dün akşam bitirdi. | Yolun sonunda eski bir çeşme var. | Bu yıl yağış geçen yıldan az. | "Karşılıklı" ile "birbirine" aynı anlamı verir; biri yeter.
+
+@ aof-turkdili ; Dil ve Türkçenin Yeri
+## Dil nedir?
+Dil, insanların anlaşmasını sağlayan, kendi kuralları olan, seslerden örülmüş toplumsal bir dizgedir. Canlıdır; doğar, değişir, sözcükler ölür, yenileri türer. Kişiler dili yaratmaz, toplum içinde hazır bulur.
+## Dil ve kültür
+Kültür; toplumun gelenek, inanç, sanat ve değerlerinin bütünüdür. Dil hem kültürün ögesidir hem de onu kuşaktan kuşağa taşır. Millet olmanın temel bağlarındandır.
+## Dilin türleri
+- Ana dil: başka dillerin kendisinden türediği dil. Latince, İtalyanca ve Fransızcanın ana dilidir.
+- Ana dili: kişinin ailesinden öğrendiği dil.
+- Lehçe: bilinen dönemlerden önce ayrılan, ses ve biçim farkı büyük kol. Yakutça ve Çuvaşça.
+- Şive: bilinen dönemlerde ayrılan kol. Kırgızca, Kazakça. Bugün birçok bilim insanı lehçe terimini kullanır.
+- Ağız: aynı dilin yöresel söylenişi. Konya ağzı.
+- Yazı dili: ölçünlü (standart) dil. Türkiye Türkçesinin yazı dili İstanbul ağzına dayanır.
+- Argo ve jargon: belirli toplulukların özel söz varlığı.
+## Yapılarına göre diller
+Tek heceli (Çince), eklemeli (Türkçe, Macarca, Fince, Japonca), çekimli ya da bükümlü (Arapça, Almanca, Farsça). Türkçe sondan eklemelidir.
+## Kökenlerine göre
+Hint-Avrupa, Hami-Sami, Bantu, Çin-Tibet aileleri. Türkçe Ural-Altay topluluğunun Altay kolunda gösterilir; Moğolca ve Mançuca da bu koldadır.
+
+@ aof-turkdili ; Türkçenin Tarihî Gelişimi
+## Karanlık dönemlerden yazıya
+İlk dönemler Altay, En Eski Türkçe, İlk Türkçe ve Ana Türkçedir; yazılı belge yoktur. Yazılı dönem Eski Türkçe ile başlar.
+## Eski Türkçe (VI-X. yüzyıl)
+Köktürkçe: Orhun Yazıtları. Tonyukuk, Kül Tigin (732) ve Bilge Kağan (735) adına dikildi. Kül Tigin ve Bilge Kağan yazıtlarını Yollug Tigin yazdı. Yazıyı 1893'te Danimarkalı Thomsen çözdü.
+Uygurca: Mani ve Buda dinine ait metinler; Altun Yaruk, Irk Bitig, Kalyanamkara ve Papamkara.
+## Orta Türkçe
+Karahanlı dönemi, İslami Türk edebiyatının başlangıcıdır.
+- Kutadgu Bilig: Yusuf Has Hacib, 1069-1070; devlet yönetimi ve mutluluk bilgisi.
+- Divanu Lugati't-Türk: Kâşgarlı Mahmud, 1072-1074; ilk Türkçe sözlük, Araplara Türkçe öğretmek için.
+- Atabetü'l-Hakayık: Edip Ahmet Yükneki; ahlak öğütleri.
+- Divan-ı Hikmet: Ahmet Yesevi; tasavvuf.
+Doğu kolunda Harezm ve Çağatay Türkçesi gelişti. Ali Şir Nevai, Muhakemetü'l-Lugateyn'i 1499'da yazdı.
+## Batı Türkçesi
+Eski Anadolu Türkçesi (XIII-XV. yüzyıl): Yunus Emre, Dede Korkut. Karamanoğlu Mehmet Bey 1277'de Türkçeyi resmî dil ilan etti. Osmanlı Türkçesi Arapça ve Farsçanın etkisine girdi. Türkiye Türkçesi, Yeni Lisan hareketiyle (1911, Genç Kalemler) başlatılır.
+## Cumhuriyet
+Harf inkılabı 1 Kasım 1928, Türk Dil Kurumu 12 Temmuz 1932.
+
+@ aof-turkdili ; Biçim Bilgisi
+## Konusu
+Biçim bilgisi, kökleri, ekleri ve sözcük yapımını inceler. Anlamlı en küçük birim biçimbirimdir (morfem).
+## Kökler
+Ad kökleri varlık ve kavramı, eylem kökleri hareketi karşılar. Eylem kökü tek başına kullanılmaz, kısa çizgiyle gösterilir: gel-, gör-.
+## Yapım ekleri
+- Addan ad: göz-lük, ev-li, su-suz, yol-cu.
+- Addan eylem: su-la-, az-al-, mor-ar-.
+- Eylemden ad: bil-gi, yaz-ı, seç-im, dur-ak.
+- Eylemden eylem: yaz-dır-, gör-ün-, sev-il-, bak-ış-. Bunlara çatı ekleri de denir.
+## Çekim ekleri
+Ad çekimi: çokluk, iyelik, hâl ve soru ekleri. Eylem çekimi: kip, zaman ve kişi ekleri.
+Türkçede sıra bellidir: kök + yapım eki + çekim eki. "Gözlükçülerimizden" sözcüğü göz-lük-çü-ler-imiz-den diye ayrılır.
+## Türkçenin biçim özellikleri
+- Kök genellikle değişmez.
+- Ön ek ve dilbilgisel cinsiyet yoktur.
+- Sayı sıfatından sonra ad tekil kalır: üç ağaç.
+- Soru, "mı" ekiyle yapılır.
+## Eylemde çatı
+Öznesine göre etken, edilgen, dönüşlü, işteş; nesnesine göre geçişli, geçişsiz, oldurgan, ettirgen.
+? Aşağıdaki sözcüklerin hangisinde "addan eylem" yapan ek vardır? | azalmak | yazdırmak | sevilmek | bakışmak | görünmek | "Az" ad soylu köktür, "-al" ekiyle eylem olmuştur. Ötekiler eylemden eylemdir.
+? "Gözlükçülerimizden" sözcüğündeki yapım ekleri hangisidir? | -lük, -çü | -lük, -ler | -çü, -imiz | -ler, -den | -imiz, -den | "-ler, -imiz, -den" çekim ekidir.
+? Aşağıdakilerden hangisi Türkçenin biçim özelliklerinden biri değildir? | Sözcüklerin başına ek gelmesi | Köklerin genellikle değişmemesi | Dilbilgisel cinsiyetin bulunmaması | Sayı sıfatından sonra adın tekil olması | Yapım ekinin çekim ekinden önce gelmesi | Türkçe sondan eklemelidir, ön ek yoktur.
+
+@ aof-turkdili ; Söz Varlığı
+## Tanım
+Bir dilin söz varlığı; sözcükler, terimler, deyimler, atasözleri, ikilemeler ve kalıp sözlerin bütünüdür. Toplumun yaşayışını yansıtır.
+## Temel söz varlığı
+Organ adları, akrabalık adları, sayılar, temel eylemler. En az değişen ve başka dilden en az alınan kısımdır.
+## Atasözü ve deyim
+Atasözü öğüt veren, yargı bildiren kalıplaşmış sözdür: "Damlaya damlaya göl olur." Deyim bir durumu anlatır, genel kural koymaz: "gözden düşmek".
+## İkilemeler
+Anlatımı güçlendirir, ayrı yazılır, araya noktalama girmez: yavaş yavaş, eğri büğrü, irili ufaklı.
+## Kalıp sözler
+Belli durumlarda söylenir: "Kolay gelsin, geçmiş olsun, başınız sağ olsun."
+## Terim
+Bilim, sanat ve meslek kavramlarını tek anlamla karşılar: fotosentez, özne, müsadere.
+## Alıntı sözcükler
+Diller birbirinden sözcük alır. Türkçeye Arapça, Farsça, Fransızca, İtalyanca, Rumca ve İngilizceden sözcük girmiştir; Türkçeden de Balkan dillerine, Farsçaya, Rusçaya geçmiştir (yoğurt gibi).
+## Söz varlığını geliştirme yolları
+Türetme (bilgisayar, uçak), birleştirme (gökdelen), derleme (ağızlardan), tarama (eski metinlerden), anlam genişlemesi ve ödünçleme.
+? Halk ağzında yaşayan sözcüklerin toplanıp yazı diline kazandırılmasına ne ad verilir? | Derleme | Tarama | Türetme | Ödünçleme | Birleştirme | Ağızlardan toplamaya derleme, eski metinlerden bulmaya tarama denir.
+? Aşağıdakilerden hangisi bir dilin temel söz varlığı içinde sayılmaz? | Teknik terimler | Organ adları | Akrabalık adları | Sayı adları | Temel eylemler | Terimler belirli bir alana özgüdür; temel söz varlığı herkesin günlük yaşamda kullandığı sözcüklerdir.
+? Aşağıdakilerden hangisi kalıp sözdür? | Geçmiş olsun | Damlaya damlaya göl olur | Gözden düşmek | Eğri büğrü | Fotosentez | Belli bir durumda söylenmesi gelenek olmuş sözdür.
+
+@ aof-turkdili ; Türkçenin Güncel Sorunları
+## Yabancı sözcük akını
+Teknoloji ve ticaretle gelen sözcükler Türkçe karşılığı varken de kullanılıyor: "check etmek" yerine denetlemek, "online" yerine çevrim içi, "trend" yerine eğilim. İş yeri adlarında yabancı adlar yaygınlaştı.
+## Yazım ve söyleyiş
+Genel ağ yazışmalarında ünlülerin atılması (slm, tmm), büyük harf ve noktalamanın bırakılması dilin yazımını bozuyor. Yanlış vurgu ve özensiz söyleyiş, radyo ve televizyonla yayılıyor.
+## Yapı bozulmaları
+İngilizceden çeviri kalıplar: "Duş almak" yerine yıkanmak, "Üzgünüm, geç kaldım" yerine özür dilemek, "Kendine iyi bak". Ek ve tamlama kullanımının bozulması: iş yerlerinde kesme işaretli çokluk ekleri.
+## Bilim ve eğitim dili
+Bilimin Türkçe üretilmesi terim çalışmasını gerektirir. Öğrenimde söz varlığının dar kalması, anlama ve anlatma gücünü zayıflatır.
+## Ne yapılabilir?
+- Türkçe karşılığı olan sözcüğü yeğlemek.
+- Yazım kılavuzu ve sözlük kullanma alışkanlığı.
+- Okuma alışkanlığı.
+- Basın-yayında dil duyarlılığı.
+Bütün yabancı kökenli sözcükleri atmak çözüm değildir; halkın benimsediği sözcük artık Türkçeleşmiştir. Sorun, gereksiz kullanımdır.
+? Aşağıdakilerden hangisi "çevrim içi" sözünün karşıladığı yabancı sözcüktür? | online | trend | check-up | feedback | link | "Offline" ise çevrim dışıdır.
+? Aşağıdakilerden hangisi Türkçenin güncel sorunlarından biri sayılmaz? | Türkçe sözcüklerin sözlüklere alınması | İş yerlerine yabancı ad verilmesi | Yazışmalarda ünlülerin atılması | Çeviri kalıpların yaygınlaşması | Söyleyişte özensizlik | Sözlük çalışması bir sorun değil, dili koruyup geliştiren bir etkinliktir.

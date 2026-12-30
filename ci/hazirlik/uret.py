@@ -6,6 +6,7 @@ import json
 import os
 import random
 import sys
+import zlib
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(os.path.dirname(BURASI))
@@ -14,6 +15,7 @@ import adalet  # noqa: E402
 import adalet2  # noqa: E402
 import sayisal  # noqa: E402
 import sozel  # noqa: E402
+import uretec  # noqa: E402
 
 ags = json.load(open(os.path.join(KOK, "assets/ags_icerik.json"), encoding="utf-8"))
 
@@ -43,8 +45,8 @@ def ders(id, sinav, test, ad, konular, takip=""):
 
 def soru(ders, konu, metin, sec, cevap, acik):
     metin = metin.replace("Ay\u015fe", "Emine").replace("Ahmet tek", "Murat tek")
-    n = sum(1 for s in sorular if s["ders"] == ders) + 1
-    sorular.append({"id": f"{ders}-{n:02d}", "ders": ders, "konu": konu, "soru": metin,
+    # Kimlik metinden gelir: araya soru eklenince kayıtlı yanlışlar bozulmaz.
+    sorular.append({"id": f"{ders}-{zlib.crc32(metin.encode()):08x}", "ders": ders, "konu": konu, "soru": metin,
                     "secenekler": sec, "cevap": cevap, "aciklama": acik})
 
 
@@ -109,6 +111,65 @@ for id, d, takip, kpss in [
         if kpss and q[4]:
             soru(kpss, q[4], q[1], sec, i, q[3])
 
+# --- Ders anlatımları (ders/*.txt) ve konuya bağlı sorular ------------------
+# "@ ders1,ders2 ; Konu" başlıktır (aynı anlatım birkaç derse bağlanabilir),
+# "?" ile başlayan satır soru | doğru | dört çeldirici | açıklama.
+anlatimlar, konu_anlatim = [], {}
+
+
+def anlatim_oku():
+    for dosya in sorted(os.listdir(os.path.join(BURASI, "ders"))):
+        if not dosya.endswith(".txt"):
+            continue
+        hedefler, govde, sorulari = [], [], []
+
+        def bitir():
+            if not hedefler:
+                return
+            if govde:
+                no = hedefler[0][1]  # kalıcı kimlik: konunun adı
+                assert no not in [a["id"] for a in anlatimlar], no
+                ad = hedefler[0][1].split(": ")[-1]
+                anlatimlar.append({"id": no, "ad": ad, "metin": "\n".join(govde).strip()})
+                for d, k in hedefler:
+                    konu_anlatim.setdefault(d, {}).setdefault(k, []).append(no)
+            else:  # yalnız ek soru: konunun var olan anlatımına bağlanır
+                no = konu_anlatim[hedefler[0][0]][hedefler[0][1]][0]
+            for q in sorulari:
+                sira = q.endswith("!sira")
+                p = [x.strip() for x in q.replace("!sira", "").split(" | ")]
+                assert len(p) == 7, (len(p), q[:80])
+                m = p[0].replace("\\n", "\n")
+                sec, i = (p[1:6], 0) if sira else secenek(p[1], p[2:6], m)
+                if sira:  # yalnız doğru yanıtın yeri değişir
+                    i = len(m) % 5
+                    sec = p[2:6][:i] + [p[1]] + p[2:6][i:]
+                for d, k in hedefler:
+                    soru(d, k, m, sec, i, p[6])
+                    sorular[-1]["anlatim"] = no
+            uretilen = govde and uretec.URETECLER.get(hedefler[0][1])
+            if uretilen:
+                for m, dogru, diger, acik in uretec.uret(hedefler[0][1]):
+                    sec, i = secenek(dogru, diger, m)
+                    for d, k in hedefler:
+                        soru(d, k, m, sec, i, acik)
+                        sorular[-1]["anlatim"] = no
+
+        for satir in open(os.path.join(BURASI, "ders", dosya), encoding="utf-8").read().split("\n"):
+            if satir.startswith("@ "):
+                if govde or sorulari:
+                    bitir()
+                    hedefler, govde, sorulari = [], [], []
+                dersler_, konu_ = satir[2:].split(" ; ")
+                hedefler += [(d.strip(), konu_.strip()) for d in dersler_.split(",")]
+            elif satir.startswith("? "):
+                sorulari.append(satir[2:])
+            elif satir.strip():
+                govde.append(satir.strip())
+        bitir()
+
+
+anlatim_oku()
 agsOzet = {k["ad"]: k["ozet"] for d in ags["dersler"] for k in d["konular"]}
 vat = [("Vatandaşlık: Anayasa Hukuku", 0), ("Vatandaşlık: 1982 Anayasası", 1),
        ("Vatandaşlık: Temel Hak ve Özgürlükler", 2), ("Vatandaşlık: Yasama", 3),
@@ -117,7 +178,7 @@ vatOzet = {k: adalet.ANAYASA["konular"][i][1] for k, i in vat}
 
 
 def konular(ders_id):
-    out = []
+    out = [(k, "") for k in konu_anlatim.get(ders_id, {})]
     for s in sorular:
         if s["ders"] == ders_id and s["konu"] not in [k for k, _ in out]:
             out.append((s["konu"], agsOzet.get(s["konu"]) or vatOzet.get(s["konu"], "")))
@@ -151,12 +212,29 @@ def deneme_uret(sinav, ad, adet, dagilim):
                           "sinav": sinav, "ad": f"{ad} {n + 1}" if adet > 1 else ad, "sorular": ids})
 
 
-deneme_uret("ALES", "ALES mini deneme", 2, {"ales-sayisal": 20, "ales-sozel": 13})
-deneme_uret("KPSS", "KPSS mini deneme", 2, {
-    "kpss-turkce": 12, "kpss-matematik": 12, "kpss-tarih": 10, "kpss-cografya": 5, "kpss-vatandaslik": 5})
+deneme_uret("ALES", "ALES denemesi", 2, {"ales-sayisal": 50, "ales-sozel": 30})
+deneme_uret("KPSS", "KPSS GY-GK denemesi", 2, {
+    "kpss-turkce": 30, "kpss-matematik": 30, "kpss-tarih": 26, "kpss-cografya": 18, "kpss-vatandaslik": 9})
 for d in dersler:
     if d["sinav"] == "AOF":
         deneme_uret("AOF", d["ad"], 1, {d["id"]: 20})
+
+# Her konunun anlatımı var; dersler konu adlarını anlatım sırasıyla taşır.
+SIRA = {"aof-turkdili": ["Dil ve Türkçenin Yeri", "Türkçenin Tarihî Gelişimi", "Ses Bilgisi", "Biçim Bilgisi",
+                         "Söz Varlığı", "Yazım Kuralları", "Noktalama", "Türkçenin Güncel Sorunları"]}
+for d in dersler:
+    ka = konu_anlatim[d["id"]]
+    ka = {k: ka[k] for k in SIRA.get(d["id"], ka)}
+    sira = {k: i for i, k in enumerate(ka)}
+    d["konular"] = sorted(d["konular"], key=lambda k: sira.get(k["ad"], 99))
+    ad = {k["ad"] for k in d["konular"]}
+    d["konular"] += [{"ad": k, "ozet": ""} for k in ka if k not in ad]
+    d["konular"].sort(key=lambda k: sira.get(k["ad"], 99))
+    for k in d["konular"]:
+        assert k["ad"] in ka, (d["id"], k["ad"])
+        k["anlatim"] = ka[k["ad"]]
+        k["ozet"] = ""
+        assert any(s["ders"] == d["id"] and s["konu"] == k["ad"] for s in sorular), k["ad"]
 
 # --- Denetim --------------------------------------------------------------
 ids = [s["id"] for s in sorular]
@@ -168,8 +246,9 @@ for d in dersler:
     pay = max(sum(s["cevap"] == i for s in l) for i in range(5)) / len(l)
     assert len(l) < 15 or pay <= 0.42, (d["id"], pay)
     metin = [s["soru"] for s in l]
-    assert len(set(metin)) == len(metin), d["id"]
-    print(d["id"], len(l), round(pay, 2))
+    assert len(set(metin)) == len(metin), (d["id"], [x for x in metin if metin.count(x) > 1])
+    print(d["id"], len(d["konular"]), len(l), round(pay, 2))
 with open(os.path.join(KOK, "assets/hazirlik_icerik.json"), "w", encoding="utf-8") as f:
-    json.dump({"dersler": dersler, "sorular": sorular, "denemeler": denemeler}, f, ensure_ascii=False, indent=1)
-print(len(sorular), "soru,", len(denemeler), "deneme")
+    json.dump({"dersler": dersler, "anlatimlar": anlatimlar, "sorular": sorular, "denemeler": denemeler},
+              f, ensure_ascii=False, indent=0)
+print(len(anlatimlar), "anlatım,", len(sorular), "soru,", len(denemeler), "deneme")

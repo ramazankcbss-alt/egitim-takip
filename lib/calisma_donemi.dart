@@ -16,8 +16,55 @@ const _uniteler = [
   'Çıkmış sorular',
 ];
 
+/// Uygulamada anlatımı olan AÖF derslerinin konuları (assets/hazirlik_icerik.json
+/// ile aynı; test/ales_test.dart denetler).
+const aofDersKonulari = <String, List<String>>{
+  'Anayasa Hukuku (AÖF)': [
+    'Anayasa Kavramı ve Çeşitleri',
+    'Anayasa Kavramı ve Türk Anayasa Tarihi',
+    'Temel İlkeler ve Değiştirilme',
+    'Temel Hak ve Özgürlükler',
+    'Yasama',
+    'Yürütme',
+    'Yargı',
+    'Anayasa Yargısı',
+  ],
+  'Ceza Hukuku Bilgisi (AÖF)': [
+    'Temel İlkeler',
+    'Kanunun Uygulama Alanı',
+    'Suçun Unsurları ve Kusurluluk',
+    'Hukuka Uygunluk Nedenleri',
+    'Ceza Sorumluluğunu Etkileyen Nedenler',
+    'Teşebbüs, İştirak ve İçtima',
+    'Yaptırımlar',
+    'Kişilere Karşı Suçlar',
+  ],
+  'Atatürk İlkeleri ve İnkılap Tarihi I (AÖF)': [
+    'Osmanlı\'da Yenileşme Hareketleri',
+    'Fikir Akımları ve İttihat Terakki',
+    'Osmanlı\'nın Son Dönemi',
+    'Cemiyetler ve İşgaller',
+    'Millî Mücadele\'ye Hazırlık',
+    'TBMM\'nin Açılması ve Cepheler',
+    'Osmanlı\'dan Cumhuriyet\'e Ekonomi',
+    'Mudanya\'dan Lozan\'a',
+  ],
+  'Türk Dili I (AÖF)': [
+    'Dil ve Türkçenin Yeri',
+    'Türkçenin Tarihî Gelişimi',
+    'Ses Bilgisi',
+    'Biçim Bilgisi',
+    'Söz Varlığı',
+    'Yazım Kuralları',
+    'Noktalama',
+    'Türkçenin Güncel Sorunları',
+  ],
+};
+
 /// AÖF dersi ise konu (ünite) listesi, değilse null.
-List<String>? aofKonulari(String ders) => ders.endsWith('(AÖF)') ? _uniteler : null;
+List<String>? aofKonulari(String ders) => ders.endsWith('(AÖF)')
+    ? (aofDersKonulari[ders] ?? _uniteler)
+    : null;
 
 /// Konuları sabit olan dersler: AÖF üniteleri ve KPSS A Grubu alan dersleri.
 List<String>? sabitKonular(String ders) => aofKonulari(ders) ?? kpssAKonulari[ders];

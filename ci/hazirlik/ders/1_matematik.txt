@@ -1,0 +1,455 @@
+@ ales-sayisal,kpss-matematik ; Matematik: Temel Kavramlar
+## Sayı kümeleri
+Doğal sayılar 0, 1, 2 diye gider. Tam sayılar bunlara negatifleri ekler. 0 ne pozitif ne negatiftir ama çifttir.
+Asal sayı, 1 ve kendisinden başka böleni olmayan 1'den büyük doğal sayıdır. En küçük asal 2'dir ve tek çift asal odur. İlk asallar: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29.
+## Tek ve çift
+- Tek + tek = çift, tek + çift = tek.
+- Çarpanlardan biri bile çiftse çarpım çifttir.
+- Tek sayının bütün kuvvetleri tektir.
+## İşaretler
+Aynı işaretlilerin çarpımı pozitif, zıt işaretlilerinki negatiftir. Negatif sayının çift kuvveti pozitif, tek kuvveti negatiftir.
+## Ardışık sayılar
+1'den n'ye kadar toplam: n × (n + 1) / 2. Ardışık sayılarda ortanca terim ortalamaya eşittir; bu yüzden toplamı terim sayısına bölünce ortadaki sayı çıkar.
+> Ardışık 5 tek sayının toplamı 85 ise ortanca 85 / 5 = 17'dir. Sayılar 13, 15, 17, 19, 21 olur.
+## Sınav püf noktası
+Toplam sabitken çarpım, sayılar birbirine yaklaştıkça büyür, uzaklaştıkça küçülür. Çarpım sabitken toplam, sayılar birbirine yaklaştıkça küçülür.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Sayı Basamakları
+## Çözümleme
+AB iki basamaklı sayısı 10A + B demektir. ABC sayısı 100A + 10B + C'dir. Basamak soruları neredeyse hep bu yazımla çözülür.
+- AB + BA = 11 × (A + B)
+- AB - BA = 9 × (A - B)
+- ABC - CBA = 99 × (A - C)
+## Dikkat
+İlk basamak 0 olamaz. "Rakamları farklı" denmişse aynı rakamı iki kez kullanma. Rakam, 0'dan 9'a kadar olan sayıdır.
+> AB + BA = 121 ise 11 × (A + B) = 121, yani A + B = 11'dir.
+> İki basamaklı bir sayı rakamları toplamının 4 katı ise 10A + B = 4A + 4B, buradan 6A = 3B, yani B = 2A olur. Sayılar 12, 24, 36, 48'dir.
+## Basamak değişimi
+Onlar basamağı 3 artarsa sayı 30 artar, yüzler basamağı 2 azalırsa sayı 200 azalır. Çarpma sorusunda bir çarpan kaç artarsa sonuç, artış ile diğer çarpanın çarpımı kadar artar.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Bölme ve Bölünebilme
+## Bölme eşitliği
+Bölünen = bölen × bölüm + kalan. Kalan, bölenden küçük olmak zorundadır. Kalan 0 ise tam bölünür.
+## Bölünebilme kuralları
+- 2 ile: son rakam çift.
+- 3 ile: rakamlar toplamı 3'ün katı.
+- 4 ile: son iki basamak 4'ün katı.
+- 5 ile: son rakam 0 veya 5.
+- 8 ile: son üç basamak 8'in katı.
+- 9 ile: rakamlar toplamı 9'un katı.
+- 10 ile: son rakam 0.
+- 11 ile: rakamlar sağdan başlayıp artı eksi işaretle toplanır, sonuç 11'in katı olmalı.
+6 ile bölünme hem 2'ye hem 3'e, 15 ile bölünme hem 3'e hem 5'e bölünme demektir. Çarpanlar aralarında asal seçilmelidir.
+> 7A2 sayısı 9 ile bölünüyorsa 7 + A + 2 = 9 + A, 9'un katı olmalı. A, 0 ya da 9 olabilir.
+## Kalan bulma
+Sayının 9'a bölümünden kalan, rakamları toplamının 9'a bölümünden kalana eşittir. 5'e ve 10'a bölümde son rakama bakmak yeter. Toplamın ve çarpımın kalanı, kalanların toplamından ve çarpımından bulunur.
+
+@ ales-sayisal,kpss-matematik ; Matematik: EBOB-EKOK
+## Asal çarpanlara ayırma
+Sayıyı en küçük asaldan başlayarak böl. 72 = 2³ × 3², 60 = 2² × 3 × 5.
+- EBOB: ortak asalların en küçük üslüleri çarpılır. EBOB(72, 60) = 2² × 3 = 12.
+- EKOK: bütün asalların en büyük üslüleri çarpılır. EKOK(72, 60) = 2³ × 3² × 5 = 360.
+- İki sayının çarpımı, EBOB ile EKOK'un çarpımına eşittir.
+## Pozitif bölen sayısı
+Üsler birer artırılıp çarpılır. 72 = 2³ × 3² için (3 + 1) × (2 + 1) = 12 pozitif bölen vardır.
+## Problemde hangisi?
+Büyük parçadan küçük eşit parçalar isteniyorsa EBOB: tarlanın kenarına eşit aralıkla en az sayıda ağaç dikmek, çuvalları eşit torbalara bölmek. Küçükten büyüğe ulaşılıyorsa EKOK: birlikte çalan ziller, aynı gün buluşma, fayanslarla en küçük kare.
+> Kenarları 72 ve 60 metre olan tarlanın çevresine, köşelere de gelecek biçimde eşit aralıkla en az sayıda ağaç dikilecek. Aralık EBOB = 12 metredir. Çevre 264 metre, ağaç sayısı 264 / 12 = 22'dir.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Rasyonel Sayılar
+## Kesir işlemleri
+Toplama ve çıkarmada payda eşitlenir. Çarpmada pay payla, payda paydayla çarpılır. Bölmede ikinci kesir ters çevrilip çarpılır.
+> 1/2 + 1/3 = 3/6 + 2/6 = 5/6. 3/4 bölü 9/8 = 3/4 × 8/9 = 2/3.
+## İşlem önceliği
+Önce parantez ve üs, sonra çarpma ve bölme, en son toplama ve çıkarma yapılır. Çarpma ile bölme yan yanaysa soldan sağa gidilir.
+## Sıralama
+Paydalar eşitse payı büyük olan büyüktür. Paylar eşitse paydası küçük olan büyüktür. Pay ile payda arasındaki fark aynıysa, pozitif basit kesirlerde sayılar büyüdükçe kesir büyür: 3/4 < 7/8 < 11/12. Negatiflerde sıra tersine döner.
+## Ondalık ve devirli sayı
+0,25 = 25/100 = 1/4. Devirli sayı: sayının tamamından devretmeyen kısım çıkarılır, paydaya devreden kadar 9, virgülden sonra devretmeyen kadar 0 yazılır. 0,333... = 3/9 = 1/3.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Basit Eşitsizlikler
+## Kurallar
+- Her iki yana aynı sayı eklenip çıkarılabilir.
+- Pozitif sayıyla çarpıp bölünce yön değişmez.
+- Negatif sayıyla çarpıp bölünce yön değişir.
+> -2x < 6 ise -2'ye bölünür ve yön döner: x > -3.
+## Taraf tarafa toplama
+Aynı yönlü eşitsizlikler toplanabilir, çıkarılamaz. Fark isteniyorsa ikincisi -1 ile çarpılıp toplanır.
+> 2 < x < 5 ve 1 < y < 4 ise x - y için -4 < -y < -1 toplanır: -2 < x - y < 4.
+## Kare alma
+-3 < x < 2 ise x² en küçük 0 olur, çünkü aralıkta 0 vardır; en büyük değere 9'a yaklaşır. Yani 0 ≤ x² < 9. Uçların karesini alıp bırakmak en sık yapılan hatadır.
+## Tam sayı mı, gerçek sayı mı?
+Soru "tam sayı" diyorsa uçlar tek tek denenir. 2 < x < 5 için en büyük tam sayı 4'tür. Gerçek sayıda en büyük değerden söz edilemez, yalnız sınır vardır.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Mutlak Değer
+## Anlamı
+Mutlak değer, sayının sıfıra uzaklığıdır; negatif olamaz. |x - a|, x ile a arasındaki uzaklıktır.
+İçerisi pozitifse aynen, negatifse işareti değişerek çıkar. x < 3 ise |x - 3| = 3 - x olur.
+## Denklem
+|x - 2| = 5 ise x - 2 = 5 ya da x - 2 = -5. Buradan x = 7 veya x = -3 bulunur. Eşitliğin sağı negatifse çözüm yoktur.
+## Eşitsizlik
+- |x| < a ise -a < x < a.
+- |x| > a ise x > a veya x < -a.
+> |x - 1| ≤ 3 ise -3 ≤ x - 1 ≤ 3, yani -2 ≤ x ≤ 4. Yedi tam sayı vardır.
+## En küçük değer
+|x - 2| + |x - 9| toplamının en küçük değeri iki sayının arasındaki uzaklıktır: 7. x, 2 ile 9 arasında nerede olursa olsun toplam 7 çıkar.
+Toplamı 0 olan mutlak değerlerin her biri ayrı ayrı 0'dır.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Üslü Sayılar
+## Kurallar
+- aᵐ × aⁿ = aᵐ⁺ⁿ, yani tabanlar aynıysa üsler toplanır.
+- Bölmede üsler çıkarılır.
+- Üssün üssünde üsler çarpılır: (2³)² = 2⁶.
+- a⁰ = 1 (a sıfır değilse).
+- Negatif üs tersini aldırır: 2⁻³ = 1/8.
+## Parantez farkı
+(-2)⁴ = 16'dır ama -2⁴ = -16'dır. Parantez yoksa üs eksiyi kapsamaz.
+## Toplama
+Üslü sayılar ancak ortak çarpana alınarak toplanır. 2¹⁰ + 2¹⁰ = 2 × 2¹⁰ = 2¹¹.
+> 3⁵ + 3⁴ = 3⁴ × (3 + 1) = 81 × 4 = 324.
+## Denklem
+Tabanlar eşitse üsler eşittir. 2ˣ = 32 ise 32 = 2⁵ olduğundan x = 5. Tabanları aynı asala çevirmek ilk adımdır: 4, 8, 16 için 2; 9, 27, 81 için 3; 25, 125 için 5.
+## Sıralama
+Üsleri ortak bölene göre eşitle. 2³⁰ = 8¹⁰, 3²⁰ = 9¹⁰ olduğundan 3²⁰ daha büyüktür.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Köklü Sayılar
+## Anlamı
+√a, karesi a olan negatif olmayan sayıdır. √49 = 7'dir, -7 değildir. √x² = |x| olur.
+## Kök dışına çıkarma
+√72 = √36 × √2 = 6√2. Tam kare çarpan dışarı çıkar.
+## İşlemler
+- Çarpma ve bölme kök içinde yapılır: √3 × √12 = √36 = 6.
+- Toplama ancak kök içleri aynıysa yapılır: 2√5 + 3√5 = 5√5.
+- √9 + √16 = 7'dir; √25 değildir.
+## Paydayı kökten kurtarma
+Payda √a ise pay ve payda √a ile çarpılır: 6 / √3 = 2√3. Payda √5 - √3 gibi ise eşleniği √5 + √3 ile çarpılır; paydada 5 - 3 = 2 kalır.
+> √50 + √18 - √8 = 5√2 + 3√2 - 2√2 = 6√2.
+## Yaklaşık değer
+√40, 36 ile 49 arasında olduğundan 6 ile 7 arasındadır. Sıralamada kök dışındaki sayı içeri karesiyle girer: 3√2 = √18, 2√5 = √20, bu yüzden 2√5 daha büyüktür.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Çarpanlara Ayırma
+## Dört temel yol
+- Ortak paranteze alma: 6x + 9 = 3 × (2x + 3).
+- İki kare farkı: a² - b² = (a - b) × (a + b).
+- Tam kare: (a + b)² = a² + 2ab + b² ve (a - b)² = a² - 2ab + b².
+- Üç terimli: x² + 5x + 6 = (x + 2) × (x + 3). Çarpımı 6, toplamı 5 olan iki sayı aranır.
+## İki kare farkı sınavda hız kazandırır
+> 101² - 99² = (101 - 99) × (101 + 99) = 2 × 200 = 400.
+## Sık çıkan dönüşüm
+a² + b² = (a + b)² - 2ab. Toplam 7, çarpım 10 ise kareler toplamı 49 - 20 = 29'dur.
+x + 1/x = 3 verilirse iki yanın karesi alınır: x² + 1/x² = 9 - 2 = 7.
+## Sadeleştirme
+Önce pay ve paydayı çarpanlara ayır, sonra sadeleştir. (x² - 9) / (x - 3) = x + 3 olur. Toplamadaki bir terim tek başına sadeleştirilemez.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Oran-Orantı
+## Orantı
+a/b = c/d ise içler dışlar çarpımı eşittir: a × d = b × c. a/b = c/d = k ise a = bk ve c = dk yazmak soruyu kısaltır.
+## Doğru ve ters orantı
+Doğru orantıda biri artınca diğeri aynı oranda artar; bölümleri sabittir. Ters orantıda biri artınca diğeri azalır; çarpımları sabittir. İşçi sayısı ile gün ters, işçi sayısı ile yapılan iş doğru orantılıdır.
+> 90 lira 2, 3 ve 4 ile doğru orantılı paylaştırılırsa 2k + 3k + 4k = 90, k = 10. Paylar 20, 30, 40 olur.
+> 2 ve 3 ile ters orantılı paylaşım, 1/2 ve 1/3 ile, yani 3 ve 2 ile doğru orantılı paylaşımdır.
+## Bileşik orantı
+Yapılan iş / (işçi × gün × saat) oranı sabittir. 6 işçi 10 günde 120 metre kanal kazıyorsa, 8 işçi 15 günde 120 × (8 × 15) / (6 × 10) = 240 metre kazar.
+## Ortalama
+Aritmetik ortalama, toplamın sayıya bölümüdür. Ortalama sorularında hep toplama dön: 5 sayının ortalaması 12 ise toplam 60'tır.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Denklem Çözme
+## Birinci derece
+Bilinmeyenler bir yana, sayılar öteki yana toplanır; karşıya geçen işaret değiştirir. Paydalar varsa önce hepsi ortak katla çarpılır.
+> x/2 + x/3 = 10 ise 6 ile çarpılır: 3x + 2x = 60, x = 12.
+## İki bilinmeyen
+Yok etme: katsayılar eşitlenip denklemler toplanır ya da çıkarılır. Yerine koyma: birinden çekilip öbürüne yazılır.
+> x + y = 10 ve x - y = 4 toplanırsa 2x = 14, x = 7, y = 3.
+Bazen x ve y ayrı ayrı gerekmez. 2x + 3y ile 3x + 2y verilip x + y soruluyorsa denklemleri toplayıp 5'e bölmek yeter.
+## İkinci derece
+x² - 5x + 6 = 0 denklemi (x - 2) × (x - 3) = 0 biçimine gelir; kökler 2 ve 3'tür. ax² + bx + c = 0 için kökler toplamı -b/a, çarpımı c/a'dır.
+## Çözüm sayısı
+0 × x = 0 her sayı için doğrudur, sonsuz çözüm vardır. 0 × x = 5 için çözüm yoktur.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Sayı-Kesir Problemleri
+## Cümleyi denkleme çevir
+- Bir sayının 3 katının 5 eksiği: 3x - 5
+- Bir sayının 5 eksiğinin 3 katı: 3 × (x - 5)
+- Yarısının 4 fazlası: x/2 + 4
+Sıra önemlidir; önce hangi işlem söylenmişse o yapılır.
+## Kesir problemleri
+Bütüne, paydaların ortak katı kadar x de. Paydalar 3 ve 4 ise bütün 12x olsun; kesir görmeden çözersin.
+"Kalanın" sözcüğüne dikkat et. Paranın 1/3'ünü, sonra kalanın 1/4'ünü harcayanda 12x - 4x = 8x kalır, bunun 1/4'ü 2x'tir, elde 6x kalır.
+> Elde 60 lira kaldıysa 6x = 60, x = 10, paranın tamamı 120 liradır.
+## Fazla-eksik soruları
+Sıralara ikişer oturunca 6 kişi ayakta, üçer oturunca 2 sıra boş kalıyorsa: 2x + 6 = 3 × (x - 2), x = 12 sıra, 30 kişi.
+## Tavuk-koyun
+Baş ve ayak sorularında önce hepsini az ayaklı say, fazlalığı farka böl. 20 baş, 56 ayak: hepsi tavuk olsa 40 ayak; 16 fazla, 16 / 2 = 8 koyun.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Yaş Problemleri
+## Üç değişmez kural
+- İki kişinin yaş farkı hiç değişmez.
+- t yıl sonra herkes t yaş büyür; n kişinin yaşları toplamı n × t artar.
+- Yaş oranı zamanla değişir, fark değişmez. Bu yüzden soruyu fark üzerinden kur.
+> Baba 40, oğlu 10 yaşında. Kaç yıl sonra babanın yaşı oğlununkinin 3 katı olur? 40 + t = 3 × (10 + t), 40 + t = 30 + 3t, t = 5.
+## Karşılıklı yaş soruları
+"Ben senin yaşındayken" tipinde tablo çiz: satırlara kişileri, sütunlara zamanları yaz. Farklar her sütunda aynı kalır.
+> Ali, Can'ın bugünkü yaşındayken Can 12 yaşındaydı. Can, Ali'nin bugünkü yaşına gelince Ali 30 yaşında olacak. Fark f olsun: 12, 12 + f, 12 + 2f, 12 + 3f = 30, f = 6. Can 18, Ali 24 yaşındadır.
+## Ortalama
+Bir gruba yeni biri katılınca ortalama yerine toplam yaşla çalış. 4 kişinin ortalaması 20 ise toplam 80'dir; 30 yaşında biri gelirse ortalama 110 / 5 = 22 olur.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Yüzde-Kâr-Zarar
+## Yüzde
+Bir sayının %a'sı, sayı × a / 100'dür. %20 artan sayı 1,20 ile; %20 azalan sayı 0,80 ile çarpılır.
+## Zincirleme değişim
+Art arda yüzdeler toplanmaz, çarpılır. %20 zam, sonra %20 indirim: 1,20 × 0,80 = 0,96. Fiyat %4 düşmüştür.
+## Kâr ve zarar
+Kâr ve zarar, aksi söylenmedikçe alış fiyatı üzerinden hesaplanır. İndirim ise etiket fiyatı üzerindendir.
+Alışa 100x demek soruyu kolaylaştırır.
+> Alışın %40 fazlasına etiketlenen ürün, etikette %10 indirimle satılıyor. Alış 100 ise etiket 140, satış 126. Kâr %26'dır.
+> Bir mal 480 liraya satılınca %20 kâr ediliyor. 120x = 480, x = 4, alış 400 liradır.
+## Faiz
+Basit faiz: anapara × yıllık oran × süre (yıl) / 100. Süre ay ise 1200'e, gün ise 36000'e bölünür.
+> 10 000 liranın yıllık %30'dan 6 aylık faizi 10 000 × 30 × 6 / 1200 = 1500 liradır.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Hareket Problemleri
+## Temel bağıntı
+Yol = hız × zaman. Birimler uyuşmalı: hız saatte kilometre ise zaman saat olmalı. 90 dakika 1,5 saattir.
+## İki araç
+- Karşılıklı gelirlerse hızlar toplanır: karşılaşma süresi = aradaki yol / hızlar toplamı.
+- Aynı yönde giderlerse hızlar çıkarılır: yetişme süresi = aradaki yol / hız farkı.
+> Aralarında 300 km olan iki araç 70 ve 80 km hızla birbirine doğru çıkıyor. 300 / 150 = 2 saat sonra karşılaşırlar.
+## Ortalama hız
+Ortalama hız, toplam yol bölü toplam zamandır; hızların ortalaması değildir. Eşit yolu 60 ile gidip 40 ile dönen için ortalama 2 × 60 × 40 / (60 + 40) = 48'dir.
+## Tren
+Tren tüneli geçerken kendi boyunu da alır: yol = tünel + tren.
+> 200 metrelik tren, 700 metrelik tüneli saniyede 30 metre hızla 900 / 30 = 30 saniyede geçer.
+## Akıntı
+Akıntı yönünde hızlar toplanır, tersine çıkarılır.
+
+@ ales-sayisal,kpss-matematik ; Matematik: İşçi-Havuz Problemleri
+## Birim zaman yöntemi
+Bir işi a günde bitiren, bir günde işin 1/a'sını yapar. Birlikte çalışanların bir günlük işleri toplanır.
+> Biri 12, öteki 6 günde bitiriyorsa birlikte 1/12 + 1/6 = 3/12 = 1/4, yani 4 günde bitirirler.
+## Kısa yol
+İşin tamamına günlerin EKOK'u kadar birim de. 12 ve 6 için iş 12 birim olsun. Biri günde 1, öteki 2 birim yapar; birlikte 3 birim, 12 / 3 = 4 gün.
+## Havuz
+Dolduran musluk artı, boşaltan eksi alınır.
+> Musluk havuzu 6 saatte dolduruyor, gider 9 saatte boşaltıyor. Havuz 18 birim: +3 - 2 = saatte 1 birim, 18 saatte dolar.
+## Yarıda bırakan işçi
+Herkesin çalıştığı günü kendi hızıyla çarp, toplamı işe eşitle.
+> 10 ve 15 günlük iki işçi 4 gün birlikte çalışıyor, sonra birincisi ayrılıyor. İş 30 birim; hızlar 3 ve 2. 4 günde 20 birim biter, kalan 10 birimi ikincisi 5 günde bitirir.
+Hızı 2 katı olan işçi, işi yarı sürede bitirir.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Karışım Problemleri
+## Yüzde
+Karışım yüzdesi = saf madde / toplam karışım × 100. Tuzlu suda saf madde tuzdur.
+## Karışımları birleştirme
+Birinci miktar × yüzdesi + ikinci miktar × yüzdesi = toplam miktar × yeni yüzde.
+> %20'lik 30 litre ile %50'lik 60 litre karışırsa 600 + 3000 = 90 × y, y = %40.
+## Su eklemek, tuz eklemek
+- Su eklenince saf madde değişmez; eklenen suyun tuz yüzdesi 0'dır.
+- Tuz eklenince yüzdesi 100 olan madde eklenmiş olur.
+- Su buharlaşırsa tuz aynı kalır, toplam azalır.
+> %30 tuzlu 40 litre suya 20 litre su eklenirse 40 × 30 = 60 × y, y = %20.
+## Kontrol
+Yeni yüzde her zaman karıştırılan iki yüzdenin arasındadır ve miktarı fazla olana daha yakındır. Bulduğun sonuç aralığın dışındaysa hata vardır.
+
+@ ales-sayisal ; Matematik: Kümeler
+## Temel işlemler
+Kesişim ortak elemanlar, birleşim hepsidir. A fark B, yalnız A'da olanlardır.
+- s(A ∪ B) = s(A) + s(B) - s(A ∩ B)
+- n elemanlı kümenin 2ⁿ alt kümesi, 2ⁿ - 1 öz alt kümesi vardır.
+## Venn şeması
+Problemde iki daire çiz ve önce kesişimi yaz. Sonra "yalnız" bölgelerini doldur, en son dışarıda kalanları.
+> 40 kişilik sınıfta 25 kişi İngilizce, 18 kişi Almanca biliyor; 5 kişi ikisini de bilmiyor. En az birini bilen 35 kişidir. İkisini de bilen 25 + 18 - 35 = 8 kişidir.
+## Alt küme soruları
+Belirli bir eleman mutlaka bulunacaksa onu ayır, kalanlarla say. 5 elemanlı kümenin içinde a bulunan alt küme sayısı 2⁴ = 16'dır.
+## "En az" ve "yalnız"
+"En az biri" birleşimdir. "Yalnız biri" kesişimin çıkarıldığı kısımdır. Bu iki sözü karıştırmak en sık hatadır.
+
+@ ales-sayisal ; Matematik: Fonksiyonlar
+## Tanım
+Fonksiyon, tanım kümesindeki her elemanı değer kümesinde tek bir elemana götürür. f(x) = 2x + 3 ise f(4) = 11'dir.
+## İçeriyi istenen sayıya eşitle
+> f(x - 1) = 3x + 2 ise f(5) için x - 1 = 5, x = 6 alınır: 3 × 6 + 2 = 20.
+## Bileşke
+(f ∘ g)(x) = f(g(x)). Önce içteki g hesaplanır.
+> f(x) = x + 2, g(x) = 3x ise (f ∘ g)(4) = f(12) = 14, (g ∘ f)(4) = g(6) = 18. Sıra değişince sonuç değişir.
+## Ters fonksiyon
+y = ax + b'nin tersi (x - b) / a'dır. f(a) = b ise ters fonksiyon b'yi a'ya götürür. Tersi bulmadan bu bilgiyle çözmek daha hızlıdır.
+## Özel fonksiyonlar
+Birim fonksiyon f(x) = x, sabit fonksiyon f(x) = c'dir. Sabit fonksiyonda x'in katsayısı 0'dır.
+## Grafik
+f(3) değeri, yatay eksende 3'ten yukarı çıkınca grafiğin gösterdiği yüksekliktir. f(x) = 0 kökleri, grafiğin yatay ekseni kestiği yerlerdir.
+
+@ ales-sayisal ; Matematik: Permütasyon-Kombinasyon
+## Sayma
+"Ve" varsa çarp, "veya" varsa topla. 3 gömlek ve 4 pantolonla 12 farklı kıyafet olur.
+## Permütasyon: sıra önemli
+n farklı nesne n! biçimde sıralanır. 4! = 24. n içinden r tanesi sıralanırsa n × (n - 1) × ... r çarpan alınır.
+> 5 kişi arasından başkan ve yardımcı 5 × 4 = 20 biçimde seçilir.
+## Kombinasyon: sıra önemsiz
+C(n, r) = n! / (r! × (n - r)!). C(5, 2) = 10, C(6, 3) = 20.
+> 5 kişiden 2 kişilik ekip 10 biçimde seçilir; çünkü Ali ile Can, Can ile Ali aynı ekiptir.
+## Yan yana olma
+Yan yana duracakları tek kişi say, sonra kendi içlerinde sırala. 5 kişiden belirli ikisi yan yana: 4! × 2 = 48.
+## "En az" soruları
+Tümünden istenmeyeni çıkar. 4 erkek 3 kadından, en az bir kadın bulunan 2 kişilik ekip: C(7, 2) - C(4, 2) = 21 - 6 = 15.
+
+@ ales-sayisal ; Matematik: Olasılık
+## Tanım
+Olasılık = istenen durum / tüm durum. 0 ile 1 arasındadır. Bir olayın olmama olasılığı, 1 eksi olma olasılığıdır.
+## Örnek uzay
+Bir para 2, iki para 4, üç para 8 durum verir. Bir zar 6, iki zar 36 durum verir.
+> İki zarda toplamın 7 olması: 6 durum vardır, 6/36 = 1/6.
+## Birlikte olaylar
+Bağımsız olaylarda olasılıklar çarpılır. "Veya" için toplanır, ortak kısım çıkarılır.
+> Torbada 3 kırmızı 5 mavi top var. Geri konmadan çekilen iki topun ikisi de kırmızı: 3/8 × 2/7 = 3/28.
+Geri konursa ikinci çekilişte sayılar değişmez: 3/8 × 3/8.
+## "En az bir"
+1 eksi hiç olmama. Üç para atıldığında en az bir tura gelmesi 1 - 1/8 = 7/8'dir.
+## Aynı anda çekme
+Kombinasyonla sayılır: 3 kırmızıdan 2'si C(3, 2) = 3, tümü C(8, 2) = 28; yine 3/28 çıkar.
+
+@ ales-sayisal ; Matematik: Veri-İstatistik
+## Merkez ölçüleri
+- Aritmetik ortalama: toplam bölü sayı.
+- Ortanca (medyan): sıraya dizince ortadaki değer. Veri sayısı çiftse ortadaki ikisinin ortalaması.
+- Tepe değer (mod): en çok tekrar eden değer. Birden çok olabilir.
+- Açıklık: en büyük eksi en küçük.
+> 4, 7, 7, 9, 13 için ortalama 40 / 5 = 8, ortanca 7, tepe değer 7, açıklık 9'dur.
+Ortancayı bulmadan önce sıralamayı unutma.
+## Yayılım
+Standart sapma, verilerin ortalamaya ne kadar yakın toplandığını gösterir. Sapma küçükse veriler birbirine yakın, başarı tutarlıdır.
+## Değişim
+Bütün verilere aynı sayı eklenirse ortalama, ortanca ve mod o kadar artar; açıklık ve standart sapma değişmez. Hepsi 2 ile çarpılırsa hepsi 2 katına çıkar.
+## Grafik
+Daire grafiğinde tümü 360 derece ya da %100'dür. 90 derecelik dilim %25'tir.
+
+@ ales-sayisal ; Matematik: İşlem ve Modüler Aritmetik
+## Tanımlı işlem
+Yeni simge görürsen korkma; tarifteki a ve b yerine sayıları yaz. a ★ b = 2a + b - 1 ise 3 ★ 4 = 6 + 4 - 1 = 9. İç içe ise parantezden başla.
+## Birim (etkisiz) eleman
+a ★ e = a yapan e'dir. a ★ b = a + b - 3 işleminde a + e - 3 = a, e = 3. Ters eleman, işlem sonucunu birim eleman yapandır.
+## Modüler aritmetik
+Bir sayının m'ye bölümünden kalana bakılır. 17 ≡ 2 (mod 5).
+Toplama ve çarpma kalanlarla yapılabilir.
+## Büyük üsler
+Kalanlar bir süre sonra tekrarlar. 1 bulana kadar üsleri dene, sonra üssü bu uzunluğa böl.
+> 3'ün kuvvetleri mod 5: 3, 4, 2, 1. Dörtte bir tekrarlar. 3²² için 22 = 4 × 5 + 2, sonuç 4'tür.
+Birler basamağı, mod 10'dur.
+## Takvim ve saat
+Haftada 7 gün: bugün salı ise 100 gün sonra, 100 = 14 × 7 + 2, perşembedir.
+
+@ ales-sayisal ; Matematik: Tablo-Grafik Yorumlama
+@ kpss-matematik ; Matematik: Grafik Problemleri
+## Okuma sırası
+Önce başlığı, sonra eksenlerin ne gösterdiğini ve birimi oku. Bin ton mu, yüzde mi? Soruların yarısı birim karışıklığından kaçar.
+## Artış yüzdesi
+Yüzde artış = fark / ilk değer × 100. Payda hep eski değerdir.
+> Üretim 80 tondan 100 tona çıktıysa artış 20 / 80 = %25'tir. 100'den 80'e inerse azalış %20'dir.
+## Daire grafiği
+Dilim miktarı = tüm × açı / 360. Toplam 720 ton ve buğday 150 derece ise 300 tondur.
+## Çizgi grafiği
+Doğru ne kadar dikse değişim o kadar hızlıdır. Yol-zaman grafiğinde yatay çizgi aracın durduğunu gösterir; eğim hızdır.
+## Aynı veriye bağlı sorular
+ALES'te bir tabloya birkaç soru bağlanır. Eksik hücreleri satır ve sütun toplamlarından bir kez doldur, sonra bütün sorularda kullan.
+## Yorum tuzağı
+Yüzdesi artan bir dilimin miktarı azalmış olabilir, çünkü toplam değişmiştir. Toplam verilmeden iki yılın yüzdeleri miktar olarak kıyaslanamaz.
+
+@ ales-sayisal,kpss-matematik ; Matematik: Sayısal Mantık
+## Ne sorulur?
+Sayı dizileri, şekil içindeki kurallar, tablo doldurma, tartı ve şifre soruları. Konu bilgisi az, dikkat çoktur.
+## Dizide sırayla dene
+- Farklara bak: 2, 5, 10, 17 için farklar 3, 5, 7; sıradaki 26.
+- Kat ara: 3, 6, 12, 24.
+- Kare ve küp ara: 1, 4, 9, 16 ya da 1, 8, 27.
+- İki dizi iç içe olabilir: 2, 10, 4, 20, 6, 30.
+- Önceki iki terimin toplamı olabilir: 1, 1, 2, 3, 5, 8.
+## Kural bulma
+Verilen ilk iki örnekten bir kural kur, üçüncü örnekte sına. Tutmuyorsa hemen bırak.
+## Kutulu ve tablolu sorular
+En çok bilgi verilen satırdan başla. Yalnız bir olasılık kalan hücreyi yaz, sonra yeniden tara.
+## Deneme
+Seçenekleri yerine koymak çoğu zaman denklemden hızlıdır. Ortadaki seçenekten başla; sonuç büyükse küçüklere, küçükse büyüklere geç.
+> Bir makine girilen sayının 2 katının 3 fazlasını veriyor. Çıkan 21 ise giren (21 - 3) / 2 = 9'dur. Tersten giderken işlemler de ters sırayla yapılır.
+
+@ ales-sayisal ; Geometri: Açılar ve Üçgenler
+@ kpss-matematik ; Matematik: Geometri
+## Açılar
+Dik açı 90, doğru açı 180, tam açı 360 derecedir. Tümler iki açının toplamı 90, bütünler iki açının toplamı 180'dir. Paralel iki doğruyu kesen doğruda yöndeş ve ters açılar eşittir.
+## Üçgende açı
+İç açılar toplamı 180'dir. Dış açı, kendisine komşu olmayan iki iç açının toplamıdır. İkizkenarda tabandaki açılar eşittir. Büyük açının karşısında büyük kenar bulunur.
+## Kenar kuralı
+Bir kenar, öteki ikisinin toplamından küçük, farkından büyüktür. Kenarları 5 ve 8 olan üçgende üçüncü kenar 3 ile 13 arasındadır.
+## Dik üçgen
+Dik kenarların kareleri toplamı hipotenüsün karesidir. Ezberle: 3-4-5, 5-12-13, 8-15-17 ve katları.
+30-60-90 üçgeninde 30'un karşısı hipotenüsün yarısıdır. 45-45-90'da hipotenüs, dik kenarın √2 katıdır.
+## Alan
+Taban × yükseklik / 2. Yükseklikleri eşit üçgenlerin alanları tabanlarıyla orantılıdır.
+## Benzerlik
+Açıları eşit üçgenlerde kenarlar orantılıdır. Benzerlik oranı k ise alan oranı k²'dir.
+
+@ ales-sayisal ; Geometri: Dörtgenler ve Çokgenler
+@ kpss-matematik ; Matematik: Geometri
+## Çokgende açı
+n kenarlı çokgenin iç açıları toplamı (n - 2) × 180'dir. Dış açılar toplamı hep 360'tır. Düzgün çokgenin bir dış açısı 360 / n'dir; düzgün altıgende 60, iç açı 120 olur.
+Köşegen sayısı n × (n - 3) / 2'dir.
+## Dörtgenler
+- Dikdörtgen: alan a × b, çevre 2 × (a + b). Köşegenler eşittir.
+- Kare: alan a², köşegen a√2.
+- Paralelkenar: alan taban × yükseklik. Karşılıklı açılar eşittir.
+- Eşkenar dörtgen: köşegenler dik kesişir, alan köşegenler çarpımının yarısıdır.
+- Yamuk: alan (alt taban + üst taban) × yükseklik / 2.
+> Tabanları 6 ve 10, yüksekliği 5 olan yamuğun alanı 16 × 5 / 2 = 40'tır.
+## Ölçek değişimi
+Kenarlar 2 katına çıkarsa çevre 2 katına, alan 4 katına çıkar.
+> Çevresi 40 metre, boyu eninin 3 katı olan bahçede en x: 8x = 40, x = 5, alan 5 × 15 = 75 metrekaredir.
+
+@ ales-sayisal ; Geometri: Çember ve Daire
+@ kpss-matematik ; Matematik: Geometri
+## Uzunluk ve alan
+Çevre 2πr, alan πr²'dir. Merkez açısı α olan yayda çevrenin, dilimde alanın α / 360'ı alınır.
+> Yarıçapı 6, açısı 60 derece olan dilimin alanı 36π / 6 = 6π'dir.
+## Açılar
+- Merkez açı gördüğü yaya eşittir.
+- Çevre açı gördüğü yayın yarısıdır.
+- Çapı gören çevre açı 90 derecedir.
+- Aynı yayı gören çevre açılar eşittir.
+## Teğet ve kiriş
+Teğet, değme noktasındaki yarıçapa diktir; dik üçgen kurdurur. Bir noktadan çizilen iki teğet parçası eşittir. Merkezden kirişe inen dikme kirişi ortalar.
+> Yarıçap 5, merkeze uzaklığı 3 olan kirişin yarısı 4, tamamı 8'dir.
+## Halka
+İçteki daire çıkarılır: π × (R² - r²).
+## Tekerlek
+Bir turda çevresi kadar yol alır. Yarıçap 2 katına çıkarsa çevre 2, alan 4 katına çıkar.
+
+@ ales-sayisal ; Geometri: Katı Cisimler
+@ kpss-matematik ; Matematik: Geometri
+## Hacim
+Dik cisimlerde hacim, taban alanı × yüksekliktir.
+- Dikdörtgenler prizması: a × b × c.
+- Küp: a³. Yüzey alanı 6a².
+- Silindir: πr²h. Yanal alanı 2πrh.
+- Piramit ve koni: taban alanı × yükseklik / 3.
+- Küre: hacim 4πr³ / 3, yüzey 4πr².
+## Birimler
+1 metreküp 1000 litre, 1 desimetreküp 1 litredir.
+> Tabanı 2 × 3 metre, yüksekliği 1,5 metre olan depo 9 metreküp, yani 9000 litre alır.
+## Prizmanın yüzeyi
+2 × (ab + bc + ac). 2, 3, 4 kenarlı prizmada 2 × (6 + 12 + 8) = 52.
+## Kesme ve boyama
+Küp parçalara ayrılınca hacim değişmez, yüzey alanı artar. Kenarı 3 olan boyalı küp birim küplere ayrılırsa 27 parça olur: 8'inin üç, 12'sinin iki, 6'sının bir yüzü boyalı, 1'i boyasızdır.
+## Su yükselmesi
+Batan cismin hacmi, taban alanı × yükselme miktarına eşittir.
+
+@ ales-sayisal ; Geometri: Analitik
+@ kpss-matematik ; Matematik: Geometri
+## Nokta
+(x, y) noktasında x yatay, y düşey konumdur. İki nokta arasındaki uzaklık, yatay ve düşey farklarla kurulan dik üçgenin hipotenüsüdür.
+> (1, 2) ile (4, 6): farklar 3 ve 4, uzaklık 5.
+Orta nokta, koordinatların ortalamasıdır.
+## Doğru
+Eğim m = düşey değişim / yatay değişim. y = mx + n denkleminde m eğim, n düşey ekseni kestiği yerdir.
+> (0, 3) ve (2, 7) noktalarından geçen doğruda m = 4 / 2 = 2, denklem y = 2x + 3.
+Doğru üstündeki nokta denklemi sağlar; bilinmeyen koordinat böyle bulunur.
+## Paralel ve dik
+Paralel doğruların eğimleri eşittir. Dik doğruların eğimleri çarpımı -1'dir.
+## Eksenleri kesme
+x eksenini kestiği yerde y = 0, y eksenini kestiği yerde x = 0 alınır. 2x + 3y = 12 doğrusu eksenleri 6 ve 4'te keser; eksenlerle oluşan üçgenin alanı 6 × 4 / 2 = 12'dir.

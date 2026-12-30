@@ -92,8 +92,12 @@ class _StudentScreenState extends State<StudentScreen> {
         DersAyari.kpssGrup = kpssGrubu(s.alan, s.kpssGrup);
         DersAyari.ozelSinavlar = [for (final x in s.ozelSinavlar) x.ad];
         bool acik(String id) => !gizli.contains(id);
+        final kitap = !birlesikMi(hedef) || s.kitapKullan;
         final sekmeler = <(Tab, Widget)>[
           (const Tab(icon: Icon(Icons.dashboard_outlined), text: 'Özet'), OverviewTab(student: s, me: me)),
+          if (birlesikMi(hedef) && acik('hazirlik'))
+            (const Tab(icon: Icon(Icons.headphones_outlined), text: 'Ders Çalış'),
+                HazirlikTab(key: ValueKey(hedef), student: s, me: me, hedef: hedef)),
           if (acik('oneriler'))
             (const Tab(icon: Icon(Icons.tips_and_updates_outlined), text: 'Önerilerim'), OnerilerTab(student: s, me: me)),
           if (osym)
@@ -103,9 +107,6 @@ class _StudentScreenState extends State<StudentScreen> {
                     me: me,
                     hedef: hedef,
                     varsayilanGrup: osymGruplari.contains(hedef) ? hedef : null)),
-          if (birlesikMi(hedef) && acik('hazirlik'))
-            (const Tab(icon: Icon(Icons.local_fire_department_outlined), text: 'Hazırlık'),
-                HazirlikTab(key: ValueKey(hedef), student: s, me: me, hedef: hedef)),
           if (hedef == 'AGS' && acik('ags'))
             (const Tab(icon: Icon(Icons.local_fire_department_outlined), text: 'AGS Hazırlık'), AgsTab(student: s, me: me)),
           if (lgs)
@@ -130,9 +131,9 @@ class _StudentScreenState extends State<StudentScreen> {
             (const Tab(icon: Icon(Icons.edit_note), text: 'Soru Takibi'), SoruTakibiTab(student: s, me: me)),
           if (!okulDisi(s.grade) && acik('okul'))
             (const Tab(icon: Icon(Icons.school_outlined), text: 'Okul'), OkulTab(student: s, me: me)),
-          if (acik('kitaplar'))
+          if (acik('kitaplar') && kitap)
             (const Tab(icon: Icon(Icons.menu_book_outlined), text: 'Kitaplar'), BooksTab(student: s, me: me)),
-          if (acik('testkitaplari'))
+          if (acik('testkitaplari') && kitap)
             (const Tab(icon: Icon(Icons.library_books_outlined), text: 'Test Kitapları'), TestBooksTab(student: s, me: me)),
           if (acik('testler'))
             (const Tab(icon: Icon(Icons.quiz_outlined), text: 'Testler'), TestsTab(student: s, me: me)),
