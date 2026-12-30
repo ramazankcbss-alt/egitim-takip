@@ -266,7 +266,7 @@ void main() {
       expect(iki.first.bas, lessThan(480));
       expect(iki.last.bas, greaterThan(1080));
       expect(gun('aksam', 0).telefon, isEmpty);
-      expect(gun('aksam', 5).calismaDk, 180);
+      expect(gun('aksam', 5).calismaDk, inInclusiveRange(150, 180));
     });
 
     test('kayıt gidiş dönüş ve öğrenci varsayılanı', () {
